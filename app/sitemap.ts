@@ -1,0 +1,74 @@
+import type { MetadataRoute } from "next";
+
+import { getBlogPosts } from "@/features/blog/lib/blog.server";
+import { getBaseUrl } from "@/lib/utils";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const staticPages = [
+    {
+      url: getBaseUrl(),
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 1.0,
+    },
+    {
+      url: getBaseUrl("/about"),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: getBaseUrl("/experience"),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: getBaseUrl("/education"),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    {
+      url: getBaseUrl("/projects"),
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: getBaseUrl("/blog"),
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+    },
+    {
+      url: getBaseUrl("/contact"),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    {
+      url: getBaseUrl("/privacy"),
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    },
+    {
+      url: getBaseUrl("/changelog"),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
+    },
+  ];
+
+  const blogPosts = getBlogPosts().map((post) => ({
+    url: getBaseUrl(`/blog/post/${post.slug}`),
+    lastModified: post.lastUpdated
+      ? new Date(post.lastUpdated)
+      : new Date(post.created || new Date()),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...blogPosts];
+}

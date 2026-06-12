@@ -4,7 +4,14 @@ import { escape } from "html-escaper";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+let resendClient: Resend | undefined;
+
+class MissingResendApiKeyError extends Error {
+  constructor() {
+    super("RESEND_API_KEY is required to send contact emails.");
+    this.name = "MissingResendApiKeyError";
+  }
+}
 
 // Rate limiter: 5 requests per minute per IP
 const limiter = rateLimit({
@@ -44,7 +51,7 @@ export async function POST(request: Request) {
     const sanitizedEmail = escape(email);
     const sanitizedMessage = escape(message);
 
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await getResendClient().emails.send({
       from: "Portfolio Contact <contact@hiretimsf.com>",
       to: process.env.CONTACT_EMAIL || "hiretimsf@gmail.com",
       subject: `New Contact Form Submission from ${sanitizedName}`,
@@ -73,7 +80,16 @@ export async function POST(request: Request) {
       message: "Email sent successfully",
       data,
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof MissingResendApiKeyError) {
+      return NextResponse.json(
+        {
+          error: "Contact email is not configured. Please try again later.",
+        },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json(
       {
         error: "An unexpected error occurred. Please try again later.",
@@ -81,4 +97,16 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
+}
+
+function getResendClient(): Resend {
+  if (resendClient) return resendClient;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new MissingResendApiKeyError();
+  }
+
+  resendClient = new Resend(apiKey);
+  return resendClient;
 }

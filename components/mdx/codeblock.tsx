@@ -15,6 +15,7 @@ import { useCopyButton } from "@/hooks/useCopyButton";
 import { buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs.unstyled";
 import { mergeRefs } from "@/lib/utils";
+import type { StyleWithCssVars } from "@/lib/ui/css-vars";
 
 export interface CodeBlockProps extends ComponentProps<"figure"> {
   /**
@@ -84,6 +85,13 @@ export function CodeBlock({
 }: CodeBlockProps) {
   const inTab = use(TabsContext) !== null;
   const areaRef = useRef<HTMLDivElement>(null);
+  const viewportStyle = {
+    "--padding-right": !title ? "calc(var(--spacing) * 8)" : undefined,
+    counterSet: props["data-line-numbers"]
+      ? `line ${Number(props["data-line-numbers-start"] ?? 1) - 1}`
+      : undefined,
+    ...viewportProps.style,
+  } satisfies StyleWithCssVars<"--padding-right">;
 
   return (
     <figure
@@ -135,16 +143,7 @@ export function CodeBlock({
           "text-[0.8125rem] py-3.5 overflow-auto max-h-[600px] fd-scroll-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fd-ring",
           viewportProps.className,
         )}
-        style={
-          {
-            // space for toolbar
-            "--padding-right": !title ? "calc(var(--spacing) * 8)" : undefined,
-            counterSet: props["data-line-numbers"]
-              ? `line ${Number(props["data-line-numbers-start"] ?? 1) - 1}`
-              : undefined,
-            ...viewportProps.style,
-          } as object
-        }
+        style={viewportStyle}
       >
         {children}
       </div>

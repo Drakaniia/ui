@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import { format } from "date-fns";
 import { remark } from "remark";
 import remarkGfm from "remark-gfm";
 import remarkMdx from "remark-mdx";
@@ -6,6 +6,9 @@ import remarkMdx from "remark-mdx";
 import type { BlogPostType } from "@/features/blog/types/BlogPostType";
 
 const processor = remark().use(remarkMdx).use(remarkGfm);
+
+const formatDisplayDate = (date: string) =>
+  format(new Date(date), "MMMM d, yyyy");
 
 export async function getLLMText(post: BlogPostType) {
   // Strip frontmatter
@@ -24,7 +27,5 @@ ${post.description}
 
 ${processed.value}
 
-Last updated on ${dayjs(post.lastUpdated || post.created).format(
-    "MMMM D, YYYY",
-  )}`;
+Last updated on ${formatDisplayDate(post.lastUpdated || post.created)}`;
 }

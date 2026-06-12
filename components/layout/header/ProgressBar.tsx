@@ -1,7 +1,7 @@
 "use client";
 
 import { useReadingProgress } from "@/hooks/useReadingProgress";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const ProgressBar = () => {
   const completion = useReadingProgress();

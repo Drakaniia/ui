@@ -10,6 +10,7 @@ import {
   CarouselContent,
   CarouselItem,
   type CarouselApi,
+  useCarouselMetrics,
 } from "@/components/ui/carousel";
 import {
   Pagination,
@@ -26,21 +27,8 @@ export default function Projects({ data }: { data: ProjectType[] }) {
   }, [data]);
 
   const [api, setApi] = React.useState<CarouselApi>();
-  const [current, setCurrent] = React.useState(0);
-  const [count, setCount] = React.useState(0);
-
-  React.useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap() + 1);
-
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap() + 1);
-    });
-  }, [api]);
+  const { selectedIndex, slidesCount } = useCarouselMetrics(api);
+  const current = selectedIndex + 1;
 
   return (
     <div className="w-full space-y-4">
@@ -85,7 +73,7 @@ export default function Projects({ data }: { data: ProjectType[] }) {
           </PaginationItem>
           <PaginationItem>
             <div className="flex items-center gap-2 px-4">
-              {Array.from({ length: count }).map((_, index) => (
+              {Array.from({ length: slidesCount }).map((_, index) => (
                 <motion.button
                   key={index}
                   onClick={() => api?.scrollTo(index)}

@@ -82,7 +82,7 @@ Follow these steps to run the project locally.
 ### Prerequisites
 
 - **Node.js** 20+ installed
-- **npm** or **pnpm** (recommended)
+- **pnpm**
 
 ### Installation
 
@@ -96,8 +96,6 @@ Follow these steps to run the project locally.
 2. **Install dependencies**
 
    ```bash
-   npm install
-   # or
    pnpm install
    ```
 
@@ -117,7 +115,7 @@ Follow these steps to run the project locally.
 
 4. **Start the Development Server**
    ```bash
-   npm run dev
+   pnpm dev
    ```
    The site should be live at [http://localhost:3000](http://localhost:3000) (or the port shown in your terminal).
 
@@ -125,12 +123,12 @@ Follow these steps to run the project locally.
 
 | Command                | Description                                  |
 | :--------------------- | :------------------------------------------- |
-| `npm run dev`          | Starts the development server with Turbopack |
-| `npm run build`        | Builds the application for production        |
-| `npm run start`        | Starts the production server                 |
-| `npm run lint`         | Runs ESLint checks                           |
-| `npm run format:write` | Formats code using Prettier                  |
-| `npm run validate-seo` | Validates SEO configuration                  |
+| `pnpm dev`          | Starts the development server with Turbopack |
+| `pnpm build`        | Builds the application for production        |
+| `pnpm start`        | Starts the production server                 |
+| `pnpm lint`         | Runs ESLint checks                           |
+| `pnpm format:write` | Formats code using Prettier                  |
+| `pnpm validate-seo` | Validates SEO configuration                  |
 
 ---
 

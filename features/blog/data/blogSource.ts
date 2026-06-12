@@ -1,12 +1,4 @@
 import { blog } from "@/.source/server";
-import { loader } from "fumadocs-core/source";
-import type { Source, SourceConfig } from "fumadocs-core/source";
+import { createContentSource } from "@/lib/content/fumadocs";
 
-const blogDocs = blog as unknown as {
-  toFumadocsSource: () => unknown;
-};
-
-export const blogSource = loader({
-  baseUrl: "/blog",
-  source: blogDocs.toFumadocsSource() as Source<SourceConfig>,
-});
+export const blogSource = createContentSource("/blog", blog);

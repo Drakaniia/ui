@@ -1,6 +1,7 @@
 import { CircleCheck, CircleX, Info, TriangleAlert, Sun } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import type { StyleWithCssVars } from "@/lib/ui/css-vars";
 
 export type CalloutType =
   | "info"
@@ -52,6 +53,10 @@ export function CalloutContainer({
   ...props
 }: CalloutContainerProps) {
   const type = resolveAlias(inputType);
+  const calloutStyle = {
+    "--callout-color": `var(--color-fd-${type}, var(--color-fd-muted))`,
+    ...style,
+  } satisfies StyleWithCssVars<"--callout-color">;
 
   return (
     <div
@@ -59,12 +64,7 @@ export function CalloutContainer({
         "flex gap-2 my-4 rounded-xl border bg-fd-card p-3 ps-1 text-sm text-fd-card-foreground shadow-md",
         className,
       )}
-      style={
-        {
-          "--callout-color": `var(--color-fd-${type}, var(--color-fd-muted))`,
-          ...style,
-        } as object
-      }
+      style={calloutStyle}
       {...props}
     >
       <div role="none" className="w-0.5 bg-(--callout-color)/50 rounded-sm" />

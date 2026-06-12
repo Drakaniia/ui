@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/sheet";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import type { FC } from "react";
@@ -93,9 +92,7 @@ const MenuToggle: FC<Props> = memo(
           onKeyDown={handleKeyDown}
           id="mobile-navigation"
         >
-          <VisuallyHidden>
-            <SheetTitle>Mobile Navigation</SheetTitle>
-          </VisuallyHidden>
+          <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
 
           <div className="bg-background">
             <ScrollArea className="h-[calc(100vh-10rem)]">

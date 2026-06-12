@@ -8,7 +8,6 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import Image from "next/image";
 import { useState } from "react";
 import { GET_FAMILY_PHOTOS } from "../data/static";
@@ -41,16 +40,16 @@ export default function FamilyPhotos() {
                   className="relative w-full overflow-hidden rounded-xl cursor-pointer"
                   onClick={() => handleImageClick(index)}
                 >
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      className="h-auto w-full rounded-xl object-cover"
-                      sizes="100vw"
-                      placeholder="blur"
-                      blurDataURL={getShimmerDataUrl(photo.width, photo.height)}
-                    />
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    className="h-auto w-full rounded-xl object-cover"
+                    sizes="100vw"
+                    placeholder="blur"
+                    blurDataURL={getShimmerDataUrl(photo.width, photo.height)}
+                  />
                 </div>
               </CarouselItem>
             ))}
@@ -87,9 +86,7 @@ export default function FamilyPhotos() {
           className="max-w-5xl w-full p-0 overflow-hidden border-none bg-transparent shadow-none"
           showCloseButton={false}
         >
-          <VisuallyHidden>
-            <DialogTitle>Family Photos Gallery</DialogTitle>
-          </VisuallyHidden>
+          <DialogTitle className="sr-only">Family Photos Gallery</DialogTitle>
           <div className="relative w-full">
             <Carousel
               opts={{

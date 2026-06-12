@@ -1,16 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { TOCItemType } from "fumadocs-core/toc";
+import { motion, type MotionStyle } from "motion/react";
+import type { RefObject } from "react";
+import type { TOCItemInfo, TOCItemType } from "fumadocs-core/toc";
 import * as Primitive from "fumadocs-core/toc";
-import { TocThumb } from "fumadocs-ui/components/toc/index";
-import { useI18n } from "fumadocs-ui/contexts/i18n";
 import { usePageStyles } from "./DocsLayoutContext";
 import { cn } from "@/lib/utils";
+import { docsCopy } from "./docs-copy";
+import type { StyleWithCssVars } from "@/lib/ui/css-vars";
 import {
   type ComponentProps,
   type HTMLAttributes,
   type ReactNode,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -51,6 +53,11 @@ export function DocsTOC({
 }) {
   const { toc } = usePageStyles();
   const [isScrolled, setIsScrolled] = useState(false);
+  const tocStyle = {
+    ...props.style,
+    "--fd-toc-height":
+      "calc(100dvh - var(--fd-banner-height,0px) - var(--fd-nav-height,0px))",
+  } satisfies MotionStyle & StyleWithCssVars<"--fd-toc-height">;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,13 +79,7 @@ export function DocsTOC({
       )}
       animate={{ paddingTop: isScrolled ? "4.5rem" : "1.5rem" }}
       transition={{ duration: 0.2 }}
-      style={
-        {
-          ...props.style,
-          "--fd-toc-height":
-            "calc(100dvh - var(--fd-banner-height,0px) - var(--fd-nav-height,0px))",
-        } as object
-      }
+      style={tocStyle}
     >
       <div
         className={cn(
@@ -96,11 +97,9 @@ export function DocsTOC({
 }
 
 export function TocItemsEmpty() {
-  const { text } = useI18n();
-
   return (
     <div className="bg-fd-card text-foreground rounded-lg border border-black/10 dark:border-white/10 p-3 text-xs">
-      {text.tocNoHeadings}
+      {docsCopy.tocNoHeadings}
     </div>
   );
 }
@@ -148,16 +147,90 @@ export function TOCItems({
         className="border-fd-foreground/10 flex flex-col border-s"
       >
         {items.map((item) => (
-          <TOCItem
-            key={item.url}
-            item={item}
-            prose={prose}
-            compact={compact}
-          />
+          <TOCItem key={item.url} item={item} prose={prose} compact={compact} />
         ))}
       </div>
     </>
   );
+}
+
+function TocThumb({
+  className,
+  containerRef,
+}: {
+  readonly className?: string;
+  readonly containerRef: RefObject<HTMLDivElement | null>;
+}) {
+  const thumbRef = useRef<HTMLDivElement>(null);
+  const tocInfo = Primitive.useTOC();
+  const updateThumb = useCallback(
+    (items: TOCItemInfo[] = tocInfo.get()) => {
+      const container = containerRef.current;
+      const thumb = thumbRef.current;
+      if (!container || !thumb) return;
+
+      const activeStart = items.findIndex((item) => item.active);
+      if (activeStart === -1) return;
+
+      const activeEnd = items.findLastIndex((item) => item.active);
+      const startElement = findTocLink(
+        container,
+        items[activeStart]?.original.url,
+      );
+      const endElement = findTocLink(container, items[activeEnd]?.original.url);
+      if (!startElement || !endElement) return;
+
+      const startStyle = getComputedStyle(startElement);
+      const endStyle = getComputedStyle(endElement);
+      const trackTop =
+        startElement.offsetTop + parseFloat(startStyle.paddingTop);
+      const trackBottom =
+        endElement.offsetTop +
+        endElement.clientHeight -
+        parseFloat(endStyle.paddingBottom);
+
+      thumb.style.setProperty("--fd-track-top", `${trackTop}px`);
+      thumb.style.setProperty("--fd-track-bottom", `${trackBottom}px`);
+    },
+    [containerRef, tocInfo],
+  );
+
+  Primitive.useTOCListener(updateThumb);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new ResizeObserver(() => updateThumb());
+    observer.observe(container);
+    updateThumb();
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [containerRef, updateThumb]);
+
+  return (
+    <div
+      ref={thumbRef}
+      className={cn(
+        "absolute inset-y-0 inset-s-0 w-px transition-[clip-path]",
+        className,
+      )}
+      style={{
+        clipPath:
+          "polygon(0 var(--fd-track-top,0), 100% var(--fd-track-top,0), 100% var(--fd-track-bottom,0), 0 var(--fd-track-bottom,0))",
+      }}
+    />
+  );
+}
+
+function findTocLink(
+  container: HTMLDivElement,
+  href: string | undefined,
+): HTMLAnchorElement | null {
+  if (!href) return null;
+  return container.querySelector<HTMLAnchorElement>(`a[href="${href}"]`);
 }
 
 function TOCItem({

@@ -1,4 +1,4 @@
-import dayjs from "dayjs";
+import { format } from "date-fns";
 
 import { SITE_INFO, SOCIAL_LINKS, TECH_STACK, USER } from "@/lib/config";
 import { getBlogPosts } from "@/features/blog/lib/blog.server";
@@ -6,10 +6,12 @@ import { getLLMText } from "@/features/blog/lib/get-llm-text";
 import { getExperienceItems } from "@/features/experience/data/get-experience-items";
 import { getProjects } from "@/features/projects/data/projectSource";
 
-
 const allPosts = getBlogPosts();
 const EXPERIENCES = getExperienceItems();
 const PROJECTS = getProjects();
+
+const formatDisplayDate = (date: string) =>
+  format(new Date(date), "MMMM d, yyyy");
 
 const aboutText = `## About
 
@@ -62,7 +64,7 @@ async function getBlogContent() {
   const text = await Promise.all(
     allPosts.map(
       async (item) =>
-        `---\ntitle: "${item.title}"\ndescription: "${item.description}"\nlast_updated: "${dayjs(item.lastUpdated || item.created).format("MMMM D, YYYY")}"\nsource: "${SITE_INFO.url}/blog.mdx/${item.slug}"\n---\n\n${await getLLMText(item)}`,
+        `---\ntitle: "${item.title}"\ndescription: "${item.description}"\nlast_updated: "${formatDisplayDate(item.lastUpdated || item.created)}"\nsource: "${SITE_INFO.url}/blog.mdx/${item.slug}"\n---\n\n${await getLLMText(item)}`,
     ),
   );
   return text.join("\n\n");

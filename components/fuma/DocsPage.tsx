@@ -1,10 +1,11 @@
 import type { TableOfContents } from "fumadocs-core/toc";
 import { AnchorProvider, type AnchorProviderProps } from "fumadocs-core/toc";
-import { I18nLabel } from "fumadocs-ui/contexts/i18n";
 import { cn } from "@/lib/utils";
-import { Edit, Text } from "lucide-react";
-import { type ComponentProps, forwardRef, lazy, type ReactNode } from "react";
-import { buttonVariants } from "@/components/ui/button";
+import { Text } from "lucide-react";
+import { type ComponentProps, lazy, type ReactNode } from "react";
+import type { StyleWithCssVars } from "@/lib/ui/css-vars";
+import { docsCopy } from "./docs-copy";
+import { EditOnGitHub } from "./DocsArticle";
 import {
   Breadcrumb,
   type BreadcrumbProps,
@@ -19,6 +20,14 @@ import {
 } from "./DocsPageClient";
 import { TOCItems, type TOCProps, TOCScrollArea, DocsTOC } from "./DocsTOC";
 import DotsBackground from "@/components/common/BackgroundDots";
+
+export {
+  DocsBody,
+  DocsDescription,
+  DocsTitle,
+  EditOnGitHub,
+  withArticle,
+} from "./DocsArticle";
 
 const ClerkTOCItems = lazy(() =>
   import("fumadocs-ui/components/toc/clerk").then((mod) => ({
@@ -160,17 +169,17 @@ export function DocsPage({
     tocPopoverOptions.header !== undefined ||
     tocPopoverOptions.footer !== undefined;
 
+  const bodyStyle = {
+    "--fd-tocnav-height": !tocPopoverEnabled ? "0px" : undefined,
+    ...props.container?.style,
+  } satisfies StyleWithCssVars<"--fd-tocnav-height">;
+
   return (
     <AnchorProvider toc={toc} single={tocOptions.single}>
       <DocsPageBody
         {...props.container}
         className={cn(props.container?.className)}
-        style={
-          {
-            "--fd-tocnav-height": !tocPopoverEnabled ? "0px" : undefined,
-            ...props.container?.style,
-          } as object
-        }
+        style={bodyStyle}
       >
         {slot(
           { enabled: tocPopoverEnabled, component: tocPopoverReplace },
@@ -234,7 +243,7 @@ export function DocsPage({
           {tocOptions.header}
           <h3 className="text-foreground inline-flex items-center gap-1.5 text-sm">
             <Text className="size-4" />
-            <I18nLabel label="toc" />
+            {docsCopy.toc}
           </h3>
           <TOCScrollArea>
             {tocOptions.style === "clerk" ? (
@@ -251,98 +260,5 @@ export function DocsPage({
         </DocsTOC>,
       )}
     </AnchorProvider>
-  );
-}
-
-export function EditOnGitHub(props: ComponentProps<"a">) {
-  return (
-    <a
-      target="_blank"
-      rel="noreferrer noopener"
-      {...props}
-      className={cn(
-        buttonVariants({
-          variant: "secondary",
-          size: "sm",
-          className: "not-prose gap-1.5",
-        }),
-        props.className,
-      )}
-    >
-      {props.children ?? (
-        <>
-          <Edit className="size-3.5" />
-          <I18nLabel label="editOnGithub" />
-        </>
-      )}
-    </a>
-  );
-}
-
-/**
- * Add typography styles
- */
-export const DocsBody = forwardRef<
-  HTMLDivElement,
-  ComponentProps<"div"> & { prose?: boolean }
->(({ prose = true, ...props }, ref) => (
-  <div
-    ref={ref}
-    {...props}
-    className={cn(
-      prose ? "prose" : "mx-auto w-full max-w-7xl",
-      props.className,
-    )}
-  >
-    {props.children}
-  </div>
-));
-
-DocsBody.displayName = "DocsBody";
-
-export const DocsDescription = forwardRef<
-  HTMLParagraphElement,
-  ComponentProps<"p">
->((props, ref) => {
-  // don't render if no description provided
-  if (props.children === undefined) return null;
-
-  return (
-    <p
-      ref={ref}
-      {...props}
-      className={cn("text-fd-muted-foreground mb-8 text-lg", props.className)}
-    >
-      {props.children}
-    </p>
-  );
-});
-
-DocsDescription.displayName = "DocsDescription";
-
-export const DocsTitle = forwardRef<HTMLHeadingElement, ComponentProps<"h1">>(
-  (props, ref) => {
-    return (
-      <h1
-        ref={ref}
-        {...props}
-        className={cn("text-3xl font-semibold", props.className)}
-      >
-        {props.children}
-      </h1>
-    );
-  },
-);
-
-DocsTitle.displayName = "DocsTitle";
-
-/**
- * For separate MDX page
- */
-export function withArticle(props: ComponentProps<"main">): ReactNode {
-  return (
-    <main {...props} className={cn("container py-12", props.className)}>
-      <article className="prose">{props.children}</article>
-    </main>
   );
 }

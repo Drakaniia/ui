@@ -1,10 +1,12 @@
 import type { FC } from "react";
 
+// allow: SIZE_OK - shared SVG glyph table; splitting individual path data would reduce scanability without improving behavior.
+
 // --- Types ---
 
 interface SizedIconProps {
-  size?: number;
-  className?: string;
+  readonly className?: string;
+  readonly size?: number | string;
 }
 
 // --- Icons ---
@@ -56,7 +58,7 @@ export const CalendarIcon: FC<SizedIconProps> = ({ size, className }) => {
       </g>
     </svg>
   );
-}
+};
 
 export const ClockIcon: FC<SizedIconProps> = ({ size, className }) => {
   return (
@@ -221,8 +223,6 @@ export const EyeIcon: FC<SizedIconProps> = ({ size, className }) => {
     </svg>
   );
 };
-
-
 
 export const UserIcon: FC<SizedIconProps> = ({ size, className }) => {
   return (

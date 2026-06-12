@@ -1,27 +1,10 @@
 import { about, webApps } from "@/.source/server";
-import { loader } from "fumadocs-core/source";
-import type { Source, SourceConfig } from "fumadocs-core/source";
+import { createContentSource } from "@/lib/content/fumadocs";
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import { formatDate } from "@/lib/utils";
 
-
-// aboutSource config
-const aboutDocs = about as unknown as {
-  toFumadocsSource: () => unknown;
-};
-
-export const aboutSource = loader({
-  baseUrl: "/about",
-  source: aboutDocs.toFumadocsSource() as Source<SourceConfig>,
-});
-
-// webAppsSource config
-const webAppsDocs = webApps as unknown as { toFumadocsSource: () => unknown };
-
-export const webAppsSource = loader({
-  baseUrl: "/about/web-apps",
-  source: webAppsDocs.toFumadocsSource() as Source<SourceConfig>,
-});
+export const aboutSource = createContentSource("/about", about);
+export const webAppsSource = createContentSource("/about/web-apps", webApps);
 
 export function GET_WEB_APPS(): ProjectType[] {
   return webAppsSource.getPages().map((page, index) => {
@@ -46,5 +29,3 @@ export function GET_WEB_APPS(): ProjectType[] {
     };
   });
 }
-
-

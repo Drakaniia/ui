@@ -13,13 +13,16 @@ import { useSession } from "@/lib/auth-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { useQueryClient } from "@tanstack/react-query";
 
 const commentSchema = z.object({
-  content: z.string().min(1, "Reply cannot be empty").max(1000, "Reply is too long"),
+  content: z
+    .string()
+    .min(1, "Reply cannot be empty")
+    .max(1000, "Reply is too long"),
 });
 
 type CommentFormValues = z.infer<typeof commentSchema>;
@@ -31,7 +34,12 @@ interface ReplyFormProps {
   onCancel?: () => void;
 }
 
-export function ReplyForm({ slug, parentId, onSuccess, onCancel }: ReplyFormProps) {
+export function ReplyForm({
+  slug,
+  parentId,
+  onSuccess,
+  onCancel,
+}: ReplyFormProps) {
   const { data: session } = useSession();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const queryClient = useQueryClient();
@@ -41,6 +49,10 @@ export function ReplyForm({ slug, parentId, onSuccess, onCancel }: ReplyFormProp
     defaultValues: {
       content: "",
     },
+  });
+  const content = useWatch({
+    control: form.control,
+    name: "content",
   });
 
   async function onSubmit(values: CommentFormValues) {
@@ -74,18 +86,22 @@ export function ReplyForm({ slug, parentId, onSuccess, onCancel }: ReplyFormProp
       onSuccess?.();
     } catch (error) {
       console.error("Reply submission error:", error);
-      toast.error(error instanceof Error ? error.message : "Something went wrong");
+      toast.error(
+        error instanceof Error ? error.message : "Something went wrong",
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
   if (!session) {
-      return (
-          <div className="p-4 bg-muted/30 rounded-lg text-center text-sm">
-              Please <span className="font-semibold cursor-pointer underline">login</span> to reply.
-          </div>
-      )
+    return (
+      <div className="p-4 bg-muted/30 rounded-lg text-center text-sm">
+        Please{" "}
+        <span className="font-semibold cursor-pointer underline">login</span> to
+        reply.
+      </div>
+    );
   }
 
   return (
@@ -109,21 +125,21 @@ export function ReplyForm({ slug, parentId, onSuccess, onCancel }: ReplyFormProp
           )}
         />
         <div className="flex items-center justify-end gap-2">
-            {onCancel && (
-                <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={onCancel}
-                    disabled={isSubmitting}
-                >
-                    Cancel
-                </Button>
-            )}
+          {onCancel && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onCancel}
+              disabled={isSubmitting}
+            >
+              Cancel
+            </Button>
+          )}
           <Button
             type="submit"
             size="sm"
-            disabled={isSubmitting || !form.watch("content")?.trim()}
+            disabled={isSubmitting || !content?.trim()}
           >
             {isSubmitting ? (
               <>

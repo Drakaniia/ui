@@ -11,12 +11,14 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { copyText } from "@/features/blog/utils/copy";
-import { FaLinkedin as LinkedInIcon } from "react-icons/fa";
-import { FaSquareXTwitter as XIcon } from "react-icons/fa6";
 import { trackEvent } from "@/lib/utils";
-import { FaReddit as RedditIcon } from "react-icons/fa";
-import { FaFacebook as FacebookIcon } from "react-icons/fa";
-import { FaHackerNewsSquare as HackerNewsIcon } from "react-icons/fa";
+import {
+  FacebookBrandIcon as FacebookIcon,
+  HackerNewsBrandIcon as HackerNewsIcon,
+  LinkedInBrandIcon as LinkedInIcon,
+  RedditBrandIcon as RedditIcon,
+  XBrandIcon as XIcon,
+} from "@/components/common/BrandIcons";
 
 export function ShareButton({ url }: { url: string }) {
   const absoluteUrl = url.startsWith("http")

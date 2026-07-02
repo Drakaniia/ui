@@ -11,11 +11,11 @@
     "check-types": "tsc --noEmit --pretty",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
-    "analyze": "ANALYZE=true npm run build",
+    "analyze": "ANALYZE=true pnpm build",
     "validate-seo": "tsx scripts/validate-seo.ts",
-    "audit": "npm audit --audit-level=high",
-    "upgrade:next": "npx @next/codemod@latest upgrade latest",
-    "upgrade:tailwind": "npx @tailwindcss/upgrade@latest"
+    "audit": "pnpm audit --audit-level=high",
+    "upgrade:next": "pnpm dlx @next/codemod@latest upgrade latest",
+    "upgrade:tailwind": "pnpm dlx @tailwindcss/upgrade@latest"
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",

@@ -13,22 +13,22 @@ import {
   UserIcon as AboutMeIcon,
   ArchiveIcon as ArchiveIcon,
   RssIcon as BlogIcon,
+  RssIcon as RSSIcon,
   MailIcon as ContactIcon,
+  MailIcon as EmailIcon,
   GraduationCapIcon as EducationIcon,
   FileTextIcon as ExperienceIcon,
   HomeIcon,
 } from "lucide-react";
-import { FaStrava as StravaIcon } from "react-icons/fa";
 import {
-  FaEnvelope as EmailIcon,
-  FaFacebook as FacebookIcon,
-  FaGithub as GitHubIcon,
-  FaLinkedin as LinkedInIcon,
-  FaSitemap as SiteMapIcon,
-  FaSquareRss as RSSIcon,
-  FaXTwitter as XPlatformIcon,
-} from "react-icons/fa6";
-import { LuBrain as LLMsIcon } from "react-icons/lu";
+  FacebookBrandIcon as FacebookIcon,
+  GitHubBrandIcon as GitHubIcon,
+  LinkedInBrandIcon as LinkedInIcon,
+  LLMsIcon,
+  SitemapIcon as SiteMapIcon,
+  StravaBrandIcon as StravaIcon,
+  XBrandIcon as XPlatformIcon,
+} from "@/components/common/BrandIcons";
 
 // --- Theme ---
 export const META_THEME_COLORS = {

@@ -1,8 +1,8 @@
-import type { IconType } from "react-icons";
+import type { IconComponent } from "@/components/common/BrandIcons";
 
 type SkillDescriptionPart = {
   text: string;
-  icon?: IconType;
+  icon?: IconComponent;
   className?: string;
 };
 
@@ -10,7 +10,7 @@ type SkillType = {
   name?: string;
   description: string | SkillDescriptionPart[];
   href?: string;
-  icons?: IconType[];
+  icons?: IconComponent[];
 };
 
 export type { SkillType, SkillDescriptionPart };

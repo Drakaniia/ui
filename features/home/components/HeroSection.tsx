@@ -6,7 +6,7 @@ import { SKILLS } from "@/features/home/data/source";
 import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import Link from "next/link";
-import { IoCheckmarkCircle as CheckmarkIcon } from "react-icons/io5";
+import { CircleCheck as CheckmarkIcon } from "lucide-react";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
 
 function HeroContent() {

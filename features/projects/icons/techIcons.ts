@@ -1,48 +1,52 @@
-import type { IconType } from "react-icons";
 import {
-  SiAndroid,
-  SiNextdotjs,
-  SiReact,
-  SiTypescript,
-  SiTailwindcss,
-  SiHtml5,
-  SiCss3,
-  SiJavascript,
-  SiFirebase,
-  SiJquery,
-  SiAdobephotoshop,
-  SiAdobeillustrator,
-  SiEclipseide,
-  SiKotlin,
-} from "react-icons/si";
-import { FaJava } from "react-icons/fa";
+  AndroidIcon,
+  CssIcon,
+  EclipseIcon,
+  FirebaseIcon,
+  HtmlIcon,
+  IllustratorIcon,
+  JavaIcon,
+  JavaScriptIcon,
+  JQueryIcon,
+  KotlinIcon,
+  NextIcon,
+  PhotoshopIcon,
+  ReactLogoIcon,
+  TailwindIcon,
+  TypeScriptIcon,
+  type IconComponent,
+} from "@/components/common/BrandIcons";
 import { TechStackIcon } from "@/components/common/Icons";
+import { createElement } from "react";
 
 /**
  * Mapping of technology names to their corresponding icon components.
  * Normalizes technology names by converting to lowercase and removing spaces.
  */
-const TECH_ICON_MAP: Record<string, IconType> = {
-  android: SiAndroid,
-  "next.js": SiNextdotjs,
-  nextjs: SiNextdotjs,
-  react: SiReact,
-  typescript: SiTypescript,
-  tailwindcss: SiTailwindcss,
-  tailwind: SiTailwindcss,
-  html: SiHtml5,
-  css: SiCss3,
-  javascript: SiJavascript,
-  firebase: SiFirebase,
-  jquery: SiJquery,
-  adobephotoshop: SiAdobephotoshop,
-  photoshop: SiAdobephotoshop,
-  adobeillustrator: SiAdobeillustrator,
-  illustrator: SiAdobeillustrator,
-  eclipseide: SiEclipseide,
-  eclipse: SiEclipseide,
-  kotlin: SiKotlin,
-  java: FaJava,
+const GenericTechIcon: IconComponent = (props) =>
+  createElement(TechStackIcon, props);
+
+const TECH_ICON_MAP: Record<string, IconComponent> = {
+  android: AndroidIcon,
+  "next.js": NextIcon,
+  nextjs: NextIcon,
+  react: ReactLogoIcon,
+  typescript: TypeScriptIcon,
+  tailwindcss: TailwindIcon,
+  tailwind: TailwindIcon,
+  html: HtmlIcon,
+  css: CssIcon,
+  javascript: JavaScriptIcon,
+  firebase: FirebaseIcon,
+  jquery: JQueryIcon,
+  adobephotoshop: PhotoshopIcon,
+  photoshop: PhotoshopIcon,
+  adobeillustrator: IllustratorIcon,
+  illustrator: IllustratorIcon,
+  eclipseide: EclipseIcon,
+  eclipse: EclipseIcon,
+  kotlin: KotlinIcon,
+  java: JavaIcon,
 };
 
 /**
@@ -58,11 +62,11 @@ const normalizeTechName = (tech: string): string => {
  * Falls back to a generic TechStackIcon if no specific icon is found.
  *
  * @param tech - The technology name (e.g., "React", "Next.js", "TypeScript")
- * @returns The corresponding IconType component
+ * @returns The corresponding icon component
  */
-export const getTechIcon = (tech: string): IconType => {
+export const getTechIcon = (tech: string): IconComponent => {
   const normalizedTech = normalizeTechName(tech);
-  return TECH_ICON_MAP[normalizedTech] ?? (TechStackIcon as unknown as IconType);
+  return TECH_ICON_MAP[normalizedTech] ?? GenericTechIcon;
 };
 
 /**

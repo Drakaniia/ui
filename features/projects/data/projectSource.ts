@@ -1,16 +1,10 @@
 import { projects } from "@/.source/server";
-import type { Source, SourceConfig } from "fumadocs-core/source";
-import { loader } from "fumadocs-core/source";
+import { createContentSource } from "@/lib/content/fumadocs";
 import type { ProjectType } from "../types/ProjectType";
 import type { ProjectFrontmatter } from "../types/ProjectFrontmatter";
 import { formatDate, parseDate } from "@/lib/utils";
 
-const projectsDocs = projects as unknown as { toFumadocsSource: () => unknown };
-
-export const projectsSource = loader({
-  baseUrl: "/projects",
-  source: projectsDocs.toFumadocsSource() as Source<SourceConfig>,
-});
+export const projectsSource = createContentSource("/projects", projects);
 
 type Page = ReturnType<typeof projectsSource.getPages>[number];
 
@@ -51,11 +45,11 @@ export function getProjects(): ProjectType[] {
     .sort((a, b) => {
       const weightA = a.weight ?? 0;
       const weightB = b.weight ?? 0;
-      
+
       if (weightA !== weightB) {
         return weightB - weightA;
       }
-      
+
       const dateA = parseDate(a.toDate ?? a.fromDate);
       const dateB = parseDate(b.toDate ?? b.fromDate);
       return dateB - dateA;

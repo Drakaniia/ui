@@ -51,3 +51,5 @@ posthog-setup-report.md
 
 
 /generated/prisma
+/.source
+/.omo

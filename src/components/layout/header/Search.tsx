@@ -6,16 +6,12 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { highlightMatches, renderMarkdownContent, trackEvent } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCommandState } from "cmdk";
 import {
-  CornerDownLeftIcon,
   MoonStarIcon,
   SearchIcon,
   SunMediumIcon,
-  type LucideProps,
 } from "lucide-react";
 import { useTheme } from "next-themes";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
@@ -31,70 +27,12 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { Kbd } from "@/components/ui/kbd";
-import { Separator } from "@/components/ui/separator";
-import { NAVIGATION_LINKS, SOCIAL_LINKS } from "@/lib/config";
-
-// --- Types ---
-
-type CommandLinkItem = {
-  title: string;
-  href: string;
-  icon?: React.ComponentType<LucideProps>;
-  iconImage?: string;
-  keywords?: string[];
-  openInNewTab?: boolean;
-};
-
-type CommandKind = "command" | "page" | "link";
-
-// --- Constants & Helpers ---
-
-// Flatten navigation links for the command menu
-const MENU_LINKS: CommandLinkItem[] = NAVIGATION_LINKS.flatMap((link) => {
-  const mainLink: CommandLinkItem = {
-    title: link.label,
-    href: link.href,
-    icon: link.icon,
-  };
-
-  if (link.subNavigationLinks?.length) {
-    return link.subNavigationLinks.map((sub) => ({
-      title: sub.label,
-      href: sub.href,
-      icon: sub.icon,
-    }));
-  }
-
-  return [mainLink];
-});
-
-// Prepare social links for the command menu
-const SOCIAL_COMMAND_LINKS: CommandLinkItem[] = SOCIAL_LINKS.map((link) => ({
-  title: link.label,
-  href: link.href,
-  icon: link.icon as React.ComponentType<LucideProps>,
-  openInNewTab: true,
-}));
-
-// Map command titles to their "kind" (e.g. "page", "link", "command")
-// Keys are stored in lowercase to match cmdk's default value behavior
-const COMMAND_META_MAP = new Map<string, { commandKind: CommandKind }>();
-
-// Populate the meta map
-COMMAND_META_MAP.set("light", { commandKind: "command" });
-COMMAND_META_MAP.set("dark", { commandKind: "command" });
-COMMAND_META_MAP.set("auto", { commandKind: "command" });
-
-SOCIAL_COMMAND_LINKS.forEach((item) => {
-  COMMAND_META_MAP.set(item.title.toLowerCase(), { commandKind: "link" });
-});
-
-const ENTER_ACTION_LABELS: Record<CommandKind, string> = {
-  command: "Run Command",
-  page: "Go to Page",
-  link: "Open Link",
-};
+import {
+  MENU_LINKS,
+  SOCIAL_COMMAND_LINKS,
+} from "./search/constants";
+import { CommandLinkGroup } from "./search/CommandLinkGroup";
+import { CommandMenuFooter } from "./search/CommandMenuFooter";
 
 /**
  * SearchButton Component
@@ -207,13 +145,6 @@ export function Search() {
         handleResultClick(result.slug);
       }
     }
-    // Navigate results with arrows if needed, but cmdk handles this naturally for CommandItems
-    // Actually, `cmdk` manages selection index internally.
-    // The user's snippet uses `selectedIndex` state to highlight manually?
-    // `cmdk` automatically selects the first item.
-    // The user's snippet has `aria-selected={index === selectedIndex}`.
-    // Maybe we should let `cmdk` handle selection unless we need custom behavior.
-    // But sticking to user snippet:
   };
 
   // Handle theme switching from the command menu
@@ -330,9 +261,7 @@ export function Search() {
                         className={cn(
                           "mt-2 cursor-pointer rounded-sm px-4 py-5 transition-colors dark:hover:bg-background/50",
                           index === selectedIndex && "bg-background/50",
-                          // index !== selectedIndex && "hover:bg-neutral-100", // cmdk handles hover
                         )}
-                        // aria-selected={index === selectedIndex} // cmdk handles this
                       >
                         <div className="space-y-2 w-full">
                           <h3 className="text-foreground text-lg font-semibold">
@@ -345,9 +274,6 @@ export function Search() {
                             )}
                           </p>
                           <div className="text-foreground mt-2 text-sm leading-relaxed line-clamp-2">
-                            {/* Render snippet of content match if possible, or just description */}
-                            {/* The snippet logic uses renderMarkdownContent on result.content. 
-                               result.content from getPostsBySearchQuery is the context snippet. */}
                             {result.content &&
                               renderMarkdownContent({
                                 content: result.content,
@@ -377,14 +303,6 @@ export function Search() {
                   )}
                 </CommandGroup>
               )}
-
-              {/* Existing Menus */}
-              {/* Only show these if we are NOT showing search results? 
-                  Or always show them?
-                  If I search "Contact", I might want the contact page link.
-                  The blog search might yield nothing.
-                  So better to keep them.
-              */}
 
               <CommandSeparator />
 
@@ -436,86 +354,6 @@ export function Search() {
 
         <CommandMenuFooter />
       </CommandDialog>
-    </>
-  );
-}
-
-// --- Sub-components ---
-
-/**
- * CommandLinkGroup
- *
- * Renders a group of links in the command menu.
- */
-function CommandLinkGroup({
-  heading,
-  links,
-  fallbackIcon,
-  onLinkSelect,
-}: {
-  heading: string;
-  links: CommandLinkItem[];
-  fallbackIcon?: React.ComponentType<LucideProps>;
-  onLinkSelect: (href: string, openInNewTab?: boolean) => void;
-}) {
-  return (
-    <CommandGroup heading={heading}>
-      {links.map((link) => {
-        const Icon = link?.icon ?? fallbackIcon ?? React.Fragment;
-        return (
-          <CommandItem
-            key={link.href}
-            keywords={link.keywords}
-            onSelect={() => onLinkSelect(link.href, link.openInNewTab)}
-          >
-            {link?.iconImage ? (
-              <Image
-                className="rounded-sm corner-squircle supports-corner-shape:rounded-[50%]"
-                src={link.iconImage}
-                alt={link.title}
-                width={16}
-                height={16}
-                unoptimized
-              />
-            ) : (
-              <Icon />
-            )}
-            {link.title}
-          </CommandItem>
-        );
-      })}
-    </CommandGroup>
-  );
-}
-
-/**
- * CommandMenuFooter
- *
- * Displays contextual actions at the bottom of the command menu (e.g., "Go to Page", "Open Link").
- */
-function CommandMenuFooter() {
-  // Get the currently selected command item value
-  const selectedCommandKind = useCommandState(
-    (state) => COMMAND_META_MAP.get(state.value)?.commandKind ?? "page",
-  );
-
-  return (
-    <>
-      <div className="flex h-10" />
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 border-t bg-zinc-100/30 px-4 text-xs font-medium dark:bg-zinc-800/30">
-        <div className="flex shrink-0 items-center gap-2">
-          <span>{ENTER_ACTION_LABELS[selectedCommandKind]}</span>
-          <Kbd>
-            <CornerDownLeftIcon />
-          </Kbd>
-          <Separator
-            orientation="vertical"
-            className="data-[orientation=vertical]:h-4"
-          />
-          <span className="text-muted-foreground">Exit</span>
-          <Kbd>Esc</Kbd>
-        </div>
-      </div>
     </>
   );
 }

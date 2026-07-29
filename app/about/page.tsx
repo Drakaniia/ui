@@ -15,6 +15,8 @@ import type { ComponentType } from "react";
 import Web from "@/features/about/components/Web";
 import LastModified from "@/components/common/LastModified";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
+import { GitHubContributions } from "@/components/github-contributions";
+import { getCachedContributions } from "@/lib/get-cached-contributions";
 
 
 // Validate SEO configuration to ensure all required fields are present
@@ -66,6 +68,8 @@ type MDXPageData = {
 export default async function AboutMePage() {
   const page = aboutSource.getPage(["about"]);
   if (!page) notFound();
+
+  const contributions = await getCachedContributions("Drakaniia");
 
   const pageData = page.data as MDXPageData;
   const MDX = pageData.body;
@@ -131,6 +135,16 @@ export default async function AboutMePage() {
           </DocsLayout>
         </div>
       </main>
+      <Divider short={true} />
+      <section className="mx-auto w-full max-w-5xl px-4 py-8">
+        <h2 className="mb-6 text-2xl font-semibold tracking-tight">
+          GitHub Activity
+        </h2>
+        <GitHubContributions
+          contributions={contributions}
+          githubProfileUrl="https://github.com/Drakaniia"
+        />
+      </section>
       <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}

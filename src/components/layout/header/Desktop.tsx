@@ -84,7 +84,7 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
   );
 
   return (
-    <NavigationMenu className="mx-auto hidden w-full md:flex">
+    <NavigationMenu className="mx-auto hidden w-full md:flex" delayDuration={0}>
       <div className="flex w-full items-center justify-between gap-2">
         <div className="flex items-center gap-4">
           <LogoButton />

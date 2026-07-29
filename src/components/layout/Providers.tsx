@@ -7,6 +7,7 @@ import { RootProvider } from "fumadocs-ui/provider/next";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
             options={{ showSpinner: false }}
           >
             <NuqsAdapter>
-              {children}
+              <TooltipProvider>
+                {children}
+              </TooltipProvider>
             </NuqsAdapter>
           </AppProgressProvider>
         </RootProvider>

@@ -32,13 +32,13 @@ function getBlogPostsUncached(): BlogPostType[] {
     if (pageWithFile.file?.path) {
       filePath = path.join(
         process.cwd(),
-        "features/blog/content",
+        "src/features/blog/content",
         pageWithFile.file.path,
       );
     } else if (slug) {
       filePath = path.join(
         process.cwd(),
-        "features/blog/content",
+        "src/features/blog/content",
         `${slug}.mdx`,
       );
     }

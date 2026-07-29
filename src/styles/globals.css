@@ -88,12 +88,20 @@
   }
 }
 
-@utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:left-1/2 before:-translate-x-1/2 before:-z-1 before:h-px before:w-screen before:bg-edge;
+@utility screen-line-top {
+  @apply relative;
+  &::before {
+    content: "";
+    @apply absolute top-0 left-[-100vw] -z-1 h-px w-[200vw] bg-edge;
+  }
 }
 
-@utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:left-1/2 after:-translate-x-1/2 after:-z-1 after:h-px after:w-screen after:bg-edge;
+@utility screen-line-bottom {
+  @apply relative;
+  &::after {
+    content: "";
+    @apply absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw] bg-edge;
+  }
 }
 
 @utility step {
@@ -194,6 +202,8 @@
 
   --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.25);
 
+  --header-height: 3.5rem;
+
   /* Custom colors */
   /* blue #0072e4 */
   --highlight-blue: oklch(0.55 0.19 250);
@@ -292,6 +302,8 @@
   --selection-foreground: oklch(0.141 0.005 285.823);
 
   --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
+
+  --header-height: 3.5rem;
 }
 
 @layer base {
@@ -335,7 +347,7 @@
   }
 
   [id] {
-    @apply scroll-mt-18;
+    @apply scroll-mt-(--header-height);
   }
 
   @keyframes show-top-mask {

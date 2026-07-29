@@ -14,7 +14,7 @@ export default function Section({
   return (
     <div
       className={cn(
-        "screen-line-after w-full max-w-5xl border-x border-edge mx-auto",
+        "screen-line-bottom w-full max-w-5xl border-x border-edge mx-auto",
         className,
       )}
     >

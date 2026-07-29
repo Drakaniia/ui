@@ -6,7 +6,7 @@ const defaultClass =
 
 export default function Inspiration() {
   return (
-    <div className="relative screen-line-before max-w-5xl w-full mx-auto border-x border-edge py-4">
+    <div className="relative screen-line-top max-w-5xl w-full mx-auto border-x border-edge py-4">
 
       <p className="text-muted-foreground hidden text-center text-sm leading-5 sm:block max-w-xl mx-auto">
         Inspired by{" "}

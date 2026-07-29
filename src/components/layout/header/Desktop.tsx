@@ -11,7 +11,6 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { cn } from "@/lib/utils";
@@ -22,11 +21,8 @@ interface Props {
   activePath: string;
 }
 
-// Reusable styles
-const navItemStyles = {
-  base: "text-md font-semibold transition-colors duration-200",
-  active: "bg-accent text-md font-semibold border border-dashed border-black/10 dark:border-white/10",
-};
+// Reusable styles - matching chanhdai.com minimal nav style
+const navBase = "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground";
 
 const navigationComponents: Record<string, React.ComponentType> = {
   About: AboutMenu,
@@ -48,15 +44,6 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
     [activePath],
   );
 
-  const getNavItemClassName = useCallback(
-    (path: string) =>
-      cn(
-        navigationMenuTriggerStyle(),
-        isActive(path) ? navItemStyles.active : navItemStyles.base,
-      ),
-    [isActive],
-  );
-
   const renderNavigationItem = useCallback(
     (link: (typeof NAVIGATION_LINKS)[0]) => {
       const isDropdown =
@@ -67,7 +54,7 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
           <NavigationMenuItem key={link.href}>
             <NavigationMenuTrigger
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={getNavItemClassName(link.href)}
+              className={cn(navBase, "cursor-pointer", "data-[state=open]:text-foreground")}
             >
               {link.label}
             </NavigationMenuTrigger>
@@ -86,34 +73,32 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
           <NavigationMenuLink
             href={link.href}
             aria-current={isActive(link.href) ? "page" : undefined}
-            className={getNavItemClassName(link.href)}
+            className={cn(navBase)}
           >
-            <div className="flex items-center gap-1">{link.label}</div>
+            {link.label}
           </NavigationMenuLink>
         </NavigationMenuItem>
       );
     },
-    [isActive, getNavItemClassName],
+    [isActive],
   );
 
   return (
-    <NavigationMenu className="mx-auto hidden w-full max-w-5xl md:block">
-      <div className="flex h-18 w-full items-center justify-between">
-        <div className="flex flex-1 justify-start">
+    <NavigationMenu className="mx-auto hidden w-full md:flex">
+      <div className="flex w-full items-center justify-between gap-2">
+        <div className="flex items-center gap-4">
           <LogoButton />
+          <NavigationMenuList
+            className="flex items-center gap-4"
+            aria-label="Main navigation"
+          >
+            {NAVIGATION_LINKS.map(renderNavigationItem)}
+          </NavigationMenuList>
         </div>
-        <NavigationMenuList
-          className="flex items-center gap-5"
-          aria-label="Main navigation"
-        >
-          {NAVIGATION_LINKS.map(renderNavigationItem)}
-        </NavigationMenuList>
 
-        <div className="flex flex-1 items-center justify-end gap-1.5">
-          <GithubButton />
-          <span className="mx-2 flex h-4 w-px bg-border" />
+        <div className="flex items-center gap-1.5">
           <SearchButton />
-          <span className="mx-2 flex h-4 w-px bg-border" />
+          <GithubButton />
           <ThemeToggle />
         </div>
       </div>

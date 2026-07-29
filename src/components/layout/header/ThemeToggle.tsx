@@ -25,12 +25,12 @@ const ThemeToggle = () => {
   return (
     <Button
       variant="ghost"
-      size="icon"
+      size="icon-sm"
       onClick={switchTheme}
-      className="corner-squircle rounded-xl text-foreground "
+      className="text-foreground"
     >
-      <MoonIcon className="hidden size-6 dark:block" />
-      <SunIcon className="size-6 dark:hidden" />
+      <MoonIcon className="hidden size-4 dark:block" />
+      <SunIcon className="size-4 dark:hidden" />
       <span className="sr-only">Theme Toggle</span>
     </Button>
   );

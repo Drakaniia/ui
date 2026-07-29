@@ -5,15 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
 
-// Logo component with avatar and brand name
+// Logo - compact mark style matching chanhdai.com
 const Logo = memo(({ className }: { className?: string }) => {
   return (
     <Link
-      className={cn("group flex items-center gap-2", className)}
+      className={cn("flex shrink-0 items-center", className)}
       href="/"
       aria-label="Go to homepage"
     >
-      <div className="relative size-6 shrink-0 overflow-hidden rounded-full">
+      <div className="relative size-7 shrink-0 overflow-hidden rounded-full">
         <Image
           src="/images/logo.png"
           alt="HireTim logo"
@@ -23,9 +23,6 @@ const Logo = memo(({ className }: { className?: string }) => {
           priority
         />
       </div>
-      <span className="text-foreground group-hover:text-foreground/80 text-xl font-semibold group-hover:underline group-hover:underline-offset-6 md:text-lg">
-        HireTim
-      </span>
     </Link>
   );
 });

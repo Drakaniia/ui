@@ -12,24 +12,18 @@ interface Props {
 
 const Mobile: FC<Props> = ({ currentPath, isOpen, onOpenChange }) => {
   return (
-    <nav className="mx-auto w-full max-w-5xl md:hidden">
-      <div className="flex h-18 w-full items-center justify-between">
-        <div className="flex flex-1 justify-start">
-          <MenuToggle
-            currentPath={currentPath}
-            isOpen={isOpen}
-            onOpenChange={onOpenChange}
-          />
-        </div>
-        <div className="flex flex-1 justify-center">
-          <Logo />
-        </div>
+    <nav className="flex w-full items-center justify-between md:hidden">
+      <div className="flex items-center gap-2">
+        <MenuToggle
+          currentPath={currentPath}
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+        />
+        <Logo />
+      </div>
 
-        <div className="flex flex-1 items-center justify-end gap-1.5">
-          <Search />
-          <span className="mx-2 flex h-4 w-px bg-border" />
-          <ThemeToggle />
-        </div>
+      <div className="flex items-center gap-1.5">          <Search enableHotkeys={false} />
+        <ThemeToggle />
       </div>
     </nav>
   );

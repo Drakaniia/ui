@@ -18,8 +18,9 @@ export default function GitHubStars({
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
-          className="gap-1.5 pr-1.5 pl-2 rounded-xl corner-squircle"
+          className="gap-1.5 border-none px-1.5"
           variant="ghost"
+          size="sm"
           asChild
         >
           <a
@@ -30,7 +31,7 @@ export default function GitHubStars({
           >
             <svg
               aria-hidden="true"
-              className="-translate-y-px size-5"
+              className="size-4"
               viewBox="0 0 24 24"
             >
               <path
@@ -38,7 +39,9 @@ export default function GitHubStars({
                 fill="currentColor"
               />
             </svg>
-            <span className="text-sm text-muted-foreground tabular-nums">
+            <span
+              className="text-[0.8125rem]/none text-muted-foreground tabular-nums"
+            >
               {new Intl.NumberFormat("en-US", {
                 notation: "compact",
                 compactDisplay: "short",

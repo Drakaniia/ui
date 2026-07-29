@@ -10,14 +10,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import type { FC } from "react";
 import React, { memo, useCallback } from "react";
@@ -36,88 +34,71 @@ const extractActivePath = (path: string): string => {
 const MenuToggle: FC<Props> = memo(
   ({ currentPath, className, isOpen, onOpenChange }) => {
     const activePath = extractActivePath(currentPath);
-    // Removed local state: const [isOpen, setIsOpen] = useState(false);
-    // Removed local state: const [isLoading, setIsLoading] = useState(false); Note: isLoading seems local to the navigation action, but let's check if it needs to be lifted.
-    // Wait, isLoading was used for SubNavigationItem. It seems safe to keep isLoading local as it's UI state for the transition, NOT the menu open state.
-    // Let's re-add isLoading.
 
     const [isLoading, setIsLoading] = React.useState(false);
 
-    const toggleSheet = useCallback(() => {
-      onOpenChange(!isOpen);
-    }, [isOpen, onOpenChange]);
-
-    const handleKeyDown = useCallback(
-      (e: React.KeyboardEvent) => {
-        if (e.key === "Escape") {
-          onOpenChange(false);
-        }
+    const handleOpenChange = useCallback(
+      (open: boolean) => {
+        onOpenChange(open);
       },
       [onOpenChange],
     );
 
     const handleNavigation = useCallback(() => {
       setIsLoading(true);
-      toggleSheet();
-      // Reset loading state after a short delay to ensure smooth transition
+      onOpenChange(false);
       setTimeout(() => setIsLoading(false), 300);
-    }, [toggleSheet]);
+    }, [onOpenChange]);
 
     return (
-      <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetTrigger asChild>
+      <Popover open={isOpen} onOpenChange={handleOpenChange} modal>
+        <PopoverTrigger asChild>
           <Button
-            onClick={toggleSheet}
-            onKeyDown={handleKeyDown}
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             className={cn(
-              "group hover:bg-accent rounded-xl corner-squircle",
+              "group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent",
               className,
             )}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
           >
-            {isOpen ? (
-              <X className="text-foreground group-hover:text-accent-foreground size-5" />
-            ) : (
-              <Menu className="text-foreground group-hover:text-accent-foreground size-5" />
-            )}
+            <span
+              className={cn(
+                "flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform",
+                isOpen && "translate-y-0.75 rotate-45",
+              )}
+            />
+            <span
+              className={cn(
+                "flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform",
+                isOpen && "-translate-y-0.75 -rotate-45",
+              )}
+            />
           </Button>
-        </SheetTrigger>
-        <SheetContent
-          side="left"
-          className="z-1 mt-10"
-          onKeyDown={handleKeyDown}
-          id="mobile-navigation"
+        </PopoverTrigger>          <PopoverContent
+          className="w-56 rounded-xl p-1"
+          side="bottom"
+          align="start"
+          sideOffset={8}
         >
-          <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
-
-          <div className="bg-background">
-            <ScrollArea className="h-[calc(100vh-10rem)]">
-              <Accordion type="single" collapsible>
-                {NAVIGATION_LINKS.map((menuItem) => {
-                  const isActive = activePath === menuItem.href;
-                  return menuItem.href === "/about" &&
-                    menuItem.subNavigationLinks ? (
-                    <AccordionItem key={menuItem.href} value={menuItem.href}>
+          <ScrollArea className="max-h-[70vh]">
+            <div className="flex flex-col">
+              {NAVIGATION_LINKS.map((menuItem) => {
+                const isActive = activePath === menuItem.href;
+                return menuItem.href === "/about" &&
+                  menuItem.subNavigationLinks ? (
+                  <Accordion key={menuItem.href} type="single" collapsible>
+                    <AccordionItem value={menuItem.href} className="border-none">
                       <AccordionTrigger
                         className={cn(
-                          "group inline-flex w-full gap-2 px-6 py-4",
-                          {
-                            "bg-accent/50 shadow-xs": isActive,
-                            "hover:bg-accent hover:shadow-xs": !isActive,
-                          },
+                          "rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent",
                         )}
-                        aria-label={`${menuItem.label} menu`}
                       >
-                        <span className="text-foreground group-hover:text-accent-foreground">
-                          {menuItem.label}
-                        </span>
+                        {menuItem.label}
                       </AccordionTrigger>
-                      <AccordionContent>
-                        <ul className="divide-border divide-y">
+                      <AccordionContent className="pb-0">
+                        <ul className="flex flex-col gap-0.5 pl-2">
                           {menuItem.href === "/about" &&
                             menuItem.subNavigationLinks.map((subItem) => (
                               <li key={subItem.href}>
@@ -131,7 +112,7 @@ const MenuToggle: FC<Props> = memo(
                                       ? React.createElement(subItem.icon)
                                       : null
                                   }
-                                  className="group flex w-full gap-2 px-6 py-4"
+                                  className="flex w-full gap-2 rounded-lg px-3 py-2"
                                   isLoading={isLoading}
                                 />
                               </li>
@@ -139,32 +120,25 @@ const MenuToggle: FC<Props> = memo(
                         </ul>
                       </AccordionContent>
                     </AccordionItem>
-                  ) : (
-                    <li key={menuItem.href} className="list-none">
-                      <Link
-                        href={menuItem.href}
-                        className={cn(
-                          "group border-border inline-flex w-full gap-2 border-b px-6 py-4",
-                          {
-                            "bg-accent/50 shadow-xs": isActive,
-                            "hover:bg-accent hover:shadow-xs": !isActive,
-                          },
-                        )}
-                        onClick={() => handleNavigation()}
-                        aria-current={isActive ? "page" : undefined}
-                      >
-                        <span className="text-foreground group-hover:text-accent-foreground font-medium">
-                          {menuItem.label}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </Accordion>
-            </ScrollArea>
-          </div>
-        </SheetContent>
-      </Sheet>
+                  </Accordion>
+                ) : (
+                  <Link
+                    key={menuItem.href}
+                    href={menuItem.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent",
+                    )}
+                    onClick={() => handleNavigation()}
+                  >
+                    {menuItem.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </ScrollArea>
+        </PopoverContent>
+      </Popover>
     );
   },
 );

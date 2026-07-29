@@ -18,6 +18,7 @@ import { useHotkeys } from "react-hotkeys-hook";
 
 import ContrastIcon from "./ContrastIcon";
 import { Button } from "@/components/ui/button";
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import {
   CommandDialog,
   CommandEmpty,
@@ -40,7 +41,7 @@ import { CommandMenuFooter } from "./search/CommandMenuFooter";
  * Displays a search button that triggers a command menu (CMDK) dialog.
  * Supports keyboard shortcuts (Cmd+K / Ctrl+K / /) to open.
  */
-export function Search() {
+export function Search({ enableHotkeys = true }: { enableHotkeys?: boolean }) {
   const router = useRouter();
   const { setTheme } = useTheme();
   const [open, setOpen] = useState(false);
@@ -55,7 +56,7 @@ export function Search() {
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Toggle command menu with keyboard shortcuts
+  // Toggle command menu with keyboard shortcuts (only register once)
   useHotkeys("mod+k, slash", (e) => {
     e.preventDefault();
     setOpen((prevOpen) => {
@@ -70,7 +71,7 @@ export function Search() {
       }
       return !prevOpen;
     });
-  });
+  }, { enabled: enableHotkeys });
 
   // Analytics for search
   useEffect(() => {
@@ -162,10 +163,12 @@ export function Search() {
 
   return (
     <>
-      {/* Trigger Button */}
+      {/* Trigger Button with macOS-style keyboard shortcut badge */}
       <Button
+        data-slot="command-menu-trigger"
         variant="ghost"
-        size="icon"
+        size="sm"
+        className="gap-1.5 border-none px-1.5 text-muted-foreground will-change-[scale] select-none"
         aria-label="Search"
         onClick={() => {
           setOpen(true);
@@ -174,9 +177,17 @@ export function Search() {
             properties: { method: "click" },
           });
         }}
-        className="corner-squircle rounded-xl"
       >
-        <SearchIcon className="size-5 shrink-0" />
+        <SearchIcon />
+        <span className="font-sans text-sm/4 font-medium sm:hidden">Search…</span>
+        <KbdGroup className="hidden gap-0.75 sm:in-[.os-macos_&]:flex">
+          <Kbd className="w-5 min-w-auto">⌘</Kbd>
+          <Kbd className="w-5 min-w-auto">K</Kbd>
+        </KbdGroup>
+        <KbdGroup className="hidden gap-0.75 sm:not-[.os-macos_&]:flex">
+          <Kbd>Ctrl</Kbd>
+          <Kbd className="w-5 min-w-auto">K</Kbd>
+        </KbdGroup>
       </Button>
 
       {/* Command Menu Dialog */}

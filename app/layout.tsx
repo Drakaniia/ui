@@ -5,8 +5,8 @@ import Script from "next/script";
 import type { Person, WebSite, WithContext } from "schema-dts";
 
 import ConsentManager from "@/features/privacy/components/ConsentManager";
-import { Providers } from "@/components/Providers";
-import Header from "@/components/Header";
+import { Providers } from "@/components/layout/Providers";
+import Header from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/main/SkipLink";
 import {
   AUTHOR,
@@ -22,7 +22,7 @@ import { getBaseUrl } from "@/lib/utils";
 import type { HeadType } from "@/types";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import Footer from "@/components/Footer"
+import Footer from "@/components/layout/Footer"
 
 import { ScrollToTop } from "@/components/layout/main/ScrollToTop";
 

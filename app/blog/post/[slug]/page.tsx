@@ -1,7 +1,7 @@
 
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import LastModified from "@/components/common/LastModified";
-import Divider from "@/components/Divider";
+import Divider from "@/components/layout/Divider";
 import { DocsLayout } from "@/components/fuma/DocsLayout";
 import { DocsBody, DocsPage } from "@/components/fuma/DocsPage";
 import BlogPostMetaData from "@/features/blog/components/BlogPostMetaData";

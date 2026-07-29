@@ -1,5 +1,5 @@
 import Contact from "@/components/layout/main/Contact";
-import Divider from "@/components/Divider";
+import Divider from "@/components/layout/Divider";
 import { HEAD } from "@/lib/config";
 import ProjectList from "@/features/projects/components/ProjectList";
 import { getBaseUrl } from "@/lib/utils";

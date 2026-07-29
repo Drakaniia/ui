@@ -16,10 +16,10 @@ import {
 
 
 export const about = defineDocs({
-  dir: "features/about/content",
+  dir: "src/features/about/content",
   docs: defineCollections({
     type: "doc",
-    dir: "features/about/content",
+    dir: "src/features/about/content",
     schema: frontmatterSchema.extend({
       title: z.string(),
       description: z.string().optional(),
@@ -32,10 +32,10 @@ export const about = defineDocs({
 });
 
 export const webApps = defineDocs({
-  dir: "features/about/content/web-apps",
+  dir: "src/features/about/content/web-apps",
   docs: defineCollections({
     type: "doc",
-    dir: "features/about/content/web-apps",
+    dir: "src/features/about/content/web-apps",
     schema: baseProjectSchema.extend({
       imageUrl: baseProjectSchema.shape.imageUrl.unwrap(),
       imageAlt: baseProjectSchema.shape.imageAlt.unwrap(),
@@ -44,45 +44,45 @@ export const webApps = defineDocs({
 });
 
 export const projects = defineDocs({
-  dir: "features/projects/content",
+  dir: "src/features/projects/content",
   docs: defineCollections({
     type: "doc",
-    dir: "features/projects/content",
+    dir: "src/features/projects/content",
     schema: baseProjectSchema,
   }),
 });
 
 export const experience = defineDocs({
-  dir: "features/experience/content",
+  dir: "src/features/experience/content",
 });
 
 export const education = defineDocs({
-  dir: "features/education/content",
+  dir: "src/features/education/content",
 });
 
 export const blog = defineDocs({
-  dir: "features/blog/content",
+  dir: "src/features/blog/content",
   docs: defineCollections({
     type: "doc",
-    dir: "features/blog/content",
+    dir: "src/features/blog/content",
     schema: blogPostSchema,
   }),
 });
 
 export const privacy = defineDocs({
-  dir: "features/privacy/content",
+  dir: "src/features/privacy/content",
   docs: defineCollections({
     type: "doc",
-    dir: "features/privacy/content",
+    dir: "src/features/privacy/content",
     schema: privacySchema,
   }),
 });
 
 export const changelog = defineDocs({
-  dir: "features/changelog/content",
+  dir: "src/features/changelog/content",
   docs: defineCollections({
     type: "doc",
-    dir: "features/changelog/content",
+    dir: "src/features/changelog/content",
     schema: changelogSchema,
   }),
 });

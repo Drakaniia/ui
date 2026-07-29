@@ -1,6 +1,6 @@
 import Contact from "@/components/layout/main/Contact";
 import Title from "@/components/layout/main/Title";
-import Divider from "@/components/Divider";
+import Divider from "@/components/layout/Divider";
 import { HEAD } from "@/lib/config";
 import { getBaseUrl } from "@/lib/utils";
 import type { HeadType } from "@/types";

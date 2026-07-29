@@ -104,7 +104,6 @@ const config = {
   },
 };
 const withMDX = createMDX({
-  // customise the config file path
-  // configPath: "source.config.ts"
+  configPath: "./src/source.config.ts",
 });
 export default withBundleAnalyzer(withMDX(config));

@@ -2,7 +2,7 @@ import Contact from "@/components/layout/main/Contact";
 import { DocsLayout } from "@/components/fuma/DocsLayout";
 import { DocsBody, DocsPage } from "@/components/fuma/DocsPage";
 import Title from "@/components/layout/main/Title";
-import Divider from "@/components/Divider";
+import Divider from "@/components/layout/Divider";
 import { HEAD } from "@/lib/config";
 import { aboutSource } from "@/features/about/data/source";
 import { getBaseUrl } from "@/lib/utils";

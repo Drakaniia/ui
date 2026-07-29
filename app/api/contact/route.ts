@@ -1,4 +1,4 @@
-import { contactFormSchema } from "@/features/contact/helpers/validations";
+import { contactFormSchema } from "@/features/contact/lib/validations";
 import { getIdentifier, rateLimit } from "@/lib/utils";
 import { escape } from "html-escaper";
 import { NextResponse } from "next/server";

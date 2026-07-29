@@ -1,4 +1,4 @@
-import Divider from "@/components/Divider";
+import Divider from "@/components/layout/Divider";
 import HeroSection from "@/features/home/components/HeroSection";
 import Title from "@/components/layout/main/Title";
 import Contact from "@/components/layout/main/Contact";

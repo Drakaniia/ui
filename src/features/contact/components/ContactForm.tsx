@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   contactFormSchema,
   type ContactFormValues,
-} from "@/features/contact/helpers/validations";
+} from "@/features/contact/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm } from "react-hook-form";

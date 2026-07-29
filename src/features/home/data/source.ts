@@ -109,7 +109,7 @@ export function GET_TESTIMONIALS() {
       authorName: "shadcn",
       authorBio: "@shadcn",
       url: "https://x.com/shadcn/status/1930094628885471387",
-      quote: "Someone hire Tim.",
+      quote: "Someone hire Alistair."
     },
     {
       authorAvatar: "https://unavatar.io/twitter/shadcn",
@@ -152,7 +152,7 @@ export function GET_TESTIMONIALS() {
       authorBio: "@danielcranney",
       url: "https://x.com/danielcranney/status/1949919177437003788",
       quote:
-        "Tim is out here running marathons with his domain name on his chest, can somebody HIRE TIM PLEASE",
+        "Alistair is out here running marathons with his domain name on his chest, can somebody HIRE ALISTAIR PLEASE"
     },
     {
       authorAvatar: "https://unavatar.io/twitter/EonWeaveLabs",
@@ -160,7 +160,7 @@ export function GET_TESTIMONIALS() {
       authorBio: "@EonWeaveLabs",
       url: "https://x.com/EonWeaveLabs/status/1930622440578732190",
       quote:
-        "The fact that you made this your cover photo shows you understand personal branding better than most agencies. Whoever hires Tim is getting someone who thinks strategically!",
+        "The fact that you made this your cover photo shows you understand personal branding better than most agencies. Whoever hires Alistair is getting someone who thinks strategically!",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/hiretimsf",
@@ -175,14 +175,14 @@ export function GET_TESTIMONIALS() {
       authorName: "preet",
       authorBio: "@preetsuthar17",
       url: "https://x.com/preetsuthar17/status/1932667733964886198",
-      quote: "Someone hire Tim!",
+      quote: "Someone hire Alistair!",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/danielcranney",
       authorName: "Daniel Cranney 🇬🇧",
       authorBio: "@danielcranney",
       url: "https://x.com/danielcranney/status/1937084213175456041",
-      quote: "It's Monday so it's the perfect day to hire Tim",
+      quote: "It's Monday so it's the perfect day to hire Alistair",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/iamncdai",
@@ -203,7 +203,7 @@ export function GET_TESTIMONIALS() {
       authorName: "The Best Codes",
       authorBio: "@the_best_codes",
       url: "https://x.com/the_best_codes/status/2006158234952868134",
-      quote: "Someone hire Tim",
+      quote: "Someone hire Alistair",
     },
     {
       authorAvatar: "https://unavatar.io/youtube/DThompsonDev",

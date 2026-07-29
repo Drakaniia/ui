@@ -77,7 +77,7 @@ export default async function AboutMePage() {
     pageData.imageUrlMobile ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
-    "Professional headshot of Tim, a Frontend Developer with 5 years of experience";
+    "Professional headshot of Alistair, a Frontend Developer with 5 years of experience";
 
   return (
     <>
@@ -112,7 +112,7 @@ export default async function AboutMePage() {
         </div>
         <Divider short={true}/>
         <Title
-          title={title ?? "Hello, I'm Tim"}
+          title={title ?? "Hello, I'm Alistair"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-about"
         />

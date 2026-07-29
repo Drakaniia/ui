@@ -8,8 +8,8 @@ export async function GET() {
   );
 
   const feed = new Feed({
-    title: "Tim's Blog RSS Feed",
-    description: "Latest blog posts from Tim",
+    title: "Alistair's Blog RSS Feed",
+    description: "Latest blog posts from Alistair",
     id: getBaseUrl(),
     link: getBaseUrl(),
     language: "en",

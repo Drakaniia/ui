@@ -13,7 +13,7 @@ function HeroContent() {
   return (
     <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
       <h1 className="text-foreground px-4 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left py-2">
-        Hello, I&apos;m Tim
+        Hello, I&apos;m Alistair
       </h1>
 
       <p className="text-foreground/80 px-4 text-[16px] text-left py-4 leading-[32px] text-pretty">
@@ -80,7 +80,7 @@ function HeroContent() {
               href="/about"
               className="px-6 py-5 text-[16px] font-semibold w-full sm:w-auto"
             >
-              Learn more about Tim
+              Learn more about Alistair
             </Link>
           </Button>
         </div>
@@ -102,7 +102,7 @@ export default function HeroSection() {
             <div className="hidden lg:block relative h-full w-full">
               <ImageWithLoader
                 src="/images/home/hero-desktop.jpg"
-                alt="Professional headshot of Tim, a Frontend Developer based in San Francisco Bay Area"
+                alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
                 fill
                 className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#1F2937]"
                 priority
@@ -113,7 +113,7 @@ export default function HeroSection() {
             <div className="block lg:hidden relative w-full">
               <ImageWithLoader
                 src="/images/home/hero-mobile.jpg"
-                alt="Professional headshot of Tim, a Frontend Developer based in San Francisco Bay Area"
+                alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
                 width={600}
                 height={400}
                 priority

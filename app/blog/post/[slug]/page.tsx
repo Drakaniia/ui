@@ -73,7 +73,7 @@ export async function generateMetadata({
     ? data.description.length > 155
       ? `${data.description.slice(0, 155)}...`
       : data.description
-    : `Read ${data.title} by Tim Baz.`;
+    : `Read ${data.title} by Alistair Ybañez.`;
 
   return {
     title: data.title || "Blog Post",
@@ -132,7 +132,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
   const prevPost = posts[postIndex + 1]; // Older
 
   const authorImage = post.authorAvatar ?? "";
-  const authorName = post.author ?? "Tim Baz";
+  const authorName = post.author ?? "Alistair Ybañez";
   const date = post.created;
   const category = post.category ?? "General";
   const readTime = post.readingTimeMinutes;

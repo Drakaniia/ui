@@ -2,9 +2,9 @@ import type { User } from "@/types";
 
 // --- User ---
 export const USER: User = {
-  firstName: "Tumur",
-  lastName: "Bazarragchaa",
-  displayName: "Tim",
+  firstName: "Alistair",
+  lastName: "Ybañez",
+  displayName: "Alistair",
   username: "hiretimsf",
   gender: "male",
   pronouns: "he/him",
@@ -16,7 +16,7 @@ export const USER: User = {
   ],
   address: "San Francisco, CA",
   phoneNumber: "", // E.164 format, base64 encoded
-  email: "hiretimsf@gmail.com",
+  email: "alistairybaez574@gmail.com",
   website: "https://hiretimsf.com",
   jobTitle: "Frontend Developer",
   jobs: [
@@ -27,7 +27,7 @@ export const USER: User = {
     },
   ],
   about: `
-Hello! I am Tim, a Frontend Developer based in San Francisco.
+Hello! I am Alistair Ybañez, a Frontend Developer based in San Francisco.
 
 I specialize in building high-quality web and mobile apps using modern technologies.
 
@@ -38,11 +38,9 @@ Connect with me to learn more about my work and projects!
   namePronunciationUrl: "",
   timeZone: "America/Los_Angeles",
   keywords: [
-    "Tumur Bazarragchaa",
-    "Tim Baz",
-    "Tumur",
-    "Bazarragchaa",
-    "Tim",
+    "Alistair Ybañez",
+    "Alistair",
+    "Ybañez",
     "frontend",
     "developer",
     "hire",

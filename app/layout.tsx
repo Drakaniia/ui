@@ -90,8 +90,8 @@ export const viewport: Viewport = {
 // Metadata configuration
 export const metadata: Metadata = {
   title: {
-    default: currentPageSEO?.title ?? "Hire Tim | Frontend Developer",
-    template: "%s | Hire Tim",
+    default: currentPageSEO?.title ?? "Alistair | Frontend Developer",
+    template: "%s | Alistair",
   },
   generator: AUTHOR.name,
   applicationName: SITE_INFO.name,

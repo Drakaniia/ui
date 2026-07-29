@@ -53,7 +53,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await getResendClient().emails.send({
       from: "Portfolio Contact <contact@hiretimsf.com>",
-      to: process.env.CONTACT_EMAIL || "hiretimsf@gmail.com",
+      to: process.env.CONTACT_EMAIL || "alistairybaez574@gmail.com",
       subject: `New Contact Form Submission from ${sanitizedName}`,
       replyTo: email,
       html: `

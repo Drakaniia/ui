@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
-  description: "The page you are looking for does not exist. Return to the homepage to explore Tim's portfolio.",
+  description: "The page you are looking for does not exist. Return to the homepage to explore Alistair's portfolio.",
   robots: {
     index: false,
     follow: true,

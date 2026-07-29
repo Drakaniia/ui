@@ -33,19 +33,19 @@ export function GET_FAMILY_PHOTOS(): PhotoType[] {
       src: "/images/about/about_me_01.jpg",
       width: 750,
       height: 881,
-      alt: "Tim's wedding photo showing a special moment with his wife",
+      alt: "Alistair's wedding photo showing a special moment with his wife",
     },
     {
       src: "/images/about/about_me_02.jpg",
       width: 750,
       height: 881,
-      alt: "Tim with his family in a warm family moment",
+      alt: "Alistair with his family in a warm family moment",
     },
     {
       src: "/images/about/about_me_03.jpg",
       width: 750,
       height: 881,
-      alt: "Tim running, showing his active lifestyle and fitness",
+      alt: "Alistair running, showing his active lifestyle and fitness",
     },
   ];
 }

@@ -3,12 +3,9 @@ import { truncateDescription, truncateTitle } from "@/lib/utils";
 
 // --- SEO ---
 export const KEYWORDS = [
-  "hire tim",
-  "Tumur Bazarragchaa",
-  "Tim Baz",
-  "Tumur",
-  "Bazarragchaa",
-  "Tim",
+  "Alistair Ybañez",
+  "Alistair",
+  "Ybañez",
   "frontend",
   "developer",
   "hire",
@@ -59,7 +56,7 @@ export const OPEN_GRAPH = {
 export const HEAD: HeadType[] = [
   {
     page: "Home",
-    title: truncateTitle("Tim | Frontend Developer | 5+ Years Exp"),
+    title: truncateTitle("Alistair | Frontend Developer | 5+ Years Exp"),
     description: truncateDescription(
       "Frontend Developer with 5+ years experience. Pixel-perfect execution in Next.js, React, & TypeScript. Building high-quality, user-centric web & mobile apps.",
     ),
@@ -67,9 +64,9 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "About",
-    title: truncateTitle("About Tim | Frontend Developer | 5+ Years Exp"),
+    title: truncateTitle("About Alistair | Frontend Developer | 5+ Years Exp"),
     description: truncateDescription(
-      "Learn about Tim Baz, a Frontend Developer in San Francisco with 5+ years of experience building web apps with React, Next.js, and TypeScript.",
+      "Learn about Alistair Ybañez, a Frontend Developer in San Francisco with 5+ years of experience building web apps with React, Next.js, and TypeScript.",
     ),
     slug: "/about",
   },
@@ -77,21 +74,21 @@ export const HEAD: HeadType[] = [
     page: "Experience",
     title: truncateTitle("Work Experience | Frontend Developer | 5+ Years Exp"),
     description: truncateDescription(
-      "Work experience of Tim, a Frontend Developer based in San Francisco Bay Area.",
+      "Work experience of Alistair, a Frontend Developer based in San Francisco Bay Area.",
     ),
     slug: "/experience",
   },
   {
     page: "Education",
     title: truncateTitle(
-      "Education of Tim | Frontend Developer | 5+ Years Exp",
+      "Education of Alistair | Frontend Developer | 5+ Years Exp",
     ),
-    description: truncateDescription("Education of Tim, a Frontend Developer."),
+    description: truncateDescription("Education of Alistair, a Frontend Developer."),
     slug: "/education",
   },
   {
     page: "Blog",
-    title: truncateTitle("Blog | Frontend Development Insights | Tim"),
+    title: truncateTitle("Blog | Frontend Development Insights | Alistair"),
     description: truncateDescription(
       "Thoughts on exploring new technologies and turning ideas into reality through code.",
     ),
@@ -99,7 +96,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Projects",
-    title: truncateTitle("Projects | High-Quality Web & Mobile Apps | Tim"),
+    title: truncateTitle("Projects | High-Quality Web & Mobile Apps | Alistair"),
     description: truncateDescription(
       "Showcasing applications built with Next.js, React, TypeScript and modern front-end technologies.",
     ),
@@ -108,7 +105,7 @@ export const HEAD: HeadType[] = [
   {
     page: "Contact",
     title: truncateTitle(
-      "Contact Tim | Hire a Frontend Developer | 5+ Years Exp",
+      "Contact Alistair | Hire a Frontend Developer | 5+ Years Exp",
     ),
     description: truncateDescription(
       "Have a project in mind? Let's connect. Open to remote and on-site opportunities in the San Francisco Bay Area.",
@@ -117,7 +114,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Privacy",
-    title: truncateTitle("Privacy Policy | Hire Tim"),
+    title: truncateTitle("Privacy Policy | Alistair"),
     description: truncateDescription(
       "Privacy policy for hiretimsf.com. Learn how your data is collected, used, and protected when visiting this site.",
     ),

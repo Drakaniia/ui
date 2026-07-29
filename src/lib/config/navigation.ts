@@ -76,7 +76,7 @@ export const NAVIGATION_LINKS: NavigationLinkType[] = [
 
 export const SOCIAL_LINKS: SocialLinkType[] = [
   {
-    href: "mailto:hiretimsf@gmail.com",
+    href: "mailto:alistairybaez574@gmail.com",
     icon: EmailIcon,
     label: "Email",
   },

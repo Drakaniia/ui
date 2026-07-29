@@ -8,9 +8,9 @@ export const META_THEME_COLORS = {
 
 // --- Site Info ---
 export const SITE_INFO = {
-  name: "Hire Tim",
+  name: "Alistair",
   url: getBaseUrl(),
-  alternateName: "Tumur Bazarragchaa",
+  alternateName: "Alistair Ybañez",
 };
 
 export const GITHUB_REPO_OWNER = "hiretimsf";
@@ -20,9 +20,9 @@ export const SOURCE_CODE_GITHUB_URL = `https://github.com/${SOURCE_CODE_GITHUB_R
 
 // --- Author ---
 export const AUTHOR = {
-  name: "Tim Baz",
+  name: "Alistair Ybañez",
   twitterUrl: "https://x.com/hiretimsf",
   twitterAddress: "@hiretimsf",
   githubUrl: "https://github.com/hiretimsf",
-  email: "hiretimsf@gmail.com",
+  email: "alistairybaez574@gmail.com",
 };

@@ -23,6 +23,8 @@ import {
   CodeBlockTabsTrigger,
   Pre,
 } from "./codeblock";
+import FigmaEmbed from "./figma-embed";
+import BehanceEmbed from "./behance-embed";
 
 function CustomLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const href = props.href || "#";
@@ -171,6 +173,8 @@ const defaultMdxComponents = {
   CalloutContainer,
   CalloutTitle,
   CalloutDescription,
+  FigmaEmbed,
+  BehanceEmbed,
 };
 
 import type { createRelativeLink as CreateRelativeLinkType } from "@/components/mdx/mdx.server";

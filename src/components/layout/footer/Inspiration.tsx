@@ -9,7 +9,7 @@ export default function Inspiration() {
     <div className="relative screen-line-top max-w-5xl w-full mx-auto border-x border-edge py-4">
 
       <p className="text-muted-foreground hidden text-center text-sm leading-5 sm:block max-w-xl mx-auto">
-        Inspired by{" "}
+        Heavily Inspired by{" "}
         <Link
           href="https://dub.co"
           target="_blank"

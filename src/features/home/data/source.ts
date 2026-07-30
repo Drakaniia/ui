@@ -1,10 +1,4 @@
 import type { FaqType } from "@/features/home/types/FaqType";
-import type { SkillType } from "@/features/home/types/SkillType";
-import {
-  NextIcon,
-  TailwindIcon,
-  TypeScriptIcon,
-} from "@/components/common/BrandIcons";
 import { projects } from "@/.source/server";
 import { createContentSource } from "@/lib/content/fumadocs";
 import { formatDate } from "@/lib/utils";
@@ -72,34 +66,6 @@ export function GET_FAQ(): FaqType[] {
     },
   ];
 }
-
-// --- Skills ---
-export const SKILLS: SkillType[] = [
-  { name: "Authorized", description: "to work in the United States" },
-  { name: "Based", description: "in the San Francisco Bay Area" },
-  {
-    name: "Love",
-    description: [
-      {
-        text: "Next.js",
-        icon: NextIcon,
-        className: "text-black dark:text-white",
-      },
-      {
-        text: "TailwindCSS",
-        icon: TailwindIcon,
-        className: "text-[#38bdf8]",
-      },
-      {
-        text: "TypeScript",
-        icon: TypeScriptIcon,
-        className: "text-[#3178c6]",
-      },
-    ],
-  },
-  { name: "Have", description: "a Computer Science degree" },
-  { name: "Speak", description: "English, German, and Mongolian" },
-];
 
 // --- Testimonials ---
 export function GET_TESTIMONIALS() {

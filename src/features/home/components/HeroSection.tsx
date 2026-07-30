@@ -2,12 +2,52 @@
 
 import { Button } from "@/components/ui/button";
 import Section from "@/components/layout/main/Section";
-import { SKILLS } from "@/features/home/data/source";
 import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
-import Link from "next/link";
-import { CircleCheck as CheckmarkIcon } from "lucide-react";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
+import Link from "next/link";
+import {
+  CodeXmlIcon,
+  LightbulbIcon,
+  MapPinIcon,
+  ClockIcon,
+  PhoneIcon,
+  MailIcon,
+  GlobeIcon,
+  UserIcon,
+} from "lucide-react";
+
+/* ─── Chanhdai-style info item primitives ─── */
+
+function IntroItem({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn("flex items-center gap-3 font-mono text-sm", className)}
+      {...props}
+    />
+  );
+}
+
+function IntroItemIcon({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "flex size-6 shrink-0 items-center justify-center",
+        "rounded-md border border-muted-foreground/15 bg-muted",
+        "ring-1 ring-border/50 ring-offset-1 ring-offset-background dark:ring-line",
+        "[&_svg]:pointer-events-none [&_svg]:text-muted-foreground",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function IntroItemContent({ className, ...props }: React.ComponentProps<"p">) {
+  return <p className={cn("text-balance", className)} {...props} />;
+}
+
+/* ─── Hero content ─── */
 
 function HeroContent() {
   return (
@@ -16,74 +56,80 @@ function HeroContent() {
         Hello, I&apos;m Alistair
       </h1>
 
-      <p className="text-foreground/80 px-4 text-[16px] text-left py-4 leading-[32px] text-pretty">
-        I&apos;m a Frontend Developer based in the San Francisco Bay Area. I
-        help people solve real-world problems by building web and mobile apps.
+      <p className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty">
+        Creating with code. Small details matter.
       </p>
 
-      <ul
-        className="text-foreground space-y-2 divide-y divide-dashed divide-black/10 dark:divide-white/10"
-        aria-label="Skills and qualifications"
-      >
-        {SKILLS.map((item, index) => (
-          <li
-            key={item.name || index}
-            className="relative py-2 pl-11 last:mb-0"
-          >
-            <CheckmarkIcon
-              aria-hidden="true"
-              className={cn(
-                "absolute left-4 size-5 text-green-500",
-                "top-1/2 -translate-y-1/2",
-              )}
-            />
-            <div className="flex flex-row gap-x-1 items-center flex-wrap">
-              {item.name && (
-                <span className="font-semibold text-foreground text-[14px] sm:text-[16px]">
-                  {item.name}:
-                </span>
-              )}
-              {item.icons || Array.isArray(item.description) ? (
-                <span className="text-foreground/80 text-[14px] sm:text-[16px] inline-flex items-center flex-wrap [&>*:not(:first-child)]:ml-2">
-                  &nbsp;
-                  {Array.isArray(item.description)
-                    ? item.description.map((part, i) => (
-                        <span
-                          key={i}
-                          className={cn("inline-flex items-center gap-x-0.5", part.className)}
-                        >
-                          {part.icon && <part.icon className="size-4" />}
-                          <span className="text-foreground">{part.text}</span>
-                        </span>
-                      ))
-                    : item.description}
-                  {item.icons?.map((Icon, i) => (
-                    <span key={i} className="inline-flex items-center ml-1">
-                      <Icon className="size-4 text-foreground/80" />
-                    </span>
-                  ))}
-                </span>
-              ) : (
-                <span className="text-foreground/80 text-[14px] sm:text-[16px]">
-                  {item.description}
-                </span>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+      {/* Overview info grid */}
+      <div className="px-4 py-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+        <IntroItem className="sm:col-span-2">
+          <IntroItemIcon>
+            <CodeXmlIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>
+            Design Engineer{" "}
+            <span className="text-muted-foreground">@shadcncraft</span>
+          </IntroItemContent>
+        </IntroItem>
+
+        <IntroItem className="sm:col-span-2">
+          <IntroItemIcon>
+            <LightbulbIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>
+            Founder <span className="text-muted-foreground">@Grail</span>
+          </IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <MapPinIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>Ho Chi Minh City, Viet Nam</IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <ClockIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>09:55 PM // 1h behind</IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <PhoneIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>+63 962 394 1624</IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <MailIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>alistairybaez574@gmail.com</IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <GlobeIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>chanhdai.com</IntroItemContent>
+        </IntroItem>
+
+        <IntroItem>
+          <IntroItemIcon>
+            <UserIcon className="size-4" />
+          </IntroItemIcon>
+          <IntroItemContent>he/him</IntroItemContent>
+        </IntroItem>
+      </div>
 
       <div className="px-4 py-4 text-left">
-        <div className="flex flex-col gap-6">
-          <Button asChild className="w-full sm:w-fit">
-            <Link
-              href="/about"
-              className="px-6 py-5 text-[16px] font-semibold w-full sm:w-auto"
-            >
-              Learn more about Alistair
-            </Link>
-          </Button>
-        </div>
+        <Button asChild variant="default" size="lg" className="w-full sm:w-fit">
+          <Link href="/about" className="text-[15px] font-semibold">
+            See more about Alistair
+          </Link>
+        </Button>
       </div>
     </div>
   );

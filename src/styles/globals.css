@@ -241,14 +241,14 @@
   /* zinc-400 */
   --muted-foreground: oklch(0.705 0.015 286.067);
 
-  /* zinc-900 */
-  --card: oklch(0.21 0.006 285.885);
+  /* #1a2127 - accent */
+  --card: #1a2127;
 
   /* zinc-50 */
   --card-foreground: oklch(0.985 0 0);
 
-  /* zinc-900 */
-  --popover: oklch(0.21 0.006 285.885);
+  /* #1a2127 - accent */
+  --popover: #1a2127;
 
   /* zinc-50 */
   --popover-foreground: oklch(0.985 0 0);
@@ -284,8 +284,8 @@
   /* blue-500 */
   --link: oklch(0.623 0.214 259.815);
 
-  /* zinc-900 */
-  --code: oklch(0.21 0.006 285.885);
+  /* #1a2127 - accent */
+  --code: #1a2127;
 
   /* zinc-50 */
   --code-foreground: oklch(0.985 0 0);

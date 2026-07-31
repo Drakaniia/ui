@@ -150,7 +150,7 @@ export default function HeroSection() {
                 src="/images/home/hero-desktop.jpg"
                 alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
                 fill
-                className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#1F2937]"
+                className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
                 priority
               />
             </div>

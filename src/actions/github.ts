@@ -6,8 +6,67 @@ interface GitHubRepoResponse {
   stargazers_count: number;
 }
 
-// One day in seconds: 24 hours * 60 minutes * 60 seconds
+// One hour in seconds
 const ONE_HOUR = 60 * 60;
+
+// Common README file names tried in order. raw.githubusercontent.com serves
+// files case-sensitively, so we probe these variants to be safe.
+const README_FILE_NAMES = [
+  "README.md",
+  "Readme.md",
+  "readme.md",
+  "README.rst",
+  "README",
+];
+
+/**
+ * Fetches the root README.md for a GitHub repo via raw.githubusercontent.com.
+ * Uses the raw CDN (not the rate-limited api.github.com endpoint) so READMEs
+ * keep loading even without a GITHUB_API_TOKEN. Returns raw markdown text, or
+ * null if the repo has no README.
+ */
+const fetchGitHubReadme = cache(
+  async (owner: string, repo: string): Promise<string | null> => {
+    for (const fileName of README_FILE_NAMES) {
+      const url = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${fileName}`;
+
+      const response = await fetch(url, {
+        next: { revalidate: ONE_HOUR },
+      });
+
+      if (response.ok) {
+        return response.text();
+      }
+    }
+
+    if (process.env.NODE_ENV === "development") {
+      console.error(
+        `GitHub README not found for ${owner}/${repo} (tried ${README_FILE_NAMES.join(", ")})`,
+      );
+    }
+    return null; // e.g. 404 when the repo has no README
+  },
+);
+
+/**
+ * Returns the root README markdown for a repo, or null on any failure
+ * (missing repo, no README, rate limits, network errors).
+ */
+export async function getRepoReadme(owner: string, repo: string) {
+  if (!repo || !owner) return null;
+
+  try {
+    return await fetchGitHubReadme(owner, repo);
+  } catch (error) {
+    if (process.env.NODE_ENV === "development") {
+      console.error(
+        "Failed to fetch GitHub README:",
+        error instanceof Error ? error.message : error,
+      );
+    }
+    return null; // Gracefully hide the section instead of crashing the page
+  }
+}
 
 const fetchGitHubStars = cache(
   async (owner: string, repo: string): Promise<number> => {

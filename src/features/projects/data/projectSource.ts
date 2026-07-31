@@ -32,6 +32,7 @@ function getProject(page: Page, index: number): ProjectType {
     showOnPortfolio: data.showOnPortfolio,
     comingSoon: data.comingSoon,
     weight: data.weight,
+    slug: page.slugs.join("/"),
   };
 }
 
@@ -54,4 +55,36 @@ export function getProjects(): ProjectType[] {
       const dateB = parseDate(b.toDate ?? b.fromDate);
       return dateB - dateA;
     });
+}
+
+export function getProjectBySlug(slug: string): ProjectType | undefined {
+  const page = projectsSource.getPage([slug]);
+  if (!page) return undefined;
+
+  const data = page.data as unknown as ProjectFrontmatter;
+  if (!data.showOnPortfolio) return undefined;
+
+  return {
+    id: -1,
+    title: data.title,
+    description: data.description,
+    imageUrl: data.imageUrl ?? "",
+    imageAlt: data.imageAlt ?? "",
+    fromDate: formatDate(data.fromDate, "MM/yyyy"),
+    toDate:
+      data.toDate === "Present"
+        ? "Present"
+        : formatDate(data.toDate, "MM/yyyy"),
+    category: data.category,
+    websiteUrl: data.websiteUrl,
+    githubUrl: data.githubUrl,
+    videoEmbedUrl: data.videoEmbedUrl,
+    videoEmbedAlt: data.videoEmbedAlt,
+    techStacks: data.techStacks,
+    featured: data.featured,
+    showOnPortfolio: data.showOnPortfolio,
+    comingSoon: data.comingSoon,
+    weight: data.weight,
+    slug,
+  };
 }

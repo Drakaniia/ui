@@ -16,6 +16,7 @@ type ProjectType = {
   techStacks?: string[];
   weight?: number; // 1-10
   comingSoon?: boolean;
+  slug: string;
 };
 
 export type { ProjectType };

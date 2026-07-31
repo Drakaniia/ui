@@ -17,6 +17,7 @@ import ImageWithLoader from "@/components/common/ImageWithLoader";
 import { CalendarIcon, StarIcon } from "@/components/common/Icons";
 import { cn, trackEvent, formatDate } from "@/lib/utils";
 import { getGitHubStars } from "@/actions/github";
+import { parseGitHubUrl } from "@/lib/github";
 
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import { getTechIcon } from "@/features/projects/icons";
@@ -36,32 +37,6 @@ type ProjectCardItemProps = {
 const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";
 
 /**
- * Parses a GitHub URL to extract owner and repository name.
- * @param githubUrl - The GitHub repository URL
- * @returns Object containing owner and repo, or null if parsing fails
- */
-const parseGitHubUrl = (
-  githubUrl: string
-): { owner: string; repo: string } | null => {
-  try {
-    const urlObj = new URL(githubUrl);
-    const parts = urlObj.pathname.split("/").filter(Boolean);
-
-    if (parts.length >= 2) {
-      const [owner, repo] = parts;
-      if (owner && repo) {
-        return { owner, repo };
-      }
-    }
-  } catch (error) {
-    if (process.env.NODE_ENV === "development") {
-      console.error("Failed to parse GitHub URL:", githubUrl, error);
-    }
-  }
-  return null;
-};
-
-/**
  * Displays a project portfolio item with thumbnail, details, and action buttons.
  */
 export default function ProjectCardItem({
@@ -69,7 +44,7 @@ export default function ProjectCardItem({
   item,
   sizes,
 }: ProjectCardItemProps) {
-  const href = item.websiteUrl ?? item.githubUrl ?? "#";
+  const detailHref = `/projects/${item.slug}`;
   const [stars, setStars] = useState<number>(0);
 
   useEffect(() => {
@@ -118,7 +93,7 @@ export default function ProjectCardItem({
                   DASHED_BORDER
                 )}
               >
-                <Link href={href} className="group/title">
+                <Link href={detailHref} className="group/title">
                   <CardTitle
                     id={`card-title-${index}`}
                     className="line-clamp-2 px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
@@ -181,7 +156,7 @@ export default function ProjectCardItem({
                     <div
                       key={tech}
                       className={cn(
-                        "flex items-center px-2 py-2",
+                        "group flex items-center px-2 py-2",
                         isLeftColumn && `border-r ${DASHED_BORDER}`,
                         isTopRow && hasMultipleRows && `border-b ${DASHED_BORDER}`
                       )}
@@ -190,7 +165,7 @@ export default function ProjectCardItem({
                         size={16}
                         className="mr-2 size-4 text-muted-foreground"
                       />
-                      <span className="text-sm text-muted-foreground truncate">
+                      <span className="text-sm text-muted-foreground truncate group-hover:text-foreground transition-colors duration-200">
                         {tech}
                       </span>
                     </div>

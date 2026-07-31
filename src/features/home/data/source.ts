@@ -207,6 +207,7 @@ export function GET_FEATURED_APPS(): ProjectType[] {
         toDate: data.toDate ? formatDate(data.toDate, "MM/yyyy") : "",
         weight: data.weight,
         comingSoon: data.comingSoon,
+        slug: page.slugs.join("/"),
       };
     })
     .filter((project) => project.featured === true)

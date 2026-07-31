@@ -26,6 +26,7 @@ export function GET_WEB_APPS(): ProjectType[] {
       fromDate: data.fromDate ? formatDate(data.fromDate, "MM/yyyy") : "",
       toDate: data.toDate ? formatDate(data.toDate, "MM/yyyy") : "",
       weight: data.weight,
+      slug: page.slugs.join("/"),
     };
   });
 }

@@ -1,6 +1,6 @@
 /**
  * Project icon utilities
- * Provides icon mapping for technology stacks used in projects
+ * Fetches brand icons dynamically from the simpleicons.org CDN.
  */
 
-export { getTechIcon, hasTechIcon, getSupportedTechnologies } from "./techIcons";
+export { getTechIcon, hasTechIcon, getTechSlug } from "./techIcons";

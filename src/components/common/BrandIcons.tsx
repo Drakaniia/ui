@@ -45,6 +45,8 @@ const TextIcon = ({
   );
 };
 
+// ── Social / Brand Icons (keep) ──────────────────────────────────────────
+
 export const XBrandIcon: IconComponent = (props) => (
   <TextIcon {...props} fontSize={14} label="X" />
 );
@@ -83,64 +85,4 @@ export const LLMsIcon: IconComponent = (props) => (
 
 export const SitemapIcon: IconComponent = (props) => (
   <TextIcon {...props} fontSize={9} label="SM" />
-);
-
-export const NextIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={13} label="N" />
-);
-
-export const TailwindIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="TW" />
-);
-
-export const TypeScriptIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="TS" />
-);
-
-export const AndroidIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="AD" />
-);
-
-export const ReactLogoIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={12} label="R" />
-);
-
-export const HtmlIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="HTML" />
-);
-
-export const CssIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={10} label="CSS" />
-);
-
-export const JavaScriptIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="JS" />
-);
-
-export const FirebaseIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={10} label="FB" />
-);
-
-export const JQueryIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="JQ" />
-);
-
-export const PhotoshopIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="PS" />
-);
-
-export const IllustratorIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="AI" />
-);
-
-export const EclipseIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="EC" />
-);
-
-export const KotlinIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={13} label="K" />
-);
-
-export const JavaIcon: IconComponent = (props) => (
-  <TextIcon {...props} fontSize={9} label="JV" />
 );

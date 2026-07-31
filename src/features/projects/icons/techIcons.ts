@@ -1,56 +1,8 @@
-import {
-  AndroidIcon,
-  CssIcon,
-  EclipseIcon,
-  FirebaseIcon,
-  HtmlIcon,
-  IllustratorIcon,
-  JavaIcon,
-  JavaScriptIcon,
-  JQueryIcon,
-  KotlinIcon,
-  NextIcon,
-  PhotoshopIcon,
-  ReactLogoIcon,
-  TailwindIcon,
-  TypeScriptIcon,
-  type IconComponent,
-} from "@/components/common/BrandIcons";
-import { TechStackIcon } from "@/components/common/Icons";
-import { createElement } from "react";
+import { SimpleIcon, type SimpleIconProps } from "@/components/common/SimpleIcon";
+import { createElement, type FC } from "react";
 
 /**
- * Mapping of technology names to their corresponding icon components.
- * Normalizes technology names by converting to lowercase and removing spaces.
- */
-const GenericTechIcon: IconComponent = (props) =>
-  createElement(TechStackIcon, props);
-
-const TECH_ICON_MAP: Record<string, IconComponent> = {
-  android: AndroidIcon,
-  "next.js": NextIcon,
-  nextjs: NextIcon,
-  react: ReactLogoIcon,
-  typescript: TypeScriptIcon,
-  tailwindcss: TailwindIcon,
-  tailwind: TailwindIcon,
-  html: HtmlIcon,
-  css: CssIcon,
-  javascript: JavaScriptIcon,
-  firebase: FirebaseIcon,
-  jquery: JQueryIcon,
-  adobephotoshop: PhotoshopIcon,
-  photoshop: PhotoshopIcon,
-  adobeillustrator: IllustratorIcon,
-  illustrator: IllustratorIcon,
-  eclipseide: EclipseIcon,
-  eclipse: EclipseIcon,
-  kotlin: KotlinIcon,
-  java: JavaIcon,
-};
-
-/**
- * Normalizes a technology name for icon lookup.
+ * Normalizes a technology name for slug lookup.
  * Converts to lowercase and removes all whitespace.
  */
 const normalizeTechName = (tech: string): string => {
@@ -58,31 +10,49 @@ const normalizeTechName = (tech: string): string => {
 };
 
 /**
- * Returns the appropriate icon component for a given technology.
- * Falls back to a generic TechStackIcon if no specific icon is found.
+ * Maps normalized tech names to simpleicons CDN slugs where they differ.
+ * simpleicons.org uses specific slugs that don't always match a simple normalize.
+ */
+const TECH_TO_SLUG: Record<string, string> = {
+  "next.js": "nextdotjs",
+  nextjs: "nextdotjs",
+  html: "html5",
+  css: "css3",
+  sveltekit: "svelte",
+  androidsdk: "android",
+  d1: "sqlite", // Cloudflare D1 is SQLite-compatible; no D1 icon on simpleicons
+};
+
+/**
+ * Converts a display tech name to a simpleicons CDN slug.
+ */
+const toSimpleIconSlug = (tech: string): string => {
+  const normalized = normalizeTechName(tech);
+  return TECH_TO_SLUG[normalized] ?? normalized;
+};
+
+export type TechIconComponent = FC<Omit<SimpleIconProps, "slug">>;
+
+/**
+ * Returns a component that renders the tech icon via simpleicons.org CDN.
  *
  * @param tech - The technology name (e.g., "React", "Next.js", "TypeScript")
- * @returns The corresponding icon component
+ * @returns A React component rendering a CDN-fetched brand icon
  */
-export const getTechIcon = (tech: string): IconComponent => {
-  const normalizedTech = normalizeTechName(tech);
-  return TECH_ICON_MAP[normalizedTech] ?? GenericTechIcon;
-};
+export function getTechIcon(tech: string): TechIconComponent {
+  const slug = toSimpleIconSlug(tech);
+  const TechIcon: TechIconComponent = (props) =>
+    createElement(SimpleIcon, { slug, ...props });
+  TechIcon.displayName = `TechIcon(${slug})`;
+  return TechIcon;
+}
 
 /**
- * Checks if a specific icon exists for the given technology.
- *
- * @param tech - The technology name
- * @returns true if a specific icon exists, false otherwise
+ * Always returns true — the simpleicons CDN covers virtually all tech brands.
  */
-export const hasTechIcon = (tech: string): boolean => {
-  const normalizedTech = normalizeTechName(tech);
-  return normalizedTech in TECH_ICON_MAP;
-};
+export const hasTechIcon = (): boolean => true;
 
 /**
- * Returns a list of all supported technology names.
+ * Returns the simpleicons CDN slug for a given technology name.
  */
-export const getSupportedTechnologies = (): string[] => {
-  return Object.keys(TECH_ICON_MAP);
-};
+export const getTechSlug = (tech: string): string => toSimpleIconSlug(tech);

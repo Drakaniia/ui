@@ -85,7 +85,7 @@ function HeroContent() {
           <IntroItemIcon>
             <MapPinIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>Ho Chi Minh City, Viet Nam</IntroItemContent>
+          <IntroItemContent>Bislig City, Surigao del Sur</IntroItemContent>
         </IntroItem>
 
         <IntroItem>

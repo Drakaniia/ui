@@ -3,7 +3,7 @@ import { getBaseUrl } from "@/lib/utils";
 // --- Theme ---
 export const META_THEME_COLORS = {
   light: "#ffffff",
-  dark: "#09090b",
+  dark: "#101f22",
 };
 
 // --- Site Info ---

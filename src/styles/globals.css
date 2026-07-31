@@ -217,8 +217,8 @@
 }
 
 .dark {
-  /* zinc-950 */
-  --background: oklch(0.141 0.005 285.823);
+  /* #101f22 - deep teal-black */
+  --background: #101f22;
 
   /* zinc-50 */
   --foreground: oklch(0.985 0 0);
@@ -256,8 +256,8 @@
   /* zinc-700 */
   --popover-border: oklch(0.37 0.013 285.805);
 
-  /* zinc-800 */
-  --accent: oklch(0.274 0.006 286.033);
+  /* #1a2127 - dark blue-gray accent */
+  --accent: #1a2127;
 
   --accent2: color-mix(in oklab, var(--accent) 20%, transparent);
 

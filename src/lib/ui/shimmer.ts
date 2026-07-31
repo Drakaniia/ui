@@ -1,6 +1,6 @@
 const COLORS = {
   light: { base: "#f3f4f6", shine: "#e5e7eb" },
-  dark: { base: "#09090b", shine: "#18181b" },
+  dark: { base: "#101f22", shine: "#1f2e32" },
 } as const;
 
 /**

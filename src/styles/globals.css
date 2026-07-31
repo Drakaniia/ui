@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
+@import "github-markdown-css/github-markdown.css";
 
 @plugin "@tailwindcss/typography";
 @plugin "@toolwind/corner-shape";
@@ -447,6 +448,14 @@
   .prose h3 {
     @apply my-2! font-semibold;
   }
+}
+
+/* README block renders flush on the page like GitHub — neutralize the
+   package's hardcoded panel background so it blends with the site.
+   NOTE: must stay unlayered (outside @layer) because github-markdown.css
+   is imported unlayered and unlayered rules beat layered ones. */
+.markdown-body {
+  background-color: transparent;
 }
 
 @property --top-mask-height {

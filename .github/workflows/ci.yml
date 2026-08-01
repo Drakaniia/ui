@@ -98,3 +98,90 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  lighthouse:
+    name: Lighthouse Audit
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      # Required by actions/upload-artifact@v4; the job-level permissions
+      # block would otherwise drop every unlisted scope to "none".
+      actions: write
+
+    services:
+      # Blog pages query Prisma during static generation, so the production
+      # build needs a real Postgres — mirror the build job's database.
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: portfolio_v2
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Run Lighthouse audits against budget.json
+        run: |
+          # Serve the production build and wait until it responds.
+          pnpm start > /tmp/next.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000 > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://localhost:3000 > /dev/null || { cat /tmp/next.log; exit 1; }
+
+          mkdir -p reports
+          # Lighthouse exits non-zero when budget.json is exceeded,
+          # which fails this job and blocks the PR.
+          pnpm exec lighthouse http://localhost:3000/ \
+            --budget-path=budget.json \
+            --output=html \
+            --output-path=reports/home.html \
+            --chrome-flags="--headless --no-sandbox --disable-gpu" \
+            --quiet
+
+          pnpm exec lighthouse http://localhost:3000/projects \
+            --budget-path=budget.json \
+            --output=html \
+            --output-path=reports/projects.html \
+            --chrome-flags="--headless --no-sandbox --disable-gpu" \
+            --quiet
+
+      - name: Upload Lighthouse reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/
+          if-no-files-found: warn

@@ -13,6 +13,9 @@ node_modules
 # testing
 coverage
 
+# lighthouse reports
+reports/
+
 # next.js
 .next/
 out/
@@ -53,3 +56,4 @@ posthog-setup-report.md
 /generated/prisma
 /.source
 /.omo
+/.freebuff

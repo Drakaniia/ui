@@ -17,6 +17,7 @@
     "analyze": "ANALYZE=true pnpm build",
     "validate-seo": "tsx scripts/validate-seo.ts",
     "audit": "pnpm audit --audit-level=high",
+    "lighthouse:local": "lighthouse http://localhost:3000 --budget-path=budget.json --output=html --output-path=reports/lighthouse.html --quiet",
     "upgrade:next": "pnpm dlx @next/codemod@latest upgrade latest",
     "upgrade:tailwind": "pnpm dlx @tailwindcss/upgrade@latest"
   },
@@ -101,6 +102,7 @@
     "eslint": "^9.39.2",
     "eslint-config-next": "^16.1.1",
     "eslint-config-prettier": "^10.1.8",
+    "lighthouse": "^13.4.1",
     "postcss": "^8.5.6",
     "prettier": "^3.7.4",
     "prisma": "^7.9.1",

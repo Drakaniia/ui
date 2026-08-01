@@ -135,8 +135,6 @@ function HeroContent() {
   );
 }
 
-
-
 export default function HeroSection() {
   return (
     <Section gridId="hero">
@@ -151,7 +149,9 @@ export default function HeroSection() {
                 alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
                 fill
                 className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
+                sizes="(min-width: 1024px) 50vw"
                 priority
+                fetchPriority="high"
               />
             </div>
 
@@ -163,6 +163,7 @@ export default function HeroSection() {
                 width={600}
                 height={400}
                 priority
+                fetchPriority="high"
                 className="h-auto w-full object-cover aspect-4/3 md:aspect-auto"
               />
             </div>

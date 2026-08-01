@@ -12,6 +12,7 @@ interface ImageWithLoaderProps {
   className?: string;
   sizes?: string;
   priority?: boolean;
+  fetchPriority?: "high" | "low" | "auto";
   onError?: () => void;
 }
 
@@ -23,11 +24,14 @@ export default function ImageWithLoader({
   className,
   sizes,
   priority = false,
+  fetchPriority,
   fill = false,
   unoptimized = false,
   ...props
 }: ImageWithLoaderProps & { fill?: boolean; unoptimized?: boolean }) {
-  const [isLoading, setIsLoading] = useState(true);
+  // Priority (LCP) images must paint as soon as bytes arrive — skip the
+  // spinner + opacity-0 fade that would delay the largest contentful paint.
+  const [isLoading, setIsLoading] = useState(!priority);
 
   return (
     <div className="relative overflow-hidden w-full h-full">
@@ -68,10 +72,11 @@ export default function ImageWithLoader({
         className={cn(
           "transition-opacity duration-500",
           isLoading ? "opacity-0" : "opacity-100",
-          className
+          className,
         )}
         sizes={sizes}
         priority={priority}
+        fetchPriority={fetchPriority}
         onLoad={() => setIsLoading(false)}
         onError={props.onError}
       />

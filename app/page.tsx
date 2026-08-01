@@ -6,6 +6,7 @@ import FeaturedAppsSection from "@/features/home/components/FeaturedAppsSection"
 // import { TestimonialsSection } from "@/features/home/components/TestimonialsSection";
 // import { FaqSection } from "@/features/home/components/FaqSection";
 import LatestBlogPostsSection from "@/features/home/components/LatestBlogPostsSection";
+import { TechStackSection } from "@/features/home/components/TechStackSection";
 import { Insights } from "@/features/home/components/InsightsSection";
 import { GitHubContributions } from "@/components/github-contributions";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
@@ -31,11 +32,15 @@ export default async function Home() {
       <Title title="Featured Apps" />
       <Divider plain={true} />
       <FeaturedAppsSection />
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <Title title="Latest Blog Posts" />
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <LatestBlogPostsSection />
-      <Divider plain={true}/>
+      <Divider plain={true} />
+      <Title title="Stack" />
+      <Divider plain={true} />
+      <TechStackSection />
+      <Divider plain={true} />
       <Insights />
       {/* <Divider plain={true}/> */}
       {/* <Title title="What People Are Saying" /> */}
@@ -45,9 +50,9 @@ export default async function Home() {
       {/* <Title title="FAQ" /> */}
       {/* <Divider plain={true}/> */}
       {/* <FaqSection /> */}
-      <Divider short={true}/>
+      <Divider short={true} />
       <Contact />
-      <Divider short={true} borderBottom={false}/>
+      <Divider short={true} borderBottom={false} />
     </>
   );
 }

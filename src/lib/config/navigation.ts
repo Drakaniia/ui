@@ -15,13 +15,13 @@ import {
   HomeIcon,
 } from "lucide-react";
 import {
+  DailyDevBrandIcon as DailyDevIcon,
   FacebookBrandIcon as FacebookIcon,
   GitHubBrandIcon as GitHubIcon,
   LinkedInBrandIcon as LinkedInIcon,
   LLMsIcon,
   SitemapIcon as SiteMapIcon,
-  StravaBrandIcon as StravaIcon,
-  XBrandIcon as XPlatformIcon,
+  ThreadsBrandIcon as ThreadsIcon,
 } from "@/components/common/BrandIcons";
 import { truncateDescription } from "@/lib/utils";
 
@@ -81,29 +81,29 @@ export const SOCIAL_LINKS: SocialLinkType[] = [
     label: "Email",
   },
   {
-    href: "https://x.com/hiretimsf",
-    icon: XPlatformIcon,
-    label: "X (Twitter)",
+    href: "https://www.threads.com/@washme.wepp",
+    icon: ThreadsIcon,
+    label: "Threads",
   },
   {
-    href: "https://github.com/hiretimsf",
+    href: "https://github.com/Drakaniia",
     icon: GitHubIcon,
     label: "GitHub",
   },
   {
-    href: "https://www.linkedin.com/in/hiretimsf/",
+    href: "https://www.linkedin.com/in/alistair-ybañez-0b50212b2",
     icon: LinkedInIcon,
     label: "LinkedIn",
   },
   {
-    href: "https://www.facebook.com/hiretimsf/",
+    href: "https://www.facebook.com/alii.2306",
     icon: FacebookIcon,
     label: "Facebook",
   },
   {
-    href: "https://www.strava.com/athletes/128944314",
-    icon: StravaIcon,
-    label: "Strava",
+    href: "https://daily.dev/drakaniia",
+    icon: DailyDevIcon,
+    label: "daily.dev",
   },
 ];
 

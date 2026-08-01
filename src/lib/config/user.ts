@@ -5,7 +5,7 @@ export const USER: User = {
   firstName: "Alistair",
   lastName: "Ybañez",
   displayName: "Alistair",
-  username: "hiretimsf",
+  username: "Drakaniia",
   gender: "male",
   pronouns: "he/him",
   bio: "Frontend Developer based in San Francisco.",

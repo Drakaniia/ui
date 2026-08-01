@@ -30,7 +30,7 @@ export default function ImageWithLoader({
   const [isLoading, setIsLoading] = useState(true);
 
   return (
-    <div className={cn("relative overflow-hidden", fill ? "w-full h-full" : "")}>
+    <div className="relative overflow-hidden w-full h-full">
       {/* Loading Animation */}
       {isLoading && (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-muted-foreground/20">

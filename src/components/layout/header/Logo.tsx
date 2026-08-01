@@ -1,28 +1,22 @@
 "use client";
 
+import { AlMark } from "@/components/common/AlMark";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
 
-// Logo - compact mark style matching chanhdai.com
+// Logo — pixel-art "AL" SVG mark matching chanhdai.com style
 const Logo = memo(({ className }: { className?: string }) => {
   return (
     <Link
-      className={cn("flex shrink-0 items-center", className)}
+      className={cn(
+        "flex shrink-0 items-center text-foreground transition-opacity hover:opacity-80",
+        className,
+      )}
       href="/"
       aria-label="Go to homepage"
     >
-      <div className="relative size-7 shrink-0 overflow-hidden rounded-full">
-        <Image
-          src="/images/logo.png"
-          alt="HireTim logo"
-          className="size-full object-cover"
-          width={48}
-          height={48}
-          priority
-        />
-      </div>
+      <AlMark className="h-7 w-auto" />
     </Link>
   );
 });

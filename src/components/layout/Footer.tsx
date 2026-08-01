@@ -3,6 +3,7 @@ import Nav from "@/components/layout/footer/Nav";
 import Inspiration from "@/components/layout/footer/Inspiration";
 import Legal from "@/components/layout/footer/Legal";
 import Divider from "@/components/layout/Divider";
+import { InteractiveAlistairWordmark } from "@/components/common/AlistairWordmark";
 
 export default function Footer() {
   return (
@@ -12,6 +13,7 @@ export default function Footer() {
       <Divider short={true} />
       <Nav />
       <Legal />
+      <InteractiveAlistairWordmark />
     </footer>
   );
 }

@@ -13,16 +13,16 @@ export const SITE_INFO = {
   alternateName: "Alistair Ybañez",
 };
 
-export const GITHUB_REPO_OWNER = "hiretimsf";
-export const GITHUB_REPO_NAME = "hiretimsf.com";
+export const GITHUB_REPO_OWNER = "Drakaniia";
+export const GITHUB_REPO_NAME = "Portfolio_V2";
 export const SOURCE_CODE_GITHUB_REPO = `${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`;
 export const SOURCE_CODE_GITHUB_URL = `https://github.com/${SOURCE_CODE_GITHUB_REPO}`;
 
 // --- Author ---
 export const AUTHOR = {
   name: "Alistair Ybañez",
-  twitterUrl: "https://x.com/hiretimsf",
-  twitterAddress: "@hiretimsf",
-  githubUrl: "https://github.com/hiretimsf",
+  threadsUrl: "https://www.threads.com/@washme.wepp",
+  threadsAddress: "@washme.wepp",
+  githubUrl: "https://github.com/Drakaniia",
   email: "alistairybaez574@gmail.com",
 };

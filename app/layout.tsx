@@ -58,7 +58,7 @@ function getPersonJsonLd(): WithContext<Person> {
     jobTitle: "Frontend Developer",
     description:
       "Frontend Developer specializing in React, Next.js, and modern web technologies",
-    sameAs: [AUTHOR.twitterUrl, AUTHOR.githubUrl].filter(Boolean),
+    sameAs: [AUTHOR.threadsUrl, AUTHOR.githubUrl].filter(Boolean),
     knowsAbout: [
       "React",
       "Next.js",
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: AUTHOR.name,
-      url: AUTHOR.twitterUrl,
+      url: AUTHOR.threadsUrl,
     },
   ],
   creator: AUTHOR.name,
@@ -162,7 +162,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: currentPageSEO?.title,
     description: currentPageSEO?.description,
-    site: AUTHOR.twitterAddress,
     images: [
       {
         url: OPEN_GRAPH.twitterImage,
@@ -172,7 +171,6 @@ export const metadata: Metadata = {
         type: "image/png",
       },
     ],
-    creator: AUTHOR.twitterAddress,
   },
 };
 

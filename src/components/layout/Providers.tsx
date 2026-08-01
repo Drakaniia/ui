@@ -1,14 +1,13 @@
 "use client";
 
-import { AppProgressProvider } from "@bprogress/next";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { RootProvider } from "fumadocs-ui/provider/next";
+import { NextProvider } from "fumadocs-core/framework/next";
 import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -23,20 +22,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
         defaultTheme="system"
         attribute="class"
       >
-        <RootProvider search={{ enabled: false }}>
-          <AppProgressProvider
-            color="var(--foreground)"
-            height="2px"
-            delay={500}
-            options={{ showSpinner: false }}
-          >
-            <NuqsAdapter>
-              <TooltipProvider>
-                {children}
-              </TooltipProvider>
-            </NuqsAdapter>
-          </AppProgressProvider>
-        </RootProvider>
+        <NextProvider>
+          <NuqsAdapter>
+            <TooltipProvider>{children}</TooltipProvider>
+          </NuqsAdapter>
+        </NextProvider>
         <Toaster />
         <SpeedInsights />
       </ThemeProvider>

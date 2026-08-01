@@ -4,7 +4,7 @@
 
 services:
   - type: web
-    name: portfolio-v4
+    name: alistair
     runtime: node
     plan: free
     region: oregon

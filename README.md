@@ -56,7 +56,7 @@ Built with the latest web technologies for optimal performance and developer exp
 | **Content**    | [Fumadocs](https://fumadocs.dev/)                 | MDX-based content management                    |
 | **State**      | [Nuqs](https://nuqs.47ng.com/)                    | URL state management                            |
 | **Analytics**  | [Google Analytics](https://analytics.google.com/) | Product analytics & insights                    |
-| **Deployment** | [Vercel](https://vercel.com/)                     | Edge network deployment                         |
+| **Deployment** | [Render](https://render.com/)                     | Web service + managed PostgreSQL                |
 
 ---
 
@@ -129,6 +129,44 @@ Follow these steps to run the project locally.
 | `pnpm lint`         | Runs ESLint checks                           |
 | `pnpm format:write` | Formats code using Prettier                  |
 | `pnpm validate-seo` | Validates SEO configuration                  |
+
+---
+
+## 🚀 Deploying to Render
+
+The portfolio deploys to [Render](https://render.com) from your GitHub repo — every push to `main` triggers a build and deploy automatically. Render **supports private repositories**.
+
+### One-click with the Blueprint
+
+A [`render.yaml`](./render.yaml) Blueprint is included — it defines the web service plus a managed PostgreSQL database. In the Render dashboard:
+
+1. **New +** → **Blueprint** → connect your GitHub account and pick `Drakaniia/Portfolio_V2`.
+2. Render detects `render.yaml` and provisions the web service + Postgres automatically.
+3. Fill in the **secret env vars** (marked with `sync: false` in the Blueprint): `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `GITHUB_API_TOKEN`, and `NEXT_PUBLIC_BASE_URL` (set this to your site URL once known).
+4. Click **Apply** → Render builds and deploys.
+
+### Manual setup (no Blueprint)
+
+1. **New +** → **Web Service** → connect your private repo, branch `main`, environment **Node**.
+2. Build settings:
+
+   | Setting       | Value                                        |
+   | ------------- | -------------------------------------------- |
+   | Build command | `pnpm install --frozen-lockfile && pnpm build` |
+   | Start command | `pnpm start`                                 |
+
+   `pnpm build` runs `prisma generate && prisma migrate deploy && next build`, so a reachable `DATABASE_URL` is required during the build.
+
+3. **New +** → **PostgreSQL** → create a database, then copy its **Internal Database URL** into the web service's `DATABASE_URL` env var.
+4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `NEXT_PUBLIC_BASE_URL`).
+
+### Notes
+
+> ⚠️ **Domain and auth:** `src/lib/auth.ts` (trusted origins + cookie domain), `src/lib/string/url.ts`, and the security headers in `next.config.mjs` hardcode `hiretimsf.com`. If you keep `hiretimsf.com` as your custom domain, no changes are needed. If you switch to a new domain, update those files first or better-auth OAuth/cookies will break.
+
+> ⚠️ **Free tier limits:** web services spin down after 15 min of inactivity (first request after sleep is slow), free PostgreSQL expires after 30 days, and custom domains require a paid plan.
+
+> **Note:** `next.config.mjs` sets `output: "standalone"` (smaller builds, faster cold starts) — compatible with Render, Vercel, and local dev.
 
 ---
 

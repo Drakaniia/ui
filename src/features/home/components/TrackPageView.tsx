@@ -1,44 +1,31 @@
-import "server-only"
+"use client";
 
-import crypto from "crypto"
-import { headers } from "next/headers"
-import { prisma } from "@/lib/prisma"
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 /**
- * Records a site-wide page view. Deduplicates by IP hash per day
- * (matching the PostView pattern: unique constraint on ipHash + date,
- * silently catches duplicate violations).
+ * Records a site-wide page view without blocking rendering.
  *
- * Renders as a server component in the root layout — returns null
- * so it has no visual output. Errors never crash the page.
+ * Fires a fire-and-forget POST to /api/site-views after hydration and on
+ * every client-side navigation (mirroring the old server component, which
+ * re-ran on each render). The server-side insert (IP hash + per-day dedupe)
+ * happens off the critical path, and this component no longer calls
+ * headers() or Prisma, so routes can be statically prerendered.
  */
-export async function TrackPageView() {
-  try {
-    const headersList = await headers()
+export function TrackPageView() {
+  const pathname = usePathname();
 
-    // Extract IP from proxy/CDN headers (same pattern as getIdentifier)
-    const ip =
-      headersList.get("cf-connecting-ip") ??
-      headersList.get("x-real-ip") ??
-      headersList.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-      "anonymous"
+  useEffect(() => {
+    fetch("/api/site-views", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: pathname }),
+      // Keep the request alive even if the page is being closed.
+      keepalive: true,
+    }).catch(() => {
+      // Fire-and-forget: tracking must never break the page.
+    });
+  }, [pathname]);
 
-    if (ip === "anonymous") return null
-
-    const ipHash = crypto.createHash("sha256").update(ip).digest("hex")
-    const today = new Date().toISOString().slice(0, 10) // "2026-08-01"
-
-    // Try to create — unique constraint on (ipHash, date) prevents duplicates
-    await prisma.siteView.create({
-      data: {
-        ipHash,
-        path: "/",
-        date: today,
-      },
-    })
-  } catch {
-    // Silently ignore — either a duplicate (unique constraint) or DB error
-  }
-
-  return null
+  return null;
 }

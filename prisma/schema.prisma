@@ -139,3 +139,15 @@ model PostReaction {
   @@index([slug])
   @@map("post_reaction")
 }
+
+model SiteView {
+  id        String   @id @default(cuid())
+  ipHash    String
+  path      String
+  date      String   // ISO date (e.g. "2026-08-01") — one view per IP per day
+  createdAt DateTime @default(now())
+
+  @@unique([ipHash, date])
+  @@index([date])
+  @@map("site_view")
+}

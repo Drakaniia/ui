@@ -264,10 +264,10 @@
   /* zinc-50 */
   --accent-foreground: oklch(0.985 0 0);
 
-  /* zinc-800 */
-  --border: oklch(0.274 0.006 286.033);
+  /* zinc-600 — lightened for visibility on dark bg */
+  --border: oklch(0.442 0.017 285.786);
 
-  /* --edge: color-mix(in oklab, var(--border) 64%, var(--background)); */
+  --edge: color-mix(in oklab, var(--foreground) 10%, var(--background));
 
   /* zinc-800 */
   --input: oklch(0.274 0.006 286.033);

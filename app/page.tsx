@@ -6,6 +6,7 @@ import FeaturedAppsSection from "@/features/home/components/FeaturedAppsSection"
 // import { TestimonialsSection } from "@/features/home/components/TestimonialsSection";
 // import { FaqSection } from "@/features/home/components/FaqSection";
 import LatestBlogPostsSection from "@/features/home/components/LatestBlogPostsSection";
+import { Insights } from "@/features/home/components/InsightsSection";
 import { GitHubContributions } from "@/components/github-contributions";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
 
@@ -34,6 +35,8 @@ export default async function Home() {
       <Title title="Latest Blog Posts" />
       <Divider plain={true}/>
       <LatestBlogPostsSection />
+      <Divider plain={true}/>
+      <Insights />
       {/* <Divider plain={true}/> */}
       {/* <Title title="What People Are Saying" /> */}
       {/* <Divider plain={true}/> */}

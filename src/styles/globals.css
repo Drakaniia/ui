@@ -214,6 +214,25 @@
   --highlight-gray: oklch(0.48 0 0);
   /* red #c70000 */
   --highlight-red: oklch(0.52 0.23 25);
+
+  /* Chart colors */
+  --chart-background: transparent;
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-label: var(--muted-foreground);
+  --chart-line-primary: var(--foreground);
+  --chart-line-secondary: var(--muted-foreground);
+  --chart-crosshair: var(--border);
+  --chart-grid: var(--edge);
+  --chart-indicator-color: var(--foreground);
+  --chart-indicator-secondary-color: var(--muted-foreground);
+  --chart-marker-background: var(--popover);
+  --chart-marker-border: var(--border);
+  --chart-marker-foreground: var(--foreground);
+  --chart-marker-badge-background: var(--muted);
+  --chart-marker-badge-foreground: var(--muted-foreground);
+  --chart-segment-background: var(--muted);
+  --chart-segment-line: var(--border);
 }
 
 .dark {
@@ -305,6 +324,25 @@
   --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
 
   --header-height: 3.5rem;
+
+  /* Chart colors - dark */
+  --chart-background: transparent;
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-label: var(--muted-foreground);
+  --chart-line-primary: var(--foreground);
+  --chart-line-secondary: var(--muted-foreground);
+  --chart-crosshair: var(--border);
+  --chart-grid: var(--edge);
+  --chart-indicator-color: var(--foreground);
+  --chart-indicator-secondary-color: var(--muted-foreground);
+  --chart-marker-background: var(--popover);
+  --chart-marker-border: var(--border);
+  --chart-marker-foreground: var(--foreground);
+  --chart-marker-badge-background: var(--muted);
+  --chart-marker-badge-foreground: var(--muted-foreground);
+  --chart-segment-background: var(--muted);
+  --chart-segment-line: var(--border);
 }
 
 @layer base {

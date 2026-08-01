@@ -9,7 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-accent shadow-xs hover:bg-accent/50 text-foreground font-medium border border-dashed border-black/10 dark:border-white/10 dark:bg-input/30 dark:border-input dark:hover:bg-input/50 dark:border-white/10",
+        default:
+          "bg-accent shadow-xs hover:bg-accent/50 text-foreground font-medium border border-dashed border-black/10 dark:border-white/10 dark:bg-input/30 dark:border-input dark:hover:bg-input/50 dark:border-white/10",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
@@ -37,7 +38,8 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }

@@ -16,8 +16,6 @@ import Web from "@/features/about/components/Web";
 import LastModified from "@/components/common/LastModified";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 
-
-
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
@@ -82,10 +80,9 @@ export default async function AboutMePage() {
 
   return (
     <>
-      <Divider short={true}/>
+      <Divider short={true} />
       <main className="mx-auto flex flex-col">
         <div className="relative">
-
           {/* Mobile Image */}
           <div className="md:hidden">
             <ImageWithLoader
@@ -111,7 +108,7 @@ export default async function AboutMePage() {
             />
           </div>
         </div>
-        <Divider short={true}/>
+        <Divider short={true} />
         <Title
           title={title ?? "Hello, I'm Alistair"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
@@ -119,12 +116,14 @@ export default async function AboutMePage() {
         />
         <Divider plain={true} />
         <div className="border-border relative min-h-52 max-w-full">
-
           <DocsLayout
             tree={aboutSource.pageTree}
             containerProps={{ className: "relative bg-transparent" }}
           >
-            <DocsPage toc={pageData.toc} tableOfContent={{ bannerEnabled: false }}>
+            <DocsPage
+              toc={pageData.toc}
+              tableOfContent={{ bannerEnabled: false }}
+            >
               <DocsBody prose={false}>
                 <MDX code={MDX} components={{ ...getMDXComponents(), Web }} />
               </DocsBody>
@@ -138,7 +137,7 @@ export default async function AboutMePage() {
       />
       <Divider short={true} />
       <Contact />
-      <Divider short={true} borderBottom={false}/>
+      <Divider short={true} borderBottom={false} />
     </>
   );
 }

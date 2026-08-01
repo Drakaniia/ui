@@ -28,13 +28,15 @@ export default function PositionMain({
   title,
 }: PositionMainProps) {
   // Calculate period and duration from ISO dates if provided
-  const period = fromDate && toDate
-    ? `${formatDate(fromDate, "MM/yyyy")} - ${toDate.toLowerCase() === "present" ? "Present" : formatDate(toDate, "MM/yyyy")}`
-    : employmentPeriod || "";
-    
-  const duration = fromDate && toDate
-    ? calculateDuration(fromDate, toDate)
-    : employmentDuration || "";
+  const period =
+    fromDate && toDate
+      ? `${formatDate(fromDate, "MM/yyyy")} - ${toDate.toLowerCase() === "present" ? "Present" : formatDate(toDate, "MM/yyyy")}`
+      : employmentPeriod || "";
+
+  const duration =
+    fromDate && toDate
+      ? calculateDuration(fromDate, toDate)
+      : employmentDuration || "";
 
   return (
     <div className="flex flex-col px-6 md:px-8">
@@ -44,7 +46,10 @@ export default function PositionMain({
         employmentPeriod={period}
         employmentDuration={duration}
       />
-      <PositionDescription description={description} hasSkills={skills.length > 0} />
+      <PositionDescription
+        description={description}
+        hasSkills={skills.length > 0}
+      />
       <PositionSkills skills={skills} />
     </div>
   );

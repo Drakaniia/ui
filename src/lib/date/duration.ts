@@ -4,10 +4,11 @@
  */
 export function calculateDuration(fromDate: string, toDate: string): string {
   const start = new Date(fromDate);
-  const end = toDate.toLowerCase() === "present" ? new Date() : new Date(toDate);
+  const end =
+    toDate.toLowerCase() === "present" ? new Date() : new Date(toDate);
 
   const totalMonths = Math.floor(
-    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24 * 30.44)
+    (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24 * 30.44),
   );
 
   const years = Math.floor(totalMonths / 12);
@@ -31,15 +32,15 @@ export function calculateDuration(fromDate: string, toDate: string): string {
  * Zero-valued units are omitted; a zero duration renders as `0s`.
  */
 export function formatDuration(seconds: number): string {
-  const totalSeconds = Math.round(seconds)
-  const hours = Math.floor(totalSeconds / 3600)
-  const minutes = Math.floor((totalSeconds % 3600) / 60)
-  const secs = totalSeconds % 60
+  const totalSeconds = Math.round(seconds);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const secs = totalSeconds % 60;
 
-  const parts: string[] = []
-  if (hours > 0) parts.push(`${hours}h`)
-  if (minutes > 0) parts.push(`${minutes}m`)
-  if (secs > 0) parts.push(`${secs}s`)
+  const parts: string[] = [];
+  if (hours > 0) parts.push(`${hours}h`);
+  if (minutes > 0) parts.push(`${minutes}m`);
+  if (secs > 0) parts.push(`${secs}s`);
 
-  return parts.length > 0 ? parts.join(" ") : "0s"
+  return parts.length > 0 ? parts.join(" ") : "0s";
 }

@@ -1,4 +1,3 @@
-
 import { cn } from "@/lib/utils";
 
 interface DividerProps {
@@ -6,8 +5,5 @@ interface DividerProps {
 }
 
 export default function Divider({ className }: DividerProps) {
-  return (
-    <div className={cn("relative h-11 w-px bg-edge", className)}>
-    </div>
-  );
+  return <div className={cn("relative h-11 w-px bg-edge", className)}></div>;
 }

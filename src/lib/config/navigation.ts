@@ -1,8 +1,6 @@
 import type { LinkItem, NavigationLinkType, SocialLinkType } from "@/types";
 import { SITE_INFO } from "./site";
-import {
-  CopyrightIcon, FileTextIcon, LockIcon,
-} from "lucide-react";
+import { CopyrightIcon, FileTextIcon, LockIcon } from "lucide-react";
 import {
   UserIcon as AboutMeIcon,
   ArchiveIcon as ArchiveIcon,

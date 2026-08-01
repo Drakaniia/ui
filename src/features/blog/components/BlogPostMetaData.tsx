@@ -11,7 +11,6 @@ import { format, parseISO } from "date-fns";
 import Image from "next/image";
 import type { ElementType, FC, ReactNode } from "react";
 
-
 interface InfoBarItemProps {
   icon?: ElementType;
   iconClassName?: string;
@@ -28,12 +27,7 @@ const InfoBarItem: FC<InfoBarItemProps> = ({
   children,
 }) => {
   return (
-    <div
-      className={cn(
-        "inline-flex items-center gap-2 px-6 py-2",
-        className,
-      )}
-    >
+    <div className={cn("inline-flex items-center gap-2 px-6 py-2", className)}>
       {Icon && (
         <Icon
           className={cn("size-4 text-muted-foreground", iconClassName)}
@@ -76,7 +70,6 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
 }) => {
   return (
     <div className={cn("w-full relative", className)}>
-
       {/* Desktop View */}
       <div className="hidden sm:flex w-full max-w-4xl flex-row items-center justify-center mx-auto">
         <InfoBarItem
@@ -95,7 +88,11 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
           />
         </InfoBarItem>
 
-        <InfoBarItem icon={FolderIcon} text={category} className="border-r border-dashed border-black/10 dark:border-white/10"/>
+        <InfoBarItem
+          icon={FolderIcon}
+          text={category}
+          className="border-r border-dashed border-black/10 dark:border-white/10"
+        />
 
         <InfoBarItem
           icon={CalendarIcon}
@@ -103,9 +100,21 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
           className="border-r border-dashed border-black/10 dark:border-white/10"
         />
 
-        <InfoBarItem icon={ClockIcon} text={getMinutes(readTime)} className="border-r border-dashed border-black/10 dark:border-white/10"/>
-        <InfoBarItem icon={CommentIcon} text={`${comments} Comments`} className="border-r border-dashed border-black/10 dark:border-white/10"/>
-        <InfoBarItem icon={EyeIcon} text={`${views} Views`} className="border-r border-dashed border-black/10 dark:border-white/10"/>
+        <InfoBarItem
+          icon={ClockIcon}
+          text={getMinutes(readTime)}
+          className="border-r border-dashed border-black/10 dark:border-white/10"
+        />
+        <InfoBarItem
+          icon={CommentIcon}
+          text={`${comments} Comments`}
+          className="border-r border-dashed border-black/10 dark:border-white/10"
+        />
+        <InfoBarItem
+          icon={EyeIcon}
+          text={`${views} Views`}
+          className="border-r border-dashed border-black/10 dark:border-white/10"
+        />
       </div>
 
       {/* Mobile View */}

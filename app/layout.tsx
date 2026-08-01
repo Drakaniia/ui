@@ -22,11 +22,10 @@ import { getBaseUrl } from "@/lib/utils";
 import type { HeadType } from "@/types";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import Footer from "@/components/layout/Footer"
-import { TrackPageView } from "@/features/home/components/TrackPageView"
+import Footer from "@/components/layout/Footer";
+import { TrackPageView } from "@/features/home/components/TrackPageView";
 
 import { ScrollToTop } from "@/components/layout/main/ScrollToTop";
-
 
 // Fonts
 export const fontSans = GeistSans;
@@ -71,7 +70,6 @@ function getPersonJsonLd(): WithContext<Person> {
     ],
   };
 }
-
 
 // Constants
 const CURRENT_PAGE = "Home"; // Define the current page for SEO configuration
@@ -237,20 +235,22 @@ export default function RootLayout({ children }: RootLayoutProps) {
       </head>
       <body suppressHydrationWarning>
         <SkipLink />
-        <Providers>            <ConsentManager>
-              <TrackPageView />
-              <div className="mx-auto min-h-screen w-full">
-                <Header />
-                <main
-                  id="main-content"
-                  className="mx-auto max-w-5xl w-full text-center border-x border-edge"
-                >
-                  {children}
-                </main>
-                <Footer />
-                <ScrollToTop />
-              </div>
-            </ConsentManager>
+        <Providers>
+          {" "}
+          <ConsentManager>
+            <TrackPageView />
+            <div className="mx-auto min-h-screen w-full">
+              <Header />
+              <main
+                id="main-content"
+                className="mx-auto max-w-5xl w-full text-center border-x border-edge"
+              >
+                {children}
+              </main>
+              <Footer />
+              <ScrollToTop />
+            </div>
+          </ConsentManager>
         </Providers>
       </body>
     </html>

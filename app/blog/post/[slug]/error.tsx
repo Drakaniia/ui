@@ -33,7 +33,10 @@ export default function BlogPostError({
         <Button onClick={reset} variant="default">
           Try again
         </Button>
-        <Button onClick={() => (window.location.href = "/blog")} variant="outline">
+        <Button
+          onClick={() => (window.location.href = "/blog")}
+          variant="outline"
+        >
           Return to blog
         </Button>
       </div>

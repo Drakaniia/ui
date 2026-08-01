@@ -37,7 +37,7 @@ const toBase64 = (str: string) =>
 export function getShimmerDataUrl(
   w: number = 700,
   h: number = 475,
-  theme: "light" | "dark" = "light"
+  theme: "light" | "dark" = "light",
 ) {
   return `data:image/svg+xml;base64,${toBase64(shimmer(w, h, theme))}`;
 }

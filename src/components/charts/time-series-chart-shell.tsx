@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Children,
@@ -9,49 +9,49 @@ import {
   useState,
   type ReactElement,
   type ReactNode,
-} from "react"
-import { scaleLinear, scaleTime } from "@visx/scale"
-import { bisector } from "d3-array"
-import type { Transition } from "motion/react"
-import { DEFAULT_ANIMATION_EASING } from "./animation"
-import { ChartProvider, type LineConfig, type Margin } from "./chart-context"
-import { isGradientDefComponent, isPatternDefComponent } from "./chart-defs"
-import { useChartInteraction } from "./use-chart-interaction"
+} from "react";
+import { scaleLinear, scaleTime } from "@visx/scale";
+import { bisector } from "d3-array";
+import type { Transition } from "motion/react";
+import { DEFAULT_ANIMATION_EASING } from "./animation";
+import { ChartProvider, type LineConfig, type Margin } from "./chart-context";
+import { isGradientDefComponent, isPatternDefComponent } from "./chart-defs";
+import { useChartInteraction } from "./use-chart-interaction";
 
 /** Markers render after the interaction overlay so they stay clickable. */
 export function isPostOverlayComponent(child: ReactElement): boolean {
   const childType = child.type as {
-    displayName?: string
-    name?: string
-    __isChartMarkers?: boolean
-  }
+    displayName?: string;
+    name?: string;
+    __isChartMarkers?: boolean;
+  };
   if (childType.__isChartMarkers) {
-    return true
+    return true;
   }
   const componentName =
     typeof child.type === "function"
       ? childType.displayName || childType.name || ""
-      : ""
-  return componentName === "ChartMarkers" || componentName === "MarkerGroup"
+      : "";
+  return componentName === "ChartMarkers" || componentName === "MarkerGroup";
 }
 
 export interface TimeSeriesChartInnerProps {
-  width: number
-  height: number
-  data: Record<string, unknown>[]
-  xDataKey: string
-  margin: Margin
-  animationDuration: number
-  animationEasing?: string
-  enterTransition?: Transition
+  width: number;
+  height: number;
+  data: Record<string, unknown>[];
+  xDataKey: string;
+  margin: Margin;
+  animationDuration: number;
+  animationEasing?: string;
+  enterTransition?: Transition;
   /** Signature of motion URL state — triggers reveal replay when it changes. */
-  revealSignature?: string
-  children: ReactNode
-  containerRef: React.RefObject<HTMLDivElement | null>
+  revealSignature?: string;
+  children: ReactNode;
+  containerRef: React.RefObject<HTMLDivElement | null>;
   /** Series keys driving y-domain and tooltip (Line configs). */
-  lines: LineConfig[]
+  lines: LineConfig[];
   /** SVG clipPath id for grow animation. */
-  clipPathId: string
+  clipPathId: string;
 }
 
 export function TimeSeriesChartInner({
@@ -68,62 +68,64 @@ export function TimeSeriesChartInner({
   containerRef,
   lines,
 }: TimeSeriesChartInnerProps) {
-  const [isLoaded, setIsLoaded] = useState(false)
-  const [revealEpoch, setRevealEpoch] = useState(0)
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [revealEpoch, setRevealEpoch] = useState(0);
+  // Track the last-seen signature/duration so a change can replay the reveal.
+  const [prevRevealSignature, setPrevRevealSignature] = useState(revealSignature);
+  const [prevAnimationDuration, setPrevAnimationDuration] = useState(animationDuration);
 
-  const innerWidth = width - margin.left - margin.right
-  const innerHeight = height - margin.top - margin.bottom
+  const innerWidth = width - margin.left - margin.right;
+  const innerHeight = height - margin.top - margin.bottom;
 
   const xAccessor = useCallback(
     (d: Record<string, unknown>): Date => {
-      const value = d[xDataKey]
-      return value instanceof Date ? value : new Date(value as string | number)
+      const value = d[xDataKey];
+      return value instanceof Date ? value : new Date(value as string | number);
     },
-    [xDataKey]
-  )
+    [xDataKey],
+  );
 
   const bisectDate = useMemo(
-    () =>
-      bisector<Record<string, unknown>, Date>((d) => xAccessor(d)).left,
-    [xAccessor]
-  )
+    () => bisector<Record<string, unknown>, Date>((d) => xAccessor(d)).left,
+    [xAccessor],
+  );
 
   const xScale = useMemo(() => {
-    const dates = data.map((d) => xAccessor(d))
-    const minTime = Math.min(...dates.map((d) => d.getTime()))
-    const maxTime = Math.max(...dates.map((d) => d.getTime()))
+    const dates = data.map((d) => xAccessor(d));
+    const minTime = Math.min(...dates.map((d) => d.getTime()));
+    const maxTime = Math.max(...dates.map((d) => d.getTime()));
     return scaleTime({
       range: [0, innerWidth],
       domain: [minTime, maxTime],
-    })
-  }, [innerWidth, data, xAccessor])
+    });
+  }, [innerWidth, data, xAccessor]);
 
   const columnWidth = useMemo(() => {
     if (data.length < 2) {
-      return 0
+      return 0;
     }
-    return innerWidth / (data.length - 1)
-  }, [innerWidth, data.length])
+    return innerWidth / (data.length - 1);
+  }, [innerWidth, data.length]);
 
   const yScale = useMemo(() => {
-    let maxValue = 0
+    let maxValue = 0;
     for (const line of lines) {
       for (const d of data) {
-        const value = d[line.dataKey]
+        const value = d[line.dataKey];
         if (typeof value === "number" && value > maxValue) {
-          maxValue = value
+          maxValue = value;
         }
       }
     }
     if (maxValue === 0) {
-      maxValue = 100
+      maxValue = 100;
     }
     return scaleLinear({
       range: [innerHeight, 0],
       domain: [0, maxValue * 1.1],
       nice: true,
-    })
-  }, [innerHeight, data, lines])
+    });
+  }, [innerHeight, data, lines]);
 
   const dateLabels = useMemo(
     () =>
@@ -131,21 +133,33 @@ export function TimeSeriesChartInner({
         xAccessor(d).toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
-        })
+        }),
       ),
-    [data, xAccessor]
-  )
+    [data, xAccessor],
+  );
+
+  // Replay the reveal animation whenever the reveal signature or duration
+  // changes. Resetting state during render (the "adjusting state when a prop
+  // changes" pattern) avoids the cascading renders that setState-in-effect
+  // would cause.
+  if (
+    prevRevealSignature !== revealSignature ||
+    prevAnimationDuration !== animationDuration
+  ) {
+    setPrevRevealSignature(revealSignature);
+    setPrevAnimationDuration(animationDuration);
+    setRevealEpoch((n) => n + 1);
+    setIsLoaded(false);
+  }
 
   useEffect(() => {
-    setRevealEpoch((n) => n + 1)
-    setIsLoaded(false)
     const timer = setTimeout(() => {
-      setIsLoaded(true)
-    }, animationDuration)
-    return () => clearTimeout(timer)
-  }, [animationDuration, revealSignature])
+      setIsLoaded(true);
+    }, animationDuration);
+    return () => clearTimeout(timer);
+  }, [animationDuration, revealSignature]);
 
-  const canInteract = isLoaded
+  const canInteract = isLoaded;
 
   const {
     tooltipData,
@@ -163,30 +177,30 @@ export function TimeSeriesChartInner({
     xAccessor,
     bisectDate,
     canInteract,
-  })
+  });
 
   if (width < 10 || height < 10) {
-    return null
+    return null;
   }
 
-  const defsChildren: ReactElement[] = []
-  const preOverlayChildren: ReactElement[] = []
-  const postOverlayChildren: ReactElement[] = []
+  const defsChildren: ReactElement[] = [];
+  const preOverlayChildren: ReactElement[] = [];
+  const postOverlayChildren: ReactElement[] = [];
 
   Children.forEach(children, (child) => {
     if (!isValidElement(child)) {
-      return
+      return;
     }
     if (isGradientDefComponent(child)) {
-      defsChildren.push(child)
+      defsChildren.push(child);
     } else if (isPatternDefComponent(child)) {
-      preOverlayChildren.push(child)
+      preOverlayChildren.push(child);
     } else if (isPostOverlayComponent(child)) {
-      postOverlayChildren.push(child)
+      postOverlayChildren.push(child);
     } else {
-      preOverlayChildren.push(child)
+      preOverlayChildren.push(child);
     }
-  })
+  });
 
   const contextValue = {
     data,
@@ -211,7 +225,7 @@ export function TimeSeriesChartInner({
     dateLabels,
     selection,
     clearSelection,
-  }
+  };
 
   return (
     <ChartProvider value={contextValue}>
@@ -235,5 +249,5 @@ export function TimeSeriesChartInner({
         </g>
       </svg>
     </ChartProvider>
-  )
+  );
 }

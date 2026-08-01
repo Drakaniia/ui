@@ -1,4 +1,3 @@
-
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import LastModified from "@/components/common/LastModified";
 import Divider from "@/components/layout/Divider";
@@ -23,7 +22,6 @@ import type { MDXComponents } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { BlogPosting, WithContext } from "schema-dts";
-
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -137,7 +135,6 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
   const category = post.category ?? "General";
   const readTime = post.readingTimeMinutes;
 
-
   const MDXContent = post.body as React.FC<{ components: MDXComponents }>;
 
   // Remove the body function from the post object to avoid serialization errors
@@ -171,18 +168,17 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
         />
         <Divider short={true} />
         <div className="relative mx-auto w-full max-w-5xl">
-
-        <ImageWithLoader
-          alt={post.title}
-          src={post.image}
-          width={1000}
-          height={500}
-          className="h-auto max-h-96 w-full object-cover z-0"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1000px"
-          priority
-        />
+          <ImageWithLoader
+            alt={post.title}
+            src={post.image}
+            width={1000}
+            height={500}
+            className="h-auto max-h-96 w-full object-cover z-0"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1000px"
+            priority
+          />
         </div>
-     
+
         <Divider short={true} />
         <BlogPostMetaData
           authorImage={authorImage}
@@ -202,7 +198,6 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
         />
         <Divider plain={true} />
         <div className="relative mx-auto w-full max-w-5xl">
-
           <DocsLayout
             tree={blogSource.pageTree}
             containerProps={{ className: "relative bg-transparent" }}
@@ -220,18 +215,18 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
           </DocsLayout>
         </div>
       </main>
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <Reactions slug={slug} />
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <LastModified
         lastModified={post.lastUpdated ?? new Date().toISOString()}
       />
 
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <CommentForm slug={slug} />
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <Comment slug={slug} />
-      <Divider short={true} borderBottom={false}/>
+      <Divider short={true} borderBottom={false} />
     </>
   );
 }

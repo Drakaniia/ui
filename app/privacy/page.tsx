@@ -14,7 +14,6 @@ import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import LastModified from "@/components/common/LastModified";
 
-
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
@@ -69,7 +68,7 @@ export default async function PrivacyPage() {
 
   return (
     <>
-      <Divider short={true}/>
+      <Divider short={true} />
       <main className="mx-auto flex flex-col">
         <Title
           title={title ?? "Privacy Policy"}
@@ -78,7 +77,6 @@ export default async function PrivacyPage() {
         />
         <Divider plain={true} />
         <div className="border-border relative min-h-52 max-w-full">
-
           <DocsLayout
             tree={privacySource.pageTree}
             containerProps={{ className: "relative bg-transparent" }}

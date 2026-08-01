@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 import { useQueryState, parseAsInteger } from "nuqs";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-
 interface PagingProps {
   totalItems: number;
   pageSize?: number;
@@ -33,7 +32,6 @@ export default function Paging({
         "relative mx-auto flex w-full items-center justify-center gap-2 px-6 py-8 md:py-4 lg:px-8",
       )}
     >
-
       <button
         type="button"
         onClick={() => setPage(currentPage - 1)}

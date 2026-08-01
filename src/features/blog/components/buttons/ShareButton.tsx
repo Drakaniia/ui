@@ -61,7 +61,7 @@ export function ShareButton({ url }: { url: string }) {
           }}
         >
           <LinkIcon />
-           Copy link
+          Copy link
         </DropdownMenuItem>
 
         <DropdownMenuItem

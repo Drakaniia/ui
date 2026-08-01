@@ -74,7 +74,10 @@ export function InteractiveAlistairWordmark({
 
   return (
     <div
-      className={cn("screen-line-bottom after:z-1 after:bg-foreground/15", className)}
+      className={cn(
+        "screen-line-bottom after:z-1 after:bg-foreground/15",
+        className,
+      )}
     >
       <div
         className="overflow-hidden"
@@ -145,10 +148,7 @@ type Pixel = [col: number, row: number];
 /**
  * Shift a pixel pattern by a character index offset.
  */
-function shift(
-  pixels: Pixel[],
-  charIndex: number,
-): Pixel[] {
+function shift(pixels: Pixel[], charIndex: number): Pixel[] {
   const offset = charIndex * STRIDE;
   return pixels.map(([c, r]): Pixel => [c + offset, r]);
 }
@@ -157,14 +157,26 @@ function shift(
 
 /** A — bold pixel A */
 const CHAR_A: Pixel[] = [
-  [1, 0], [2, 0], [3, 0],
-  [0, 1], [4, 1],
-  [0, 2], [4, 2],
-  [0, 3], [4, 3],
-  [0, 4], [1, 4], [2, 4], [3, 4], [4, 4],
-  [0, 5], [4, 5],
-  [0, 6], [4, 6],
-  [0, 7], [4, 7],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [0, 1],
+  [4, 1],
+  [0, 2],
+  [4, 2],
+  [0, 3],
+  [4, 3],
+  [0, 4],
+  [1, 4],
+  [2, 4],
+  [3, 4],
+  [4, 4],
+  [0, 5],
+  [4, 5],
+  [0, 6],
+  [4, 6],
+  [0, 7],
+  [4, 7],
 ];
 
 /** L — bold pixel L */
@@ -176,36 +188,60 @@ const CHAR_L: Pixel[] = [
   [0, 4],
   [0, 5],
   [0, 6],
-  [0, 7], [1, 7], [2, 7], [3, 7], [4, 7],
+  [0, 7],
+  [1, 7],
+  [2, 7],
+  [3, 7],
+  [4, 7],
 ];
 
 /** I — pixel I with top/bottom bars */
 const CHAR_I: Pixel[] = [
-  [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [4, 0],
   [2, 1],
   [2, 2],
   [2, 3],
   [2, 4],
   [2, 5],
   [2, 6],
-  [0, 7], [1, 7], [2, 7], [3, 7], [4, 7],
+  [0, 7],
+  [1, 7],
+  [2, 7],
+  [3, 7],
+  [4, 7],
 ];
 
 /** S — pixel S */
 const CHAR_S: Pixel[] = [
-  [1, 0], [2, 0], [3, 0],
-  [0, 1], [4, 1],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [0, 1],
+  [4, 1],
   [0, 2],
-  [1, 3], [2, 3], [3, 3],
+  [1, 3],
+  [2, 3],
+  [3, 3],
   [4, 4],
   [4, 5],
-  [0, 6], [4, 6],
-  [1, 7], [2, 7], [3, 7],
+  [0, 6],
+  [4, 6],
+  [1, 7],
+  [2, 7],
+  [3, 7],
 ];
 
 /** T — pixel T */
 const CHAR_T: Pixel[] = [
-  [0, 0], [1, 0], [2, 0], [3, 0], [4, 0],
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [4, 0],
   [2, 1],
   [2, 2],
   [2, 3],
@@ -217,14 +253,26 @@ const CHAR_T: Pixel[] = [
 
 /** R — pixel R */
 const CHAR_R: Pixel[] = [
-  [0, 0], [1, 0], [2, 0], [3, 0],
-  [0, 1], [4, 1],
-  [0, 2], [4, 2],
-  [0, 3], [4, 3],
-  [0, 4], [1, 4], [2, 4], [3, 4],
-  [0, 5], [3, 5],
-  [0, 6], [4, 6],
-  [0, 7], [4, 7],
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [0, 1],
+  [4, 1],
+  [0, 2],
+  [4, 2],
+  [0, 3],
+  [4, 3],
+  [0, 4],
+  [1, 4],
+  [2, 4],
+  [3, 4],
+  [0, 5],
+  [3, 5],
+  [0, 6],
+  [4, 6],
+  [0, 7],
+  [4, 7],
 ];
 
 // ── Assemble "ALISTAIR" ──────────────────────────────────────────────────
@@ -257,5 +305,3 @@ function pixelsToPath(pixels: Pixel[]): string {
 }
 
 const WORDMARK_PATH = pixelsToPath(ALL_PIXELS);
-
-

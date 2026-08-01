@@ -1,8 +1,4 @@
-import {
-  CalendarIcon,
-  ClockIcon,
-  UserIcon,
-} from "@/components/common/Icons";
+import { CalendarIcon, ClockIcon, UserIcon } from "@/components/common/Icons";
 
 interface PositionMetaProps {
   employmentType: string;
@@ -16,23 +12,32 @@ interface PositionMetaProps {
  */
 function formatEmploymentPeriod(period: string): string {
   const monthMap: Record<string, string> = {
-    jan: "01", feb: "02", mar: "03", apr: "04",
-    may: "05", jun: "06", jul: "07", aug: "08",
-    sep: "09", oct: "10", nov: "11", dec: "12",
+    jan: "01",
+    feb: "02",
+    mar: "03",
+    apr: "04",
+    may: "05",
+    jun: "06",
+    jul: "07",
+    aug: "08",
+    sep: "09",
+    oct: "10",
+    nov: "11",
+    dec: "12",
   };
 
   // Split by various dash types (hyphen, em dash, en dash)
   const parts = period.split(/[-—–]/);
-  
+
   const formatPart = (part: string): string => {
     const trimmed = part.trim();
     // Handle "Present" or "present"
     if (trimmed.toLowerCase() === "present") return "Present";
-    
+
     // Split by comma to get month and year
-    const [month, year] = trimmed.split(",").map(s => s.trim());
+    const [month, year] = trimmed.split(",").map((s) => s.trim());
     if (!month || !year) return trimmed;
-    
+
     const monthNum = monthMap[month.toLowerCase()];
     return monthNum ? `${monthNum}/${year}` : trimmed;
   };

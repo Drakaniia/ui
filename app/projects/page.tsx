@@ -51,17 +51,17 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <Divider short={true}/>
+      <Divider short={true} />
       <Title title="Projects" />
-      <Divider plain={true}/>
+      <Divider plain={true} />
       <Suspense>
         <ProjectList />
-        <Divider short={true}/>
+        <Divider short={true} />
         <Paging totalItems={projects.length} pageSize={PAGE_SIZE} />
       </Suspense>
-      <Divider short={true}/>
+      <Divider short={true} />
       <Contact />
-      <Divider short={true} borderBottom={false}/>
+      <Divider short={true} borderBottom={false} />
     </>
   );
 }

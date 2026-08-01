@@ -62,12 +62,11 @@ export default function ProjectCardItem({
     fetchStars();
   }, [item.githubUrl]);
 
-
   return (
     <BrowserWrapper>
       <Card
         className={cn(
-          "h-full gap-0 py-0 transition-all duration-300 rounded-xl corner-squircle border-none"
+          "h-full gap-0 py-0 transition-all duration-300 rounded-xl corner-squircle border-none",
         )}
         role="article"
         aria-labelledby={`card-title-${index}`}
@@ -81,7 +80,7 @@ export default function ProjectCardItem({
         <div
           className={cn(
             "flex w-full items-stretch justify-between border-t",
-            DASHED_BORDER
+            DASHED_BORDER,
           )}
         >
           <SideBorder position="left" />
@@ -90,7 +89,7 @@ export default function ProjectCardItem({
               <div
                 className={cn(
                   "flex w-full py-2 flex-row items-center border-b",
-                  DASHED_BORDER
+                  DASHED_BORDER,
                 )}
               >
                 <Link href={detailHref} className="group/title">
@@ -105,13 +104,13 @@ export default function ProjectCardItem({
               <div
                 className={cn(
                   "grid grid-cols-2 grid-rows-1 w-full border-b",
-                  DASHED_BORDER
+                  DASHED_BORDER,
                 )}
               >
                 <div
                   className={cn(
                     "flex items-center px-2 py-2 border-r",
-                    DASHED_BORDER
+                    DASHED_BORDER,
                   )}
                 >
                   <CalendarIcon
@@ -139,18 +138,19 @@ export default function ProjectCardItem({
                 </span>
               </CardDescription>
             </CardContent>
-             <CardHeader className="gap-0">
+            <CardHeader className="gap-0">
               <div
                 className={cn(
                   "grid grid-cols-2 grid-rows-2 w-full border-b",
-                  DASHED_BORDER
+                  DASHED_BORDER,
                 )}
               >
                 {item.techStacks?.slice(0, 4).map((tech, i) => {
                   const TechIcon = getTechIcon(tech);
                   const isLeftColumn = i % 2 === 0;
                   const isTopRow = i < 2;
-                  const hasMultipleRows = item.techStacks && item.techStacks.length > 2;
+                  const hasMultipleRows =
+                    item.techStacks && item.techStacks.length > 2;
 
                   return (
                     <div
@@ -158,7 +158,9 @@ export default function ProjectCardItem({
                       className={cn(
                         "group flex items-center px-2 py-2",
                         isLeftColumn && `border-r ${DASHED_BORDER}`,
-                        isTopRow && hasMultipleRows && `border-b ${DASHED_BORDER}`
+                        isTopRow &&
+                          hasMultipleRows &&
+                          `border-b ${DASHED_BORDER}`,
                       )}
                     >
                       <TechIcon
@@ -211,7 +213,7 @@ const SideBorder = ({ position }: SideBorderProps) => (
     className={cn(
       "flex w-4 flex-none flex-col",
       DASHED_BORDER,
-      position === "left" ? "border-r" : "border-l"
+      position === "left" ? "border-r" : "border-l",
     )}
   />
 );
@@ -244,7 +246,7 @@ const ProjectButton = ({
     <div
       className={cn(
         "flex w-full px-2 py-2",
-        borderBottom && `border-b ${DASHED_BORDER}`
+        borderBottom && `border-b ${DASHED_BORDER}`,
       )}
     >
       <Button
@@ -288,11 +290,7 @@ type ThumbnailImageProps = {
   sizes?: string;
 };
 
-const ThumbnailImage = ({
-  imageUrl,
-  imageAlt,
-  sizes,
-}: ThumbnailImageProps) => {
+const ThumbnailImage = ({ imageUrl, imageAlt, sizes }: ThumbnailImageProps) => {
   return (
     <div className="relative aspect-video w-full overflow-hidden">
       <ImageWithLoader

@@ -19,12 +19,7 @@ export {
   COPYRIGHT_LINKS,
 } from "./navigation";
 
-export {
-  KEYWORDS,
-  FAVICONS,
-  OPEN_GRAPH,
-  HEAD,
-} from "./seo";
+export { KEYWORDS, FAVICONS, OPEN_GRAPH, HEAD } from "./seo";
 
 export {
   baseProjectSchema,

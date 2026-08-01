@@ -8,7 +8,7 @@
 type GtagFunction = (
   command: "event" | "config" | "set",
   eventName: string,
-  params?: Record<string, unknown>
+  params?: Record<string, unknown>,
 ) => void;
 
 /**

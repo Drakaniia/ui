@@ -1,31 +1,32 @@
-"use client"
+"use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { curveNatural } from "@visx/curve"
-import { LinePath } from "@visx/shape"
-import { motion, useMotionTemplate, useSpring } from "motion/react"
-import { chartCssVars, useChart } from "./chart-context"
-import { ChartRevealClip } from "./chart-reveal-clip"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useId } from "react";
+import { curveNatural } from "@visx/curve";
+import { LinePath } from "@visx/shape";
+import { motion, useMotionTemplate, useSpring } from "motion/react";
+import { chartCssVars, useChart } from "./chart-context";
+import { ChartRevealClip } from "./chart-reveal-clip";
 
 // biome-ignore lint/suspicious/noExplicitAny: d3 curve factory type
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type CurveFactory = any
+type CurveFactory = any;
 
 export interface LineProps {
   /** Key in data to use for y values */
-  dataKey: string
+  dataKey: string;
   /** Stroke color. Default: var(--chart-line-primary) */
-  stroke?: string
+  stroke?: string;
   /** Stroke width. Default: 2.5 */
-  strokeWidth?: number
+  strokeWidth?: number;
   /** Curve function. Default: curveNatural */
-  curve?: CurveFactory
+  curve?: CurveFactory;
   /** Whether to animate the line. Default: true */
-  animate?: boolean
+  animate?: boolean;
   /** Whether to fade edges with gradient. Default: true */
-  fadeEdges?: boolean
+  fadeEdges?: boolean;
   /** Whether to show highlight segment on hover. Default: true */
-  showHighlight?: boolean
+  showHighlight?: boolean;
 }
 
 export function Line({
@@ -49,87 +50,113 @@ export function Line({
     enterTransition,
     revealEpoch,
     xAccessor,
-  } = useChart()
+  } = useChart();
 
-  const pathRef = useRef<SVGPathElement>(null)
-  const [pathLength, setPathLength] = useState(0)
+  const pathRef = useRef<SVGPathElement>(null);
+  const reactId = useId();
+  // Precomputed length→x samples so hover lookups never touch the SVG DOM.
+  // getPointAtLength() forces layout and is far too slow for the mousemove hot path.
+  const [pathGeometry, setPathGeometry] = useState<{
+    length: number;
+    d: string;
+    samples: { length: number; x: number }[];
+  } | null>(null);
+  const pathLength = pathGeometry?.length ?? 0;
 
-  // Unique gradient ID for this line
+  // Unique gradient ID for this line (useId keeps it stable across renders)
   const gradientId = useMemo(
-    () =>
-      `line-gradient-${dataKey}-${Math.random().toString(36).slice(2, 9)}`,
-    [dataKey]
-  )
+    () => `line-gradient-${dataKey}-${reactId}`,
+    [dataKey, reactId],
+  );
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: data, innerWidth
   useEffect(() => {
     if (pathRef.current && animate) {
-      const len = pathRef.current.getTotalLength()
+      const len = pathRef.current.getTotalLength();
       if (len > 0) {
-        setPathLength(len)
+        // Sample the path once (off the hover path) for length→x lookups.
+        const samples: { length: number; x: number }[] = [];
+        const SAMPLE_COUNT = 256;
+        for (let i = 0; i <= SAMPLE_COUNT; i++) {
+          const length = (len * i) / SAMPLE_COUNT;
+          const point = pathRef.current.getPointAtLength(length);
+          samples.push({ length, x: point.x });
+        }
+        setPathGeometry({
+          length: len,
+          d: pathRef.current.getAttribute("d") || "",
+          samples,
+        });
       }
     }
-  }, [animate, data, innerWidth])
+  }, [animate, data, innerWidth]);
 
-  // Binary search to find path length at a given X coordinate
+  // Binary search over the precomputed samples — pure array math, no DOM.
   const findLengthAtX = useCallback(
     (targetX: number): number => {
-      const path = pathRef.current
-      if (!path || pathLength === 0) {
-        return 0
+      const samples = pathGeometry?.samples;
+      if (!samples || samples.length === 0) {
+        return 0;
       }
-      let low = 0
-      let high = pathLength
-      const tolerance = 0.5
-      while (high - low > tolerance) {
-        const mid = (low + high) / 2
-        const point = path.getPointAtLength(mid)
-        if (point.x < targetX) {
-          low = mid
+      let low = 0;
+      let high = samples.length - 1;
+      while (low < high) {
+        const mid = (low + high) >> 1;
+        if (samples[mid]!.x < targetX) {
+          low = mid + 1;
         } else {
-          high = mid
+          high = mid;
         }
       }
-      return (low + high) / 2
+      // Linear-interpolate between the two bracketing samples.
+      const hi = samples[Math.min(low, samples.length - 1)]!;
+      const lo = samples[Math.max(0, low - 1)]!;
+      const span = hi.x - lo.x;
+      if (span === 0) {
+        return hi.length;
+      }
+      const t = (targetX - lo.x) / span;
+      return lo.length + t * (hi.length - lo.length);
     },
-    [pathLength]
-  )
+    [pathGeometry],
+  );
 
-  // Calculate segment bounds for highlight from either selection or hover
+  // Calculate segment bounds for highlight from either selection or hover.
+  // findLengthAtX now reads the precomputed sample table, so this stays cheap.
   const segmentBounds = useMemo(() => {
-    if (!pathRef.current || pathLength === 0) {
-      return { startLength: 0, segmentLength: 0, isActive: false }
+    if (pathLength === 0) {
+      return { startLength: 0, segmentLength: 0, isActive: false };
     }
     // Selection takes priority over hover
     if (selection?.active) {
-      const startLength = findLengthAtX(selection.startX)
-      const endLength = findLengthAtX(selection.endX)
+      const startLength = findLengthAtX(selection.startX);
+      const endLength = findLengthAtX(selection.endX);
       return {
         startLength,
         segmentLength: endLength - startLength,
         isActive: true,
-      }
+      };
     }
     if (!tooltipData) {
-      return { startLength: 0, segmentLength: 0, isActive: false }
+      return { startLength: 0, segmentLength: 0, isActive: false };
     }
-    const idx = tooltipData.index
-    const startIdx = Math.max(0, idx - 1)
-    const endIdx = Math.min(data.length - 1, idx + 1)
-    const startPoint = data[startIdx]
-    const endPoint = data[endIdx]
+    const idx = tooltipData.index;
+    const startIdx = Math.max(0, idx - 1);
+    const endIdx = Math.min(data.length - 1, idx + 1);
+    const startPoint = data[startIdx];
+    const endPoint = data[endIdx];
     if (!(startPoint && endPoint)) {
-      return { startLength: 0, segmentLength: 0, isActive: false }
+      return { startLength: 0, segmentLength: 0, isActive: false };
     }
-    const startX = xScale(xAccessor(startPoint)) ?? 0
-    const endX = xScale(xAccessor(endPoint)) ?? 0
-    const startLength = findLengthAtX(startX)
-    const endLength = findLengthAtX(endX)
+    const startX = xScale(xAccessor(startPoint)) ?? 0;
+    const endX = xScale(xAccessor(endPoint)) ?? 0;
+    const startLength = findLengthAtX(startX);
+    const endLength = findLengthAtX(endX);
     return {
       startLength,
       segmentLength: endLength - startLength,
       isActive: true,
-    }
+    };
   }, [
     tooltipData,
     selection,
@@ -138,37 +165,37 @@ export function Line({
     pathLength,
     xAccessor,
     findLengthAtX,
-  ])
+  ]);
 
   // Springs for smooth highlight animation
-  const springConfig = { stiffness: 180, damping: 28 }
-  const offsetSpring = useSpring(0, springConfig)
-  const segmentLengthSpring = useSpring(0, springConfig)
+  const springConfig = { stiffness: 180, damping: 28 };
+  const offsetSpring = useSpring(0, springConfig);
+  const segmentLengthSpring = useSpring(0, springConfig);
 
   // Update springs when segment bounds change
   useEffect(() => {
-    offsetSpring.set(-segmentBounds.startLength)
-    segmentLengthSpring.set(segmentBounds.segmentLength)
+    offsetSpring.set(-segmentBounds.startLength);
+    segmentLengthSpring.set(segmentBounds.segmentLength);
   }, [
     segmentBounds.startLength,
     segmentBounds.segmentLength,
     offsetSpring,
     segmentLengthSpring,
-  ])
+  ]);
 
   // Create animated strokeDasharray using motion template
-  const animatedDasharray = useMotionTemplate`${segmentLengthSpring} ${pathLength}`
+  const animatedDasharray = useMotionTemplate`${segmentLengthSpring} ${pathLength}`;
 
   // Get y value for a data point
   const getY = useCallback(
     (d: Record<string, unknown>) => {
-      const value = d[dataKey]
-      return typeof value === "number" ? (yScale(value) ?? 0) : 0
+      const value = d[dataKey];
+      return typeof value === "number" ? (yScale(value) ?? 0) : 0;
     },
-    [dataKey, yScale]
-  )
+    [dataKey, yScale],
+  );
 
-  const isHovering = tooltipData !== null || selection?.active === true
+  const isHovering = tooltipData !== null || selection?.active === true;
 
   return (
     <>
@@ -177,18 +204,9 @@ export function Line({
         <defs>
           <linearGradient id={gradientId} x1="0%" x2="100%" y1="0%" y2="0%">
             <stop offset="0%" style={{ stopColor: stroke, stopOpacity: 0 }} />
-            <stop
-              offset="15%"
-              style={{ stopColor: stroke, stopOpacity: 1 }}
-            />
-            <stop
-              offset="85%"
-              style={{ stopColor: stroke, stopOpacity: 1 }}
-            />
-            <stop
-              offset="100%"
-              style={{ stopColor: stroke, stopOpacity: 0 }}
-            />
+            <stop offset="15%" style={{ stopColor: stroke, stopOpacity: 1 }} />
+            <stop offset="85%" style={{ stopColor: stroke, stopOpacity: 1 }} />
+            <stop offset="100%" style={{ stopColor: stroke, stopOpacity: 0 }} />
           </linearGradient>
         </defs>
       )}
@@ -208,9 +226,7 @@ export function Line({
 
       <g
         clipPath={
-          animate && data.length > 1
-            ? `url(#grow-clip-${dataKey})`
-            : undefined
+          animate && data.length > 1 ? `url(#grow-clip-${dataKey})` : undefined
         }
       >
         <motion.g
@@ -232,10 +248,10 @@ export function Line({
       </g>
 
       {/* Highlight segment on hover */}
-      {showHighlight && isHovering && isLoaded && pathRef.current && (
+      {showHighlight && isHovering && isLoaded && pathGeometry && (
         <motion.path
           animate={{ opacity: 1 }}
-          d={pathRef.current.getAttribute("d") || ""}
+          d={pathGeometry.d}
           exit={{ opacity: 0 }}
           fill="none"
           initial={{ opacity: 0 }}
@@ -250,9 +266,9 @@ export function Line({
         />
       )}
     </>
-  )
+  );
 }
 
-Line.displayName = "Line"
+Line.displayName = "Line";
 
-export default Line
+export default Line;

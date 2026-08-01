@@ -25,10 +25,7 @@ export default function Link({
     <>
       {icon}
       <span
-        className={cn(
-          LINK_DEFAULT_STYLE,
-          !href && "hover:text-foreground/80",
-        )}
+        className={cn(LINK_DEFAULT_STYLE, !href && "hover:text-foreground/80")}
       >
         {label}
       </span>

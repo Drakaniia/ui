@@ -19,7 +19,11 @@ export { isActive } from "./ui/navigation";
 export { getShimmerDataUrl } from "./ui/shimmer";
 
 // String & URL Utilities
-export { truncate, truncateTitle, truncateDescription } from "./string/truncate";
+export {
+  truncate,
+  truncateTitle,
+  truncateDescription,
+} from "./string/truncate";
 export { slugify } from "./string/slug";
 export { getBaseUrl } from "./string/url";
 

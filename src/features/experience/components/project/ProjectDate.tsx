@@ -4,8 +4,6 @@ interface ProjectDateProps {
 
 export function ProjectDate({ date }: ProjectDateProps) {
   return (
-    <span className="text-muted-foreground text-sm tracking-tight">
-      {date}
-    </span>
+    <span className="text-muted-foreground text-sm tracking-tight">{date}</span>
   );
 }

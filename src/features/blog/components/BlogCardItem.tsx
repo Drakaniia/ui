@@ -11,11 +11,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { BlogPostType } from "@/features/blog/types/BlogPostType";
-import {
-  CalendarIcon,
-  ClockIcon,
-  FolderIcon,
-} from "@/components/common/Icons";
+import { CalendarIcon, ClockIcon, FolderIcon } from "@/components/common/Icons";
 import { cn, formatDate, trackEvent, getShimmerDataUrl } from "@/lib/utils";
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
@@ -31,7 +27,11 @@ type BlogCardItemProps = {
   sizes?: string;
 };
 
-export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) {
+export default function BlogCardItem({
+  index,
+  item,
+  sizes,
+}: BlogCardItemProps) {
   const href = `/blog/post/${item.slug}`;
 
   return (
@@ -48,11 +48,21 @@ export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) 
           sizes={sizes}
         />
 
-        <div className={cn("flex w-full items-stretch justify-between border-t", DASHED_BORDER)}>
+        <div
+          className={cn(
+            "flex w-full items-stretch justify-between border-t",
+            DASHED_BORDER,
+          )}
+        >
           <SideBorder position="left" />
           <div className="flex flex-1 flex-col">
             <CardHeader className="gap-0">
-              <div className={cn("flex w-full py-2 flex-row items-center border-b", DASHED_BORDER)}>
+              <div
+                className={cn(
+                  "flex w-full py-2 flex-row items-center border-b",
+                  DASHED_BORDER,
+                )}
+              >
                 <Link href={href} className="group/title">
                   <CardTitle
                     id={`card-title-${index}`}
@@ -62,12 +72,36 @@ export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) 
                   </CardTitle>
                 </Link>
               </div>
-              <div className={cn("grid grid-cols-2 grid-rows-1 w-full border-b", DASHED_BORDER)}>
-                <MetaCell icon={<CalendarIcon size={16} className="mr-2 size-4 text-muted-foreground" />} bordered>
-                  {item.created ? formatDate(item.created as string) : "No date"}
+              <div
+                className={cn(
+                  "grid grid-cols-2 grid-rows-1 w-full border-b",
+                  DASHED_BORDER,
+                )}
+              >
+                <MetaCell
+                  icon={
+                    <CalendarIcon
+                      size={16}
+                      className="mr-2 size-4 text-muted-foreground"
+                    />
+                  }
+                  bordered
+                >
+                  {item.created
+                    ? formatDate(item.created as string)
+                    : "No date"}
                 </MetaCell>
-                <MetaCell icon={<ClockIcon size={16} className="mr-2 size-4 text-muted-foreground" />}>
-                  {item.readingTimeMinutes !== undefined ? `${item.readingTimeMinutes} min` : "N/A"}
+                <MetaCell
+                  icon={
+                    <ClockIcon
+                      size={16}
+                      className="mr-2 size-4 text-muted-foreground"
+                    />
+                  }
+                >
+                  {item.readingTimeMinutes !== undefined
+                    ? `${item.readingTimeMinutes} min`
+                    : "N/A"}
                 </MetaCell>
               </div>
             </CardHeader>
@@ -77,7 +111,12 @@ export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) 
               </CardDescription>
             </CardContent>
             <CardFooter className="flex w-full flex-col items-stretch p-0">
-              <div className={cn("grid grid-cols-2 grid-rows-1 w-full border-t", DASHED_BORDER)}>
+              <div
+                className={cn(
+                  "grid grid-cols-2 grid-rows-1 w-full border-t",
+                  DASHED_BORDER,
+                )}
+              >
                 <MetaCell
                   icon={
                     item.author ? (
@@ -98,11 +137,20 @@ export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) 
                 >
                   {item.author || "No author"}
                 </MetaCell>
-                <MetaCell icon={<FolderIcon size={16} className="mr-2 size-4 text-muted-foreground" />}>
+                <MetaCell
+                  icon={
+                    <FolderIcon
+                      size={16}
+                      className="mr-2 size-4 text-muted-foreground"
+                    />
+                  }
+                >
                   {item.category || "Uncategorized"}
                 </MetaCell>
               </div>
-              <div className={cn("flex w-full border-t px-2 py-2", DASHED_BORDER)}>
+              <div
+                className={cn("flex w-full border-t px-2 py-2", DASHED_BORDER)}
+              >
                 <Button
                   variant="outline"
                   asChild
@@ -117,7 +165,10 @@ export default function BlogCardItem({ index, item, sizes }: BlogCardItemProps) 
                     });
                   }}
                 >
-                  <Link href={href} className="group/btn flex items-center gap-1">
+                  <Link
+                    href={href}
+                    className="group/btn flex items-center gap-1"
+                  >
                     Read more
                     <span className="sr-only">about {item.title}</span>
                     <ArrowRightIcon className="size-3 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -145,7 +196,12 @@ function MetaCell({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("flex items-center px-2 py-2", bordered && cn("border-r", DASHED_BORDER))}>
+    <div
+      className={cn(
+        "flex items-center px-2 py-2",
+        bordered && cn("border-r", DASHED_BORDER),
+      )}
+    >
       {icon}
       <span className="text-sm text-muted-foreground">{children}</span>
     </div>

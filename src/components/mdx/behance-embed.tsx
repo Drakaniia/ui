@@ -121,29 +121,21 @@ export default function BehanceEmbed({
             </div>
           </>
         ) : (
-          <div className="flex size-full flex-col items-center justify-center gap-4 px-6 text-center" style={{ height }}>
+          <div
+            className="flex size-full flex-col items-center justify-center gap-4 px-6 text-center"
+            style={{ height }}
+          >
             <div className="flex size-16 items-center justify-center rounded-2xl bg-muted ring-1 ring-border/50">
               <PaletteIcon className="size-8 text-muted-foreground/60" />
             </div>
             <div className="space-y-1">
-              <p className="text-sm font-medium text-foreground">
-                {title}
-              </p>
+              <p className="text-sm font-medium text-foreground">{title}</p>
               <p className="text-xs text-muted-foreground">
                 Case study PDF not available for inline preview.
               </p>
             </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              asChild
-            >
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            <Button variant="outline" size="sm" className="gap-2" asChild>
+              <a href={url} target="_blank" rel="noopener noreferrer">
                 <ExternalLinkIcon className="size-3.5" />
                 View Full Case Study on Behance
               </a>

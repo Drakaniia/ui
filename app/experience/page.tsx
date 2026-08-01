@@ -14,7 +14,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 
-
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
@@ -69,7 +68,7 @@ export default async function ExperiencePage() {
 
   return (
     <>
-      <Divider short={true}/>
+      <Divider short={true} />
       <main className="mx-auto flex flex-col">
         <Title
           title={title ?? "Work Experience"}
@@ -78,12 +77,15 @@ export default async function ExperiencePage() {
         />
         <Divider plain={true} />
         <div className="border-border relative min-h-52 max-w-full">
-
           <DocsLayout
             tree={experienceSource.pageTree}
             containerProps={{ className: "relative bg-transparent" }}
           >
-            <DocsPage toc={pageData.toc} prose={false} showDotsBackground={false}>
+            <DocsPage
+              toc={pageData.toc}
+              prose={false}
+              showDotsBackground={false}
+            >
               <DocsBody prose={false}>
                 <MDX code={MDX} components={{ ...getMDXComponents() }} />
               </DocsBody>
@@ -91,13 +93,13 @@ export default async function ExperiencePage() {
           </DocsLayout>
         </div>
       </main>
-      <Divider short={true}/>
+      <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}
       />
-      <Divider short={true}/>
+      <Divider short={true} />
       <Contact />
-      <Divider short={true} borderBottom={false}/>
+      <Divider short={true} borderBottom={false} />
     </>
   );
 }

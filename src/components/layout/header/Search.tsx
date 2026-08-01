@@ -3,14 +3,14 @@
 import { searchPosts } from "@/actions/search";
 import type { SearchResult } from "@/types/search";
 import { useDebounce } from "@/hooks/useDebounce";
-import { highlightMatches, renderMarkdownContent, trackEvent } from "@/lib/utils";
+import {
+  highlightMatches,
+  renderMarkdownContent,
+  trackEvent,
+} from "@/lib/utils";
 import { cn } from "@/lib/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  MoonStarIcon,
-  SearchIcon,
-  SunMediumIcon,
-} from "lucide-react";
+import { MoonStarIcon, SearchIcon, SunMediumIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -28,10 +28,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import {
-  MENU_LINKS,
-  SOCIAL_COMMAND_LINKS,
-} from "./search/constants";
+import { MENU_LINKS, SOCIAL_COMMAND_LINKS } from "./search/constants";
 import { CommandLinkGroup } from "./search/CommandLinkGroup";
 import { CommandMenuFooter } from "./search/CommandMenuFooter";
 
@@ -57,21 +54,25 @@ export function Search({ enableHotkeys = true }: { enableHotkeys?: boolean }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   // Toggle command menu with keyboard shortcuts (only register once)
-  useHotkeys("mod+k, slash", (e) => {
-    e.preventDefault();
-    setOpen((prevOpen) => {
-      if (!prevOpen) {
-        trackEvent({
-          name: "open_command_menu",
-          properties: {
-            method: "keyboard",
-            key: e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k",
-          },
-        });
-      }
-      return !prevOpen;
-    });
-  }, { enabled: enableHotkeys });
+  useHotkeys(
+    "mod+k, slash",
+    (e) => {
+      e.preventDefault();
+      setOpen((prevOpen) => {
+        if (!prevOpen) {
+          trackEvent({
+            name: "open_command_menu",
+            properties: {
+              method: "keyboard",
+              key: e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k",
+            },
+          });
+        }
+        return !prevOpen;
+      });
+    },
+    { enabled: enableHotkeys },
+  );
 
   // Analytics for search
   useEffect(() => {
@@ -179,7 +180,9 @@ export function Search({ enableHotkeys = true }: { enableHotkeys?: boolean }) {
         }}
       >
         <SearchIcon />
-        <span className="font-sans text-sm/4 font-medium sm:hidden">Search…</span>
+        <span className="font-sans text-sm/4 font-medium sm:hidden">
+          Search…
+        </span>
         <KbdGroup className="hidden gap-0.75 sm:in-[.os-macos_&]:flex">
           <Kbd className="w-5 min-w-auto">⌘</Kbd>
           <Kbd className="w-5 min-w-auto">K</Kbd>

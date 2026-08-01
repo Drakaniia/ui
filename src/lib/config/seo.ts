@@ -83,7 +83,9 @@ export const HEAD: HeadType[] = [
     title: truncateTitle(
       "Education of Alistair | Frontend Developer | 5+ Years Exp",
     ),
-    description: truncateDescription("Education of Alistair, a Frontend Developer."),
+    description: truncateDescription(
+      "Education of Alistair, a Frontend Developer.",
+    ),
     slug: "/education",
   },
   {
@@ -96,7 +98,9 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Projects",
-    title: truncateTitle("Projects | High-Quality Web & Mobile Apps | Alistair"),
+    title: truncateTitle(
+      "Projects | High-Quality Web & Mobile Apps | Alistair",
+    ),
     description: truncateDescription(
       "Showcasing applications built with Next.js, React, TypeScript and modern front-end technologies.",
     ),
@@ -122,9 +126,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Changelog",
-    title: truncateTitle(
-      "Changelog | Portfolio Website Updates & History",
-    ),
+    title: truncateTitle("Changelog | Portfolio Website Updates & History"),
     description: truncateDescription(
       "The history and evolution of my portfolio website.",
     ),

@@ -24,10 +24,7 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
     },
   },
-  trustedOrigins: [
-    "https://hiretimsf.com",
-    "https://www.hiretimsf.com",
-  ],
+  trustedOrigins: ["https://hiretimsf.com", "https://www.hiretimsf.com"],
   advanced: {
     cookiePrefix: "hiretimsf-auth",
     defaultCookieAttributes: {

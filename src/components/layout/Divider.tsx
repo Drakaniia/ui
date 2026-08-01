@@ -19,10 +19,11 @@ export default function Divider({
     <div
       className={cn(
         "relative flex w-full",
-        plain ? "h-px" : (short ? "h-4" : "h-8"),
+        plain ? "h-px" : short ? "h-4" : "h-8",
         "before:absolute before:left-1/2 before:-translate-x-1/2 before:-z-1 before:w-screen",
         !plain && (short ? "before:h-4" : "before:h-8"),
-        !plain && "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:color-mix(in_oklab,var(--color-edge)_56%,transparent)]",
+        !plain &&
+          "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:color-mix(in_oklab,var(--color-edge)_56%,transparent)]",
         !plain && borderBottom && "before:border-b before:border-edge",
         borderTop && "before:border-t before:border-edge",
         className,

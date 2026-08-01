@@ -76,7 +76,8 @@ const MenuToggle: FC<Props> = memo(
               )}
             />
           </Button>
-        </PopoverTrigger>          <PopoverContent
+        </PopoverTrigger>{" "}
+        <PopoverContent
           className="w-56 rounded-xl p-1"
           side="bottom"
           align="start"
@@ -89,7 +90,10 @@ const MenuToggle: FC<Props> = memo(
                 return menuItem.href === "/about" &&
                   menuItem.subNavigationLinks ? (
                   <Accordion key={menuItem.href} type="single" collapsible>
-                    <AccordionItem value={menuItem.href} className="border-none">
+                    <AccordionItem
+                      value={menuItem.href}
+                      className="border-none"
+                    >
                       <AccordionTrigger
                         className={cn(
                           "rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent",

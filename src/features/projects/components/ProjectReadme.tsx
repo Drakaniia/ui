@@ -96,9 +96,7 @@ function getImageAlt(node: unknown): string {
  * GitHub uses (github-markdown-css). Returns null when there is no repo
  * link or the README cannot be fetched, so the section silently disappears.
  */
-export default async function ProjectReadme({
-  githubUrl,
-}: ProjectReadmeProps) {
+export default async function ProjectReadme({ githubUrl }: ProjectReadmeProps) {
   if (!githubUrl) return null;
 
   const parsed = parseGitHubUrl(githubUrl);
@@ -195,10 +193,7 @@ export default async function ProjectReadme({
                 if (typeof src !== "string" || !src) return null;
 
                 return (
-                  <source
-                    {...rest}
-                    src={resolveAssetUrl(src, owner, repo)}
-                  />
+                  <source {...rest} src={resolveAssetUrl(src, owner, repo)} />
                 );
               },
             }}

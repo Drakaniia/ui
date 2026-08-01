@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-"use client"
+"use client";
 
 import {
   createContext,
@@ -7,17 +7,17 @@ import {
   type Dispatch,
   type RefObject,
   type SetStateAction,
-} from "react"
-import type { scaleLinear, scaleTime } from "@visx/scale"
-import type { Transition } from "motion/react"
-import type { ChartSelection } from "./use-chart-interaction"
+} from "react";
+import type { scaleLinear, scaleTime } from "@visx/scale";
+import type { Transition } from "motion/react";
+import type { ChartSelection } from "./use-chart-interaction";
 
 type ScaleLinear<Output, _Input = number> = ReturnType<
   typeof scaleLinear<Output>
->
+>;
 type ScaleTime<Output, _Input = Date | number> = ReturnType<
   typeof scaleTime<Output>
->
+>;
 
 // CSS variable references for theming
 export const chartCssVars = {
@@ -38,94 +38,96 @@ export const chartCssVars = {
   badgeForeground: "var(--chart-marker-badge-foreground)",
   segmentBackground: "var(--chart-segment-background)",
   segmentLine: "var(--chart-segment-line)",
-}
+};
 
 export interface Margin {
-  top: number
-  right: number
-  bottom: number
-  left: number
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
 }
 
 export interface TooltipData {
   /** The data point being hovered */
-  point: Record<string, unknown>
+  point: Record<string, unknown>;
   /** Index in the data array */
-  index: number
+  index: number;
   /** X position in pixels (relative to chart area) */
-  x: number
+  x: number;
   /** Y positions for each line, keyed by dataKey */
-  yPositions: Record<string, number>
+  yPositions: Record<string, number>;
 }
 
 export interface LineConfig {
-  dataKey: string
-  stroke: string
-  strokeWidth: number
+  dataKey: string;
+  stroke: string;
+  strokeWidth: number;
 }
 
 export interface ChartContextValue {
   // Data
-  data: Record<string, unknown>[]
+  data: Record<string, unknown>[];
   // Scales
-  xScale: ScaleTime<number, number>
-  yScale: ScaleLinear<number, number>
+  xScale: ScaleTime<number, number>;
+  yScale: ScaleLinear<number, number>;
   // Dimensions
-  width: number
-  height: number
-  innerWidth: number
-  innerHeight: number
-  margin: Margin
+  width: number;
+  height: number;
+  innerWidth: number;
+  innerHeight: number;
+  margin: Margin;
   // Column width for spacing calculations
-  columnWidth: number
+  columnWidth: number;
   // Tooltip state
-  tooltipData: TooltipData | null
-  setTooltipData: Dispatch<SetStateAction<TooltipData | null>>
+  tooltipData: TooltipData | null;
+  setTooltipData: Dispatch<SetStateAction<TooltipData | null>>;
   // Container ref for portals
-  containerRef: RefObject<HTMLDivElement | null>
+  containerRef: RefObject<HTMLDivElement | null>;
   // Line configurations (extracted from children)
-  lines: LineConfig[]
+  lines: LineConfig[];
   // Animation state
-  isLoaded: boolean
-  animationDuration: number
+  isLoaded: boolean;
+  animationDuration: number;
   /** CSS easing for clip-reveal / line draw (cartesian charts). */
-  animationEasing?: string
+  animationEasing?: string;
   /** Motion enter transition (spring or tween) — drives clip reveal when spring. */
-  enterTransition?: Transition
+  enterTransition?: Transition;
   /** Increments when enter animation should replay. */
-  revealEpoch?: number
+  revealEpoch?: number;
   // X accessor - how to get the x value from data points
-  xAccessor: (d: Record<string, unknown>) => Date
+  xAccessor: (d: Record<string, unknown>) => Date;
   // Pre-computed date labels for ticker animation
-  dateLabels: string[]
+  dateLabels: string[];
   // Selection state
   /** Current drag/pinch selection range */
-  selection?: ChartSelection | null
+  selection?: ChartSelection | null;
   /** Clear the current selection */
-  clearSelection?: () => void
+  clearSelection?: () => void;
 }
 
-const ChartContext = createContext<ChartContextValue | null>(null)
+const ChartContext = createContext<ChartContextValue | null>(null);
 
 export function ChartProvider({
   children,
   value,
 }: {
-  children: React.ReactNode
-  value: ChartContextValue
+  children: React.ReactNode;
+  value: ChartContextValue;
 }) {
-  return <ChartContext.Provider value={value}>{children}</ChartContext.Provider>
+  return (
+    <ChartContext.Provider value={value}>{children}</ChartContext.Provider>
+  );
 }
 
 export function useChart(): ChartContextValue {
-  const context = useContext(ChartContext)
+  const context = useContext(ChartContext);
   if (!context) {
     throw new Error(
       "useChart must be used within a ChartProvider. " +
-        "Make sure your component is wrapped in <LineChart>."
-    )
+        "Make sure your component is wrapped in <LineChart>.",
+    );
   }
-  return context
+  return context;
 }
 
-export default ChartContext
+export default ChartContext;

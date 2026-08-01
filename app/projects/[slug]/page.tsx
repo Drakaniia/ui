@@ -4,6 +4,7 @@ import { ArrowUpRight, GlobeIcon, GithubIcon } from "lucide-react";
 import Link from "next/link";
 
 import Divider from "@/components/layout/Divider";
+import FadeGrid from "@/components/common/FadeGrid";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import Contact from "@/components/layout/main/Contact";
 import BackButton from "@/features/blog/components/buttons/BackButton";
@@ -88,13 +89,19 @@ function ProjectMetaBar({ project }: { project: ProjectType }) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col sm:flex-row">
       <div className="inline-flex items-center gap-2 border-x border-dashed border-black/10 px-6 py-2 dark:border-white/10">
-        <FolderIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+        <FolderIcon
+          className="size-4 text-muted-foreground"
+          aria-hidden="true"
+        />
         <span className="text-sm text-muted-foreground">
           {project.category ?? "General"}
         </span>
       </div>
       <div className="inline-flex items-center gap-2 border-r border-dashed border-black/10 px-6 py-2 dark:border-white/10">
-        <CalendarIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+        <CalendarIcon
+          className="size-4 text-muted-foreground"
+          aria-hidden="true"
+        />
         <span className="text-sm text-muted-foreground">
           {project.toDate
             ? `${project.fromDate} - ${project.toDate}`
@@ -103,7 +110,10 @@ function ProjectMetaBar({ project }: { project: ProjectType }) {
       </div>
       {project.techStacks && project.techStacks.length > 0 && (
         <div className="inline-flex items-center gap-2 border-r border-dashed border-black/10 px-6 py-2 dark:border-white/10">
-          <TechStackIcon className="size-4 text-muted-foreground" aria-hidden="true" />
+          <TechStackIcon
+            className="size-4 text-muted-foreground"
+            aria-hidden="true"
+          />
           <span className="text-sm text-muted-foreground">
             {project.techStacks.slice(0, 3).join(", ")}
             {project.techStacks.length > 3 && " +"}
@@ -184,50 +194,10 @@ function ProjectNavigation({
 function ProjectTitle({ title }: { title: string }) {
   return (
     <div className="relative flex w-full px-4 py-4 text-muted-foreground/10 md:px-6 xl:px-12">
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 z-0 h-full mask-[linear-gradient(to_right,black,transparent_40%,transparent_60%,black)]"
-        width="100%"
-        height="100%"
-      >
-        <defs>
-          <linearGradient
-            id="project-title-fade"
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="2"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0" stopColor="black" />
-            <stop offset="1" stopColor="white" />
-          </linearGradient>
-          <mask id="project-title-mask">
-            <rect width="100%" height="100%" fill="url(#project-title-fade)" />
-          </mask>
-          <pattern
-            id="grid-project-title"
-            x="0"
-            y="0"
-            width="40"
-            height="40"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 40 0 L 0 0 0 40"
-              stroke="currentColor"
-              fill="transparent"
-              strokeWidth="2"
-            />
-          </pattern>
-        </defs>
-        <rect
-          fill="url(#grid-project-title)"
-          width="100%"
-          height="100%"
-          mask="url(#project-title-mask)"
-        />
-      </svg>
+      <FadeGrid
+        gridId="grid-project-title"
+        maskClassName="mask-[linear-gradient(to_right,black,transparent_40%,transparent_60%,black)]"
+      />
       <h2 className="text-foreground relative mx-auto text-center text-2xl font-semibold tracking-tight md:text-3xl">
         {title}
       </h2>
@@ -271,10 +241,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       />
       <Divider short={true} />
       <main className="mx-auto w-full max-w-7xl flex flex-col">
-        <ProjectNavigation
-          previous={prevProject}
-          next={nextProject}
-        />
+        <ProjectNavigation previous={prevProject} next={nextProject} />
         <Divider short={true} />
 
         {/* Hero Image */}
@@ -364,7 +331,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       key={tech}
                       className={cn(
                         "group inline-flex items-center gap-1.5 rounded-lg border border-dashed border-black/10 px-3 py-1.5 text-sm text-muted-foreground dark:border-white/10 transition-colors duration-200",
-                        "hover:bg-accent/50 hover:text-foreground"
+                        "hover:bg-accent/50 hover:text-foreground",
                       )}
                     >
                       <TechIcon size={16} className="size-4" />
@@ -403,7 +370,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </main>
 
       <Divider short={true} />
-      <LastModifiedSection slug={slug} />
+      <LastModifiedSection />
       <Divider short={true} />
       <Contact />
       <Divider short={true} borderBottom={false} />
@@ -411,7 +378,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   );
 }
 
-function LastModifiedSection({ slug: _slug }: { slug: string }) {
+function LastModifiedSection() {
   const formatted = new Date().toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -420,9 +387,7 @@ function LastModifiedSection({ slug: _slug }: { slug: string }) {
 
   return (
     <div className="mx-auto flex w-full max-w-5xl items-center justify-center px-6 py-4">
-      <p className="text-sm text-muted-foreground">
-        Last updated: {formatted}
-      </p>
+      <p className="text-sm text-muted-foreground">Last updated: {formatted}</p>
     </div>
   );
 }

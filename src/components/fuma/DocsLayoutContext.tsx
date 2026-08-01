@@ -31,4 +31,3 @@ const NavContext = createContext<{ isTransparent: boolean }>({
 export function useNav() {
   return useContext(NavContext);
 }
-

@@ -2,7 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { getReactions, toggleReaction, type ReactionCounts } from "@/features/blog/actions/reactions";
+import {
+  getReactions,
+  toggleReaction,
+  type ReactionCounts,
+} from "@/features/blog/actions/reactions";
 
 type ReactionType = "like" | "love" | "haha" | "wow" | "sad" | "angry";
 
@@ -12,7 +16,9 @@ interface ReactionsProps {
 }
 
 export default function Reactions({ slug, className }: ReactionsProps) {
-  const [selectedReaction, setSelectedReaction] = useState<ReactionType | null>(null);
+  const [selectedReaction, setSelectedReaction] = useState<ReactionType | null>(
+    null,
+  );
   const [counts, setCounts] = useState<ReactionCounts | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,16 +37,18 @@ export default function Reactions({ slug, className }: ReactionsProps) {
 
   const handleReactionClick = async (type: ReactionType) => {
     if (isLoading) return;
-    
+
     // Optimistic update
     const previousSelected = selectedReaction;
     const previousCounts = counts ? { ...counts } : null;
 
     // Calculate new state
     const newSelected = selectedReaction === type ? null : type;
-    
+
     // Update local counts optimistically
-    const newCounts = counts ? { ...counts } : { like: 0, love: 0, haha: 0, wow: 0, sad: 0, angry: 0 };
+    const newCounts = counts
+      ? { ...counts }
+      : { like: 0, love: 0, haha: 0, wow: 0, sad: 0, angry: 0 };
     if (previousSelected) {
       newCounts[previousSelected]--;
     }
@@ -62,7 +70,7 @@ export default function Reactions({ slug, className }: ReactionsProps) {
       setSelectedReaction(previousSelected);
       setCounts(previousCounts);
     } finally {
-        setIsLoading(false);
+      setIsLoading(false);
     }
   };
 
@@ -84,7 +92,7 @@ export default function Reactions({ slug, className }: ReactionsProps) {
         {reactions.map((reaction) => {
           const count = counts?.[reaction.type] || 0;
           const isSelected = selectedReaction === reaction.type;
-          
+
           return (
             <button
               key={reaction.type}
@@ -97,17 +105,21 @@ export default function Reactions({ slug, className }: ReactionsProps) {
                   "flex h-10 w-10 items-center justify-center text-3xl transition-all duration-300 sm:h-12 sm:w-12 sm:text-4xl",
                   "grayscale group-hover:grayscale-0 group-hover:scale-125",
                   isSelected && "grayscale-0 scale-125",
-                  isLoading && "cursor-wait opacity-80"
+                  isLoading && "cursor-wait opacity-80",
                 )}
               >
                 {reaction.icon}
               </div>
-              
+
               {count > 0 && (
-                <div className={cn(
-                  "absolute -top-1 -right-2 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-background transition-all duration-300",
-                  isSelected ? "scale-100 opacity-100" : "scale-90 opacity-90 group-hover:scale-100 group-hover:opacity-100"
-                )}>
+                <div
+                  className={cn(
+                    "absolute -top-1 -right-2 flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white shadow-sm ring-2 ring-background transition-all duration-300",
+                    isSelected
+                      ? "scale-100 opacity-100"
+                      : "scale-90 opacity-90 group-hover:scale-100 group-hover:opacity-100",
+                  )}
+                >
                   {count > 99 ? "99+" : count}
                 </div>
               )}

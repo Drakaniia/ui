@@ -36,7 +36,6 @@ export function ProjectMain({
       <div
         className={cn(
           "flex w-full flex-row gap-4 border-x border-t border-black/10 dark:border-white/10 border-dashed px-4 md:gap-4",
-
         )}
       >
         <div className="shrink-0 border-r border-black/10 dark:border-white/10 border-dashed py-4 pr-4">

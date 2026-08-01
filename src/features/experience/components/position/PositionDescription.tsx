@@ -17,12 +17,14 @@ export default function PositionDescription({
   }
 
   return (
-    <Prose className={cn(
-      "border-x border-black/10 dark:border-white/10 border-dashed px-4 py-4",
-      !hasSkills && "border-b"
-    )}>
-        <ReactMarkdown
-          components={{
+    <Prose
+      className={cn(
+        "border-x border-black/10 dark:border-white/10 border-dashed px-4 py-4",
+        !hasSkills && "border-b",
+      )}
+    >
+      <ReactMarkdown
+        components={{
           a: (props) => {
             const { href, children, className, ...rest } = props;
             const isExternalHref =

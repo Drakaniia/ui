@@ -1,6 +1,4 @@
-import Link, {
-  LINK_DEFAULT_STYLE,
-} from "@/components/layout/footer/Link";
+import Link, { LINK_DEFAULT_STYLE } from "@/components/layout/footer/Link";
 import Section from "@/components/layout/footer/Section";
 import Divider from "@/components/layout/footer/Divider";
 import { COPYRIGHT_LINKS } from "@/lib/config";

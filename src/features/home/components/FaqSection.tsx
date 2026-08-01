@@ -8,11 +8,9 @@ import {
 import { GET_FAQ } from "@/features/home/data/source";
 import type { FaqType } from "@/features/home/types/FaqType";
 
-
 const FaqSection = () => {
   return (
     <Section gridId="faq">
-
       <Accordion
         type="single"
         collapsible

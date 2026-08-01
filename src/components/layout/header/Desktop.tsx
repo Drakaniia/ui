@@ -22,7 +22,8 @@ interface Props {
 }
 
 // Reusable styles - matching chanhdai.com minimal nav style
-const navBase = "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground";
+const navBase =
+  "text-sm font-medium tracking-wide text-muted-foreground transition-[color] hover:text-foreground aria-[current=page]:text-foreground";
 
 const navigationComponents: Record<string, React.ComponentType> = {
   About: AboutMenu,
@@ -54,7 +55,11 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
           <NavigationMenuItem key={link.href}>
             <NavigationMenuTrigger
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={cn(navBase, "cursor-pointer", "data-[state=open]:text-foreground")}
+              className={cn(
+                navBase,
+                "cursor-pointer",
+                "data-[state=open]:text-foreground",
+              )}
             >
               {link.label}
             </NavigationMenuTrigger>

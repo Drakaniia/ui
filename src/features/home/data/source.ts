@@ -75,7 +75,7 @@ export function GET_TESTIMONIALS() {
       authorName: "shadcn",
       authorBio: "@shadcn",
       url: "https://x.com/shadcn/status/1930094628885471387",
-      quote: "Someone hire Alistair."
+      quote: "Someone hire Alistair.",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/shadcn",
@@ -118,7 +118,7 @@ export function GET_TESTIMONIALS() {
       authorBio: "@danielcranney",
       url: "https://x.com/danielcranney/status/1949919177437003788",
       quote:
-        "Alistair is out here running marathons with his domain name on his chest, can somebody HIRE ALISTAIR PLEASE"
+        "Alistair is out here running marathons with his domain name on his chest, can somebody HIRE ALISTAIR PLEASE",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/EonWeaveLabs",

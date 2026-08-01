@@ -1,32 +1,32 @@
-"use client"
+"use client";
 
-import { useId } from "react"
-import { GridColumns, GridRows } from "@visx/grid"
-import { chartCssVars, useChart } from "./chart-context"
+import { useId } from "react";
+import { GridColumns, GridRows } from "@visx/grid";
+import { chartCssVars, useChart } from "./chart-context";
 
 export interface GridProps {
   /** Show horizontal grid lines. Default: true */
-  horizontal?: boolean
+  horizontal?: boolean;
   /** Show vertical grid lines. Default: false */
-  vertical?: boolean
+  vertical?: boolean;
   /** Number of horizontal grid lines. Default: 5 */
-  numTicksRows?: number
+  numTicksRows?: number;
   /** Number of vertical grid lines. Default: 10 */
-  numTicksColumns?: number
+  numTicksColumns?: number;
   /** Explicit tick values for horizontal grid lines. Overrides numTicksRows. */
-  rowTickValues?: number[]
+  rowTickValues?: number[];
   /** Grid line stroke color. Default: var(--chart-grid) */
-  stroke?: string
+  stroke?: string;
   /** Grid line stroke opacity. Default: 1 */
-  strokeOpacity?: number
+  strokeOpacity?: number;
   /** Grid line stroke width. Default: 1 */
-  strokeWidth?: number
+  strokeWidth?: number;
   /** Grid line dash array. Default: "4,4" for dashed lines */
-  strokeDasharray?: string
+  strokeDasharray?: string;
   /** Enable horizontal fade effect on grid rows (fades at left/right). Default: true */
-  fadeHorizontal?: boolean
+  fadeHorizontal?: boolean;
   /** Enable vertical fade effect on grid columns (fades at top/bottom). Default: false */
-  fadeVertical?: boolean
+  fadeVertical?: boolean;
 }
 
 export function Grid({
@@ -42,42 +42,29 @@ export function Grid({
   fadeHorizontal = true,
   fadeVertical = false,
 }: GridProps) {
-  const { xScale, yScale, innerWidth, innerHeight } =
-    useChart()
+  const { xScale, yScale, innerWidth, innerHeight } = useChart();
 
-  const columnScale = xScale
+  const columnScale = xScale;
 
-  const uniqueId = useId()
+  const uniqueId = useId();
 
   // Horizontal fade mask (for grid rows - fades left/right)
-  const hMaskId = `grid-rows-fade-${uniqueId}`
-  const hGradientId = `${hMaskId}-gradient`
+  const hMaskId = `grid-rows-fade-${uniqueId}`;
+  const hGradientId = `${hMaskId}-gradient`;
 
   // Vertical fade mask (for grid columns - fades top/bottom)
-  const vMaskId = `grid-cols-fade-${uniqueId}`
-  const vGradientId = `${vMaskId}-gradient`
+  const vMaskId = `grid-cols-fade-${uniqueId}`;
+  const vGradientId = `${vMaskId}-gradient`;
 
   return (
     <g className="chart-grid">
       {/* Gradient mask for horizontal grid lines - fades at left/right */}
       {horizontal && fadeHorizontal && (
         <defs>
-          <linearGradient
-            id={hGradientId}
-            x1="0%"
-            x2="100%"
-            y1="0%"
-            y2="0%"
-          >
+          <linearGradient id={hGradientId} x1="0%" x2="100%" y1="0%" y2="0%">
             <stop offset="0%" style={{ stopColor: "white", stopOpacity: 0 }} />
-            <stop
-              offset="10%"
-              style={{ stopColor: "white", stopOpacity: 1 }}
-            />
-            <stop
-              offset="90%"
-              style={{ stopColor: "white", stopOpacity: 1 }}
-            />
+            <stop offset="10%" style={{ stopColor: "white", stopOpacity: 1 }} />
+            <stop offset="90%" style={{ stopColor: "white", stopOpacity: 1 }} />
             <stop
               offset="100%"
               style={{ stopColor: "white", stopOpacity: 0 }}
@@ -98,22 +85,10 @@ export function Grid({
       {/* Gradient mask for vertical grid lines - fades at top/bottom */}
       {vertical && fadeVertical && (
         <defs>
-          <linearGradient
-            id={vGradientId}
-            x1="0%"
-            x2="0%"
-            y1="0%"
-            y2="100%"
-          >
+          <linearGradient id={vGradientId} x1="0%" x2="0%" y1="0%" y2="100%">
             <stop offset="0%" style={{ stopColor: "white", stopOpacity: 0 }} />
-            <stop
-              offset="10%"
-              style={{ stopColor: "white", stopOpacity: 1 }}
-            />
-            <stop
-              offset="90%"
-              style={{ stopColor: "white", stopOpacity: 1 }}
-            />
+            <stop offset="10%" style={{ stopColor: "white", stopOpacity: 1 }} />
+            <stop offset="90%" style={{ stopColor: "white", stopOpacity: 1 }} />
             <stop
               offset="100%"
               style={{ stopColor: "white", stopOpacity: 0 }}
@@ -160,9 +135,9 @@ export function Grid({
         </g>
       )}
     </g>
-  )
+  );
 }
 
-Grid.displayName = "Grid"
+Grid.displayName = "Grid";
 
-export default Grid
+export default Grid;

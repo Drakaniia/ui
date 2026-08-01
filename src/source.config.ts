@@ -13,8 +13,6 @@ import {
   changelogSchema,
 } from "@/lib/config";
 
-
-
 export const about = defineDocs({
   dir: "src/features/about/content",
   docs: defineCollections({

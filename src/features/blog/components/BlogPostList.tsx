@@ -19,7 +19,6 @@ export default function BlogPostList() {
 
   return (
     <div className="relative mx-auto max-w-7xl px-6 py-8 md:py-10 lg:px-8">
-
       <BackgroundDots gridId="blog-posts" className="text-gray-200/80" />
       <PaginatedBlogGrid posts={posts} />
     </div>

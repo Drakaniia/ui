@@ -13,10 +13,7 @@ export function Testimonial({
   return (
     <figure
       data-slot="testimonial"
-      className={cn(
-        "flex h-full flex-col bg-card border p-2",
-        className,
-      )}
+      className={cn("flex h-full flex-col bg-card border p-2", className)}
       {...props}
     >
       {children}
@@ -191,7 +188,6 @@ export function TestimonialsSection() {
 
   return (
     <Section gridId="what-people-say">
-
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((item) => (
           <a

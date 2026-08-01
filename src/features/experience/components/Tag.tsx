@@ -28,5 +28,14 @@ export default function Tag({ title, skills, className }: TagProps) {
     return null;
   }
 
-  return <span className={cn("tag border-dashed text-muted-foreground rounded-xl corner-b-squircle", className)}>{title}</span>;
+  return (
+    <span
+      className={cn(
+        "tag border-dashed text-muted-foreground rounded-xl corner-b-squircle",
+        className,
+      )}
+    >
+      {title}
+    </span>
+  );
 }

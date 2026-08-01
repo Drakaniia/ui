@@ -1,4 +1,7 @@
-import { SimpleIcon, type SimpleIconProps } from "@/components/common/SimpleIcon";
+import {
+  SimpleIcon,
+  type SimpleIconProps,
+} from "@/components/common/SimpleIcon";
 import { createElement, type FC } from "react";
 
 /**

@@ -8,26 +8,15 @@ import FeaturedAppsSection from "@/features/home/components/FeaturedAppsSection"
 import LatestBlogPostsSection from "@/features/home/components/LatestBlogPostsSection";
 import { TechStackSection } from "@/features/home/components/TechStackSection";
 import { Insights } from "@/features/home/components/InsightsSection";
-import { GitHubContributions } from "@/components/github-contributions";
-import { getCachedContributions } from "@/lib/get-cached-contributions";
+import { GitHubContributionsSection } from "@/features/home/components/GitHubContributionsSection";
 
-export default async function Home() {
-  const contributions = await getCachedContributions("Drakaniia");
-
+export default function Home() {
   return (
     <>
       <Divider short={true} />
       <HeroSection />
       <Divider plain={true} />
-      <section className="mx-auto w-full max-w-5xl px-4 py-8">
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight">
-          GitHub Activity
-        </h2>
-        <GitHubContributions
-          contributions={contributions}
-          githubProfileUrl="https://github.com/Drakaniia"
-        />
-      </section>
+      <GitHubContributionsSection />
       <Divider plain={true} />
       <Title title="Featured Apps" />
       <Divider plain={true} />

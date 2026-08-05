@@ -111,13 +111,16 @@ export const BOTTOM_NAV_LINKS: LinkItem[] = [
     target: "_blank",
     icon: LLMsIcon,
     label: "llms.txt",
-    ariaLabel: "View llms.txt",
+    // No ariaLabel: the icon paints its own "AI" glyphs into the DOM text,
+    // so the accessible name (visible text) must not be overridden or the
+    // label-content-name-mismatch check fails.
   },
   {
     href: "/sitemap.xml",
     icon: SiteMapIcon,
     label: "Sitemap",
-    ariaLabel: "View website sitemap",
+    // Same reasoning as llms.txt above: the "SM" glyphs are part of the
+    // visible text, so no aria-label override.
   },
   {
     href: "/rss.xml",

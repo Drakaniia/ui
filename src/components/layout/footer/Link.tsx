@@ -50,7 +50,11 @@ export default function Link({
     <NextLink
       href={href}
       className={containerClasses}
-      aria-label={ariaLabel || label}
+      // Only override the name when explicitly provided — otherwise the
+      // accessible name falls back to the visible text (including any text
+      // glyphs the icon renders), keeping axe's label-content-name-mismatch
+      // check happy.
+      aria-label={ariaLabel}
       prefetch={true}
       target={target}
       rel={target === "_blank" ? "noopener noreferrer" : undefined}

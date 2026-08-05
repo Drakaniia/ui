@@ -1,22 +1,25 @@
 import { Suspense } from "react";
 
-import { LazyRender } from "@/components/common/LazyRender";
-import {
-  GitHubContributions,
-  GitHubContributionsFallback,
-} from "@/components/github-contributions";
+import GitHubContributionsLazy from "./GitHubContributionsLazy";
 import { getCachedContributions } from "@/lib/get-cached-contributions";
+
+function ContributionsSkeleton() {
+  return (
+    <div
+      aria-hidden
+      className="h-40.5 w-full animate-pulse rounded-lg bg-muted/40"
+    />
+  );
+}
 
 async function GitHubContributionsContent() {
   const contributions = await getCachedContributions("Drakaniia");
 
   return (
-    <LazyRender placeholder={<GitHubContributionsFallback />}>
-      <GitHubContributions
-        contributions={contributions}
-        githubProfileUrl="https://github.com/Drakaniia"
-      />
-    </LazyRender>
+    <GitHubContributionsLazy
+      contributions={contributions}
+      githubProfileUrl="https://github.com/Drakaniia"
+    />
   );
 }
 
@@ -26,7 +29,7 @@ export function GitHubContributionsSection() {
       <h2 className="mb-6 text-2xl font-semibold tracking-tight">
         GitHub Activity
       </h2>
-      <Suspense fallback={<GitHubContributionsFallback />}>
+      <Suspense fallback={<ContributionsSkeleton />}>
         <GitHubContributionsContent />
       </Suspense>
     </section>

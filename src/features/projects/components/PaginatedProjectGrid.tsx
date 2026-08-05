@@ -20,7 +20,14 @@ export default function PaginatedProjectGrid({
     <>
       <div className="xl mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
         {paginatedProjects.map((project, index) => (
-          <ProjectCardItem key={project.id} item={project} index={index} />
+          <ProjectCardItem
+            key={project.id}
+            item={project}
+            index={index}
+            // The first card sits above the fold — make its thumbnail the
+            // LCP candidate instead of letting it lazily load.
+            priority={index === 0}
+          />
         ))}
       </div>
     </>

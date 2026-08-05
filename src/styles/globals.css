@@ -1,4 +1,13 @@
 @import "tailwindcss";
+
+/* Reserve the scrollbar gutter up front so the scrollbar appearing during
+   load (or full-bleed w-screen pseudo-element lines) can't cause layout
+   shifts. Mobile overlay scrollbars are unaffected. */
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
 @import "tw-animate-css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";

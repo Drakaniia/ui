@@ -32,6 +32,8 @@ type ProjectCardItemProps = {
   index: number;
   item: ProjectType;
   sizes?: string;
+  /** Load the thumbnail eagerly — set for above-the-fold cards (LCP). */
+  priority?: boolean;
 };
 
 const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";
@@ -43,6 +45,7 @@ export default function ProjectCardItem({
   index,
   item,
   sizes,
+  priority = false,
 }: ProjectCardItemProps) {
   const detailHref = `/projects/${item.slug}`;
   const [stars, setStars] = useState<number>(0);
@@ -75,6 +78,7 @@ export default function ProjectCardItem({
           imageUrl={item.imageUrl}
           imageAlt={item.imageAlt || item.title}
           sizes={sizes}
+          priority={priority}
         />
 
         <div
@@ -288,9 +292,15 @@ type ThumbnailImageProps = {
   imageUrl: string;
   imageAlt: string;
   sizes?: string;
+  priority?: boolean;
 };
 
-const ThumbnailImage = ({ imageUrl, imageAlt, sizes }: ThumbnailImageProps) => {
+const ThumbnailImage = ({
+  imageUrl,
+  imageAlt,
+  sizes,
+  priority = false,
+}: ThumbnailImageProps) => {
   return (
     <div className="relative aspect-video w-full overflow-hidden">
       <ImageWithLoader
@@ -300,7 +310,8 @@ const ThumbnailImage = ({ imageUrl, imageAlt, sizes }: ThumbnailImageProps) => {
         height={338}
         className="h-full w-full rounded-none object-cover"
         sizes={sizes || "(max-width: 1023px) 100vw, 33vw"}
-        priority={false}
+        priority={priority}
+        fetchPriority={priority ? "high" : undefined}
       />
     </div>
   );

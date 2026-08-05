@@ -27,7 +27,12 @@ const Contact = ({
 }: ContactMeProps) => {
   return (
     <section
-      className={`relative mx-auto flex max-w-2xl flex-col px-6 pt-16 lg:mx-0 lg:max-w-none lg:flex-row lg:items-center lg:pt-0 ${className}`}
+      // Decorative full-bleed background rendered as a CSS background so it
+      // never participates in layout (no CLS) and never competes for LCP.
+      // Previously a lazy next/image `fill` image here scored CLS 0.76 and
+      // became the LCP element on /projects and /blog.
+      className={`relative mx-auto flex max-w-2xl flex-col bg-cover bg-center px-6 pt-16 lg:mx-0 lg:max-w-none lg:flex-row lg:items-center lg:pt-0 ${className}`}
+      style={{ backgroundImage: `url("${backgroundImage}")` }}
       aria-labelledby="contact-heading"
     >
       <div className="w-full flex-auto px-6 text-center sm:text-left">
@@ -101,12 +106,6 @@ const Contact = ({
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
         />
       </div>
-      <Image
-        src={backgroundImage}
-        alt=""
-        fill
-        className="absolute inset-0 -z-10 object-cover"
-      />
     </section>
   );
 };

@@ -46,6 +46,14 @@ export const metadata: Metadata = {
 
 const PAGE_SIZE = 6;
 
+// The project grid reads the ?page= param via nuqs. On a statically
+// prerendered page that hook suspends during SSR, which means the card HTML
+// (and its images) only materializes after hydration — pushing the Contact
+// section down (CLS) and delaying LCP until the images are discovered.
+// Rendering per-request lets nuqs resolve server-side so the cards ship in
+// the initial document.
+export const dynamic = "force-dynamic";
+
 export default async function ProjectsPage() {
   const projects = getProjects();
 

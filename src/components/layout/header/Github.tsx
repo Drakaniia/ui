@@ -1,5 +1,6 @@
 "use client";
 
+import { getGitHubStars } from "@/actions/github";
 import GitHubStars from "./GithubStars";
 import { SOURCE_CODE_GITHUB_REPO } from "@/lib/config";
 import { useEffect, useState } from "react";
@@ -14,22 +15,14 @@ export default function Github() {
         return;
       }
 
+      const [owner, repo] = SOURCE_CODE_GITHUB_REPO.split("/");
+      if (!owner || !repo) return;
+
       try {
-        const response = await fetch(
-          `https://api.github.com/repos/${SOURCE_CODE_GITHUB_REPO}`,
-          {
-            // Add cache and error handling to prevent CORS/rate limit issues
-            cache: "force-cache",
-          },
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setStargazersCount(data.stargazers_count || 0);
-        } else if (response.status === 404) {
-          // Repository doesn't exist - this is expected if not yet created
-          // Silently fail to avoid console errors
-          return;
-        }
+        // Route through the server action so a missing/private repo (404)
+        // never surfaces as a failed request in the browser console.
+        const { stars } = await getGitHubStars(owner, repo);
+        setStargazersCount(stars);
       } catch {
         // Silently fail - GitHub API may be rate-limited or blocked
         // This is expected behavior and not a critical error

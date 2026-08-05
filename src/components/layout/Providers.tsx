@@ -28,7 +28,15 @@ export function Providers({ children }: { children: React.ReactNode }) {
           </NuqsAdapter>
         </NextProvider>
         <Toaster />
-        <SpeedInsights />
+        {/* Speed Insights is only wired up on Vercel deployments. On local
+            and CI builds the /_vercel/speed-insights/script.js route doesn't
+            exist, so rendering it here would log 404 + MIME errors (and fail
+            the best-practices audit). NEXT_PUBLIC_VERCEL_URL is only set by
+            Vercel, so this is a reliable build-time gate. */}
+        {process.env.NODE_ENV === "production" &&
+        process.env.NEXT_PUBLIC_VERCEL_URL ? (
+          <SpeedInsights />
+        ) : null}
       </ThemeProvider>
     </QueryClientProvider>
   );

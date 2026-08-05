@@ -9,9 +9,13 @@ export type SimpleIconProps = ImgHTMLAttributes<HTMLImageElement> & {
 };
 
 /**
- * Renders a brand icon from the simpleicons.org CDN.
+ * Renders a brand icon from the self-hosted copy in /public/icons.
  * Stale grey by default; full brand color on hover.
- * Falls back gracefully: hides the image if the CDN fails to load.
+ * Falls back gracefully: hides the image if the file is missing.
+ *
+ * Icons are vendored from simple-icons (some replaced by local monograms,
+ * e.g. Adobe/OpenAI, which simple-icons no longer ships). Serving them
+ * same-origin avoids third-party requests, TLS failures and console 404s.
  *
  * @example
  * <SimpleIcon slug="vue" size="1.25rem" />
@@ -26,7 +30,7 @@ export function SimpleIcon({
 }: SimpleIconProps) {
   return (
     <img
-      src={`https://cdn.simpleicons.org/${slug}`}
+      src={`/icons/${slug}.svg`}
       alt=""
       className={cn(
         "inline-block align-middle transition-[filter] duration-200",

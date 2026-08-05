@@ -24,6 +24,8 @@ const TECH_TO_SLUG: Record<string, string> = {
   sveltekit: "svelte",
   androidsdk: "android",
   d1: "sqlite", // Cloudflare D1 is SQLite-compatible; no D1 icon on simpleicons
+  vue: "vuedotjs", // simpleicons names it "vuedotjs", not "vue" — prevents CDN 404s
+  nuxt: "nuxtdotjs",
 };
 
 /**

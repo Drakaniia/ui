@@ -8,9 +8,6 @@ const withBundleAnalyzer = bundleAnalyzer({
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  // Recommended for Render (and other PaaS): ~6x smaller builds, ~2x faster
-  // cold starts. Also supported by Vercel, so it's safe for local dev and CI.
-  output: "standalone",
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

@@ -1,6 +1,5 @@
 "use client";
 
-import GithubButton from "@/components/layout/header/Github";
 import LogoButton from "@/components/layout/header/Logo";
 import SearchButton from "@/components/layout/header/Search";
 import ThemeToggle from "@/components/layout/header/ThemeToggle";
@@ -103,7 +102,6 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
 
         <div className="flex items-center gap-1.5">
           <SearchButton />
-          <GithubButton />
           <ThemeToggle />
         </div>
       </div>

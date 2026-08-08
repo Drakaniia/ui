@@ -9,6 +9,22 @@ export type SimpleIconProps = ImgHTMLAttributes<HTMLImageElement> & {
 };
 
 /**
+ * Brand colours that are black (or near-black). In dark mode they would
+ * disappear, so their rendered colour is inverted to white instead — the
+ * same treatment GitHub/Vercel/Next.js get on dark surfaces everywhere.
+ */
+const DARK_INVERT_SLUGS = new Set([
+  "cursor",
+  "expo",
+  "github",
+  "nextdotjs",
+  "posthog",
+  "radixui",
+  "shadcnui",
+  "vercel",
+]);
+
+/**
  * Renders a brand icon from the self-hosted copy in /public/icons.
  * Stale grey by default; full brand color on hover.
  * Falls back gracefully: hides the image if the file is missing.
@@ -35,6 +51,7 @@ export function SimpleIcon({
       className={cn(
         "inline-block align-middle transition-[filter] duration-200",
         "grayscale group-hover:grayscale-0",
+        DARK_INVERT_SLUGS.has(slug) && "dark:invert",
         className,
       )}
       style={{ width: size, height: size, ...style }}

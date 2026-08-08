@@ -13,8 +13,9 @@ const normalizeTechName = (tech: string): string => {
 };
 
 /**
- * Maps normalized tech names to simpleicons CDN slugs where they differ.
- * simpleicons.org uses specific slugs that don't always match a simple normalize.
+ * Maps normalized tech names to icon slugs where the display name and the
+ * icon file don't match — either because simpleicons uses a different slug
+ * or because the icon is a custom local glyph in /public/icons.
  */
 const TECH_TO_SLUG: Record<string, string> = {
   "next.js": "nextdotjs",
@@ -26,6 +27,11 @@ const TECH_TO_SLUG: Record<string, string> = {
   d1: "sqlite", // Cloudflare D1 is SQLite-compatible; no D1 icon on simpleicons
   vue: "vuedotjs", // simpleicons names it "vuedotjs", not "vue" — prevents CDN 404s
   nuxt: "nuxtdotjs",
+  esp32: "espressif", // no ESP32 slug on simpleicons; Espressif is the maker
+  "c++": "cplusplus", // normalize("C++") keeps the pluses — invalid CDN path
+  "node.js": "nodedotjs", // normalize("Node.js") keeps the dot — invalid CDN path
+  cli: "terminal", // custom terminal glyph — CLI/TUI aren't brands on simpleicons
+  tui: "terminal", // same glyph: a TUI is a terminal UI
 };
 
 /**

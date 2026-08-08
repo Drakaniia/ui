@@ -110,4 +110,35 @@ export const TECH_STACK: TechStackType[] = [
     categories: ["Tools", "AI"],
     theme: true,
   },
+  {
+    key: "esp32",
+    title: "ESP32",
+    href: "https://www.espressif.com/en/products/socs/esp32",
+    categories: ["Hardware", "IoT"],
+  },
+  {
+    key: "c++",
+    title: "C++",
+    href: "https://isocpp.org/",
+    categories: ["Language"],
+  },
+  {
+    key: "mqtt",
+    title: "MQTT",
+    href: "https://mqtt.org/",
+    categories: ["Protocol", "IoT"],
+  },
+  {
+    key: "platformio",
+    title: "PlatformIO",
+    href: "https://platformio.org/",
+    categories: ["Tools", "Embedded"],
+  },
+  {
+    key: "firebase",
+    title: "Firebase",
+    href: "https://firebase.google.com/",
+    categories: ["Backend", "BaaS"],
+    theme: true,
+  },
 ];

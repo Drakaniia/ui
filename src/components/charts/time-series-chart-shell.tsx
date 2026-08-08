@@ -71,8 +71,10 @@ export function TimeSeriesChartInner({
   const [isLoaded, setIsLoaded] = useState(false);
   const [revealEpoch, setRevealEpoch] = useState(0);
   // Track the last-seen signature/duration so a change can replay the reveal.
-  const [prevRevealSignature, setPrevRevealSignature] = useState(revealSignature);
-  const [prevAnimationDuration, setPrevAnimationDuration] = useState(animationDuration);
+  const [prevRevealSignature, setPrevRevealSignature] =
+    useState(revealSignature);
+  const [prevAnimationDuration, setPrevAnimationDuration] =
+    useState(animationDuration);
 
   const innerWidth = width - margin.left - margin.right;
   const innerHeight = height - margin.top - margin.bottom;

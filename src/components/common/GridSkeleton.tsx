@@ -18,10 +18,7 @@ export function GridSkeleton({
         <div
           key={i}
           aria-hidden
-          className={cn(
-            "w-full animate-pulse rounded-xl bg-muted/60",
-            aspect,
-          )}
+          className={cn("w-full animate-pulse rounded-xl bg-muted/60", aspect)}
         />
       ))}
     </div>

@@ -118,7 +118,11 @@ export default function SearchDialog({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && selectedIndex >= 0 && displayedResults.length > 0) {
+    if (
+      e.key === "Enter" &&
+      selectedIndex >= 0 &&
+      displayedResults.length > 0
+    ) {
       const result = displayedResults[selectedIndex];
       if (result) {
         handleResultClick(result.slug);
@@ -280,11 +284,17 @@ export default function SearchDialog({
 
             {/* Theme Options */}
             <CommandGroup heading="Theme">
-              <CommandItem keywords={["theme"]} onSelect={createThemeHandler("light")}>
+              <CommandItem
+                keywords={["theme"]}
+                onSelect={createThemeHandler("light")}
+              >
                 <SunMediumIcon />
                 Light
               </CommandItem>
-              <CommandItem keywords={["theme"]} onSelect={createThemeHandler("dark")}>
+              <CommandItem
+                keywords={["theme"]}
+                onSelect={createThemeHandler("dark")}
+              >
                 <MoonStarIcon />
                 Dark
               </CommandItem>

@@ -13,7 +13,10 @@ function StackSkeleton() {
   return (
     <div aria-hidden className="flex flex-col gap-4 py-4">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-7 w-full animate-pulse rounded-full bg-muted/40" />
+        <div
+          key={i}
+          className="h-7 w-full animate-pulse rounded-full bg-muted/40"
+        />
       ))}
     </div>
   );

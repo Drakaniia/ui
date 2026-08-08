@@ -59,7 +59,7 @@ export default function TechStackContent({
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          "flex h-7 items-center gap-1.5 rounded-full px-2.5",
+                          "group flex h-7 items-center gap-1.5 rounded-full px-2.5",
                           "bg-background text-xs font-medium",
                           "border border-edge",
                           "text-foreground/80",

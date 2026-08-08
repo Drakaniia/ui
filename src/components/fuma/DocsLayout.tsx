@@ -35,7 +35,9 @@ export function DocsLayout({
 
   return (
     <TreeContextProvider tree={props.tree}>
-      <main
+      {/* The root layout already provides the single <main> landmark, so this
+          is a plain div (a nested <main> would create a duplicate landmark). */}
+      <div
         id="nd-docs-layout"
         {...props.containerProps}
         className={cn(
@@ -46,7 +48,7 @@ export function DocsLayout({
         style={props.containerProps?.style}
       >
         <StylesProvider {...pageStyles}>{children}</StylesProvider>
-      </main>
+      </div>
     </TreeContextProvider>
   );
 }

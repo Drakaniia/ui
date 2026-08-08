@@ -82,10 +82,11 @@ export const DocsTitle = forwardRef<HTMLHeadingElement, ComponentProps<"h1">>(
 
 DocsTitle.displayName = "DocsTitle";
 
-export function withArticle(props: ComponentProps<"main">): ReactNode {
+export function withArticle(props: ComponentProps<"div">): ReactNode {
+  // div, not main: the root layout owns the single <main> landmark.
   return (
-    <main {...props} className={cn("container py-12", props.className)}>
+    <div {...props} className={cn("container py-12", props.className)}>
       <article className="prose">{props.children}</article>
-    </main>
+    </div>
   );
 }

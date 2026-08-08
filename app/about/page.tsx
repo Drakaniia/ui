@@ -76,12 +76,12 @@ export default async function AboutMePage() {
     pageData.imageUrlMobile ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
-    "Professional headshot of Alistair, a Frontend Developer with 5 years of experience";
+    "Professional headshot of Alistair, an AI Engineer and Full Stack Developer";
 
   return (
     <>
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <div className="relative">
           {/* Mobile Image */}
           <div className="md:hidden">
@@ -110,6 +110,7 @@ export default async function AboutMePage() {
         </div>
         <Divider short={true} />
         <Title
+          as="h1"
           title={title ?? "Hello, I'm Alistair"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-about"
@@ -130,7 +131,7 @@ export default async function AboutMePage() {
             </DocsPage>
           </DocsLayout>
         </div>
-      </main>
+      </div>
       <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}

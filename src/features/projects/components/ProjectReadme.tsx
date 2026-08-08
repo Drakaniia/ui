@@ -120,6 +120,11 @@ export default async function ProjectReadme({ githubUrl }: ProjectReadmeProps) {
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}
             components={{
+              // READMEs typically open with "# Title". The page already has
+              // an h1 (the project title), so demote README h1s to h2 to
+              // keep exactly one h1 per page. Also covers raw <h1> from
+              // rehype-raw since components apply to raw HTML nodes too.
+              h1: ({ children }) => <h2>{children}</h2>,
               a: ({ node, href, children }) => {
                 if (typeof href === "string" && href.length > 0) {
                   const videoId = getYouTubeVideoId(href);

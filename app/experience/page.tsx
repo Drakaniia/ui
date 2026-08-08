@@ -69,8 +69,9 @@ export default async function ExperiencePage() {
   return (
     <>
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <Title
+          as="h1"
           title={title ?? "Work Experience"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-experience"
@@ -92,7 +93,7 @@ export default async function ExperiencePage() {
             </DocsPage>
           </DocsLayout>
         </div>
-      </main>
+      </div>
       <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}

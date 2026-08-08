@@ -69,8 +69,9 @@ export default async function PrivacyPage() {
   return (
     <>
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <Title
+          as="h1"
           title={title ?? "Privacy Policy"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-privacy"
@@ -88,7 +89,7 @@ export default async function PrivacyPage() {
             </DocsPage>
           </DocsLayout>
         </div>
-      </main>
+      </div>
       <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}

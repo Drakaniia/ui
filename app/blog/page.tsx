@@ -52,7 +52,11 @@ export default async function BlogPage() {
   return (
     <>
       <Divider short={true} />
-      <Title title="Blog" textStyleClassName="text-2xl font-bold sm:text-3xl" />
+      <Title
+        as="h1"
+        title="Blog"
+        textStyleClassName="text-2xl font-bold sm:text-3xl"
+      />
       <Divider plain={true} />
       <Suspense>
         <BlogPostList />

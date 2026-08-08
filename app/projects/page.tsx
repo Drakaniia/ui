@@ -60,7 +60,7 @@ export default async function ProjectsPage() {
   return (
     <>
       <Divider short={true} />
-      <Title title="Projects" />
+      <Title as="h1" title="Projects" />
       <Divider plain={true} />
       <Suspense>
         <ProjectList />

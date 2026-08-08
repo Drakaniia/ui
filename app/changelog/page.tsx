@@ -70,8 +70,9 @@ export default async function ChangelogPage() {
   return (
     <>
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <Title
+          as="h1"
           title={title ?? "Changelog"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-changelog"
@@ -89,7 +90,7 @@ export default async function ChangelogPage() {
             </DocsPage>
           </DocsLayout>
         </div>
-      </main>
+      </div>
       <Divider short={true} />
       <LastModified
         lastModified={pageData.lastModified ?? new Date().toISOString()}

@@ -160,7 +160,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
         }}
       />
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <BlogPostNavigation
           post={postWithoutBody}
           previous={prevPostWithoutBody}
@@ -192,6 +192,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
         <ViewTracker slug={slug} />
         <Divider plain={true} />
         <BlogPostTitle
+          as="h1"
           title={post.title}
           textStyleClassName="text-2xl font-semibold md:text-3xl"
           gridId="grid-blog-post-heading"
@@ -214,7 +215,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
             </DocsPage>
           </DocsLayout>
         </div>
-      </main>
+      </div>
       <Divider plain={true} />
       <Reactions slug={slug} />
       <Divider plain={true} />

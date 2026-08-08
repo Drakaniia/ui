@@ -45,8 +45,9 @@ export default async function ContactPage() {
   return (
     <>
       <Divider short={true} />
-      <main className="mx-auto flex flex-col">
+      <div className="mx-auto flex flex-col">
         <Title
+          as="h1"
           title={"Contact"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-contact"
@@ -55,7 +56,7 @@ export default async function ContactPage() {
         <div className="border-border relative min-h-52 max-w-full">
           <ContactForm />
         </div>
-      </main>
+      </div>
       <Divider short={true} />
       <Contact showSocialLinks={true} />
       <Divider short={true} borderBottom={false} />

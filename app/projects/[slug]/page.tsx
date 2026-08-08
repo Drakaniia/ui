@@ -198,9 +198,9 @@ function ProjectTitle({ title }: { title: string }) {
         gridId="grid-project-title"
         maskClassName="mask-[linear-gradient(to_right,black,transparent_40%,transparent_60%,black)]"
       />
-      <h2 className="text-foreground relative mx-auto text-center text-2xl font-semibold tracking-tight md:text-3xl">
+      <h1 className="text-foreground relative mx-auto text-center text-2xl font-semibold tracking-tight md:text-3xl">
         {title}
-      </h2>
+      </h1>
     </div>
   );
 }
@@ -240,7 +240,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         }}
       />
       <Divider short={true} />
-      <main className="mx-auto w-full max-w-7xl flex flex-col">
+      <div className="mx-auto w-full max-w-7xl flex flex-col">
         <ProjectNavigation previous={prevProject} next={nextProject} />
         <Divider short={true} />
 
@@ -367,7 +367,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {/* Repository README */}
         {project.githubUrl && <ProjectReadme githubUrl={project.githubUrl} />}
-      </main>
+      </div>
 
       <Divider short={true} />
       <LastModifiedSection />

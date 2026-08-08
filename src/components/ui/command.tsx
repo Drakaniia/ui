@@ -47,6 +47,7 @@ function CommandDialog({
       <DialogContent
         className={cn("overflow-hidden p-0", className)}
         showCloseButton={showCloseButton}
+        overlayClassName="bg-black/30 backdrop-blur-none"
       >
         <DialogHeader className="sr-only">
           <DialogTitle>{title}</DialogTitle>

@@ -1,9 +1,4 @@
-"use client";
-
-import { Play } from "lucide-react";
-import Image from "next/image";
-import { useState } from "react";
-import { getShimmerDataUrl } from "@/lib/utils";
+import { cn } from "@/lib/ui/cn";
 
 type YouTubeEmbedProps = {
   embedUrl: string;
@@ -11,75 +6,34 @@ type YouTubeEmbedProps = {
   className?: string;
 };
 
+/**
+ * Direct YouTube iframe embed.
+ *
+ * The iframe is always rendered inside a fixed `aspect-video` container, so
+ * the player's own thumbnail shows immediately, the video plays in place, and
+ * the page layout never shifts when the video is clicked/played.
+ */
 export default function YouTubeEmbed({
   embedUrl,
   alt,
   className,
 }: YouTubeEmbedProps) {
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  // Extract video ID from embed URL
-  // Format: https://www.youtube.com/embed/VIDEO_ID?params
-  const getVideoId = (url: string) => {
-    try {
-      const urlObj = new URL(url);
-      const pathname = urlObj.pathname;
-      const parts = pathname.split("/");
-      return parts[parts.length - 1];
-    } catch {
-      return null;
-    }
-  };
-
-  const videoId = getVideoId(embedUrl);
-
-  if (!videoId) {
-    return null;
-  }
-
-  // Use hqdefault as it's consistently available. maxresdefault might be missing for some videos.
-  const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
-
-  if (isPlaying) {
-    return (
+  return (
+    <div
+      className={cn(
+        "relative aspect-video w-full overflow-hidden bg-black",
+        className,
+      )}
+    >
       <iframe
-        src={`${embedUrl}${embedUrl.includes("?") ? "&" : "?"}autoplay=1`}
+        src={embedUrl}
         title={alt}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerPolicy="strict-origin-when-cross-origin"
         allowFullScreen
-        className={`h-full w-full ${className}`}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full border-0"
       />
-    );
-  }
-
-  return (
-    <div
-      className={`relative cursor-pointer overflow-hidden bg-black ${className}`}
-      onClick={() => setIsPlaying(true)}
-      role="button"
-      aria-label={`Play video: ${alt}`}
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          setIsPlaying(true);
-        }
-      }}
-    >
-      <Image
-        src={thumbnailUrl}
-        alt={alt}
-        fill
-        className="object-cover opacity-90 transition-opacity hover:opacity-100"
-        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-        placeholder="blur"
-        blurDataURL={getShimmerDataUrl(480, 360)}
-      />
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600 shadow-lg transition-transform hover:scale-110">
-          <Play className="h-8 w-8 fill-white text-white" />
-        </div>
-      </div>
     </div>
   );
 }

@@ -29,18 +29,6 @@ export const about = defineDocs({
   }),
 });
 
-export const webApps = defineDocs({
-  dir: "src/features/about/content/web-apps",
-  docs: defineCollections({
-    type: "doc",
-    dir: "src/features/about/content/web-apps",
-    schema: baseProjectSchema.extend({
-      imageUrl: baseProjectSchema.shape.imageUrl.unwrap(),
-      imageAlt: baseProjectSchema.shape.imageAlt.unwrap(),
-    }),
-  }),
-});
-
 export const projects = defineDocs({
   dir: "src/features/projects/content",
   docs: defineCollections({

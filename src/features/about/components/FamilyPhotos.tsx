@@ -86,7 +86,7 @@ export default function FamilyPhotos() {
           className="max-w-5xl w-full p-0 overflow-hidden border-none bg-transparent shadow-none"
           showCloseButton={false}
         >
-          <DialogTitle className="sr-only">Family Photos Gallery</DialogTitle>
+          <DialogTitle className="sr-only">Photo Gallery</DialogTitle>
           <div className="relative w-full">
             <Carousel
               opts={{
@@ -121,7 +121,7 @@ export default function FamilyPhotos() {
       </Dialog>
 
       <figcaption className="text-sm text-muted-foreground">
-        This is my family and we love this city.
+        Placeholder photos — coming soon.
       </figcaption>
     </figure>
   );

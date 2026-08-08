@@ -1,31 +1,4 @@
-import type { EmbedVideoType } from "../types/EmbedVideoType";
 import type { PhotoType } from "../types/PhotoType";
-
-export function GET_ANDROID_VIDEOS(): EmbedVideoType[] {
-  return [
-    {
-      embedUrl: "https://www.youtube.com/embed/YjVJyqcv5I8?si=rLGU5MlcojDpsigP",
-      embedAlt: "Portfolio App 2.0 (Kotlin)",
-    },
-    {
-      embedUrl: "https://www.youtube.com/embed/j56fSGqF7Ho?si=KQSgguWxD5nPjAKv",
-      embedAlt: "Portfolio App 1.0 (Java)",
-    },
-  ];
-}
-
-export function GET_EARLY_VIDEOS(): EmbedVideoType[] {
-  return [
-    {
-      embedUrl: "https://www.youtube.com/embed/2TeqDGT7ATk?si=33imIN81oiRLyFkD",
-      embedAlt: "Local Marketplace App",
-    },
-    {
-      embedUrl: "https://www.youtube.com/embed/my5CPizUXEg?si=QeXsL35jgWzEz7zH",
-      embedAlt: "Custom T shirt Design App",
-    },
-  ];
-}
 
 export function GET_FAMILY_PHOTOS(): PhotoType[] {
   return [
@@ -33,19 +6,19 @@ export function GET_FAMILY_PHOTOS(): PhotoType[] {
       src: "/images/about/about_me_01.jpg",
       width: 750,
       height: 881,
-      alt: "Alistair's wedding photo showing a special moment with his wife",
+      alt: "Placeholder photo 1",
     },
     {
       src: "/images/about/about_me_02.jpg",
       width: 750,
       height: 881,
-      alt: "Alistair with his family in a warm family moment",
+      alt: "Placeholder photo 2",
     },
     {
       src: "/images/about/about_me_03.jpg",
       width: 750,
       height: 881,
-      alt: "Alistair running, showing his active lifestyle and fitness",
+      alt: "Placeholder photo 3",
     },
   ];
 }

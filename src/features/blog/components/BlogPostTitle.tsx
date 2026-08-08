@@ -3,11 +3,14 @@ import FadeGrid from "@/components/common/FadeGrid";
 
 interface BlogPostTitleProps {
   title: string;
+  /** Heading level. Page titles should pass "h1"; section titles stay "h2". */
+  as?: "h1" | "h2";
   textStyleClassName?: string;
   gridId?: string;
 }
 export default function BlogPostTitle({
   title,
+  as: As = "h2",
   textStyleClassName = "text-3xl sm:text-4xl font-bold",
   gridId,
 }: BlogPostTitleProps) {
@@ -21,14 +24,14 @@ export default function BlogPostTitle({
         gridId={gridId}
         maskClassName="mask-[linear-gradient(to_right,black,transparent_40%,transparent_60%,black)]"
       />
-      <h2
+      <As
         className={cn(
           "text-foreground relative text-center mx-auto tracking-tight",
           textStyleClassName,
         )}
       >
         {title}
-      </h2>
+      </As>
     </div>
   );
 }

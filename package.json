@@ -14,12 +14,12 @@
     "check-types": "tsc --noEmit --pretty",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
-    "analyze": "ANALYZE=true pnpm build",
+    "analyze": "ANALYZE=true bun run build",
     "validate-seo": "tsx scripts/validate-seo.ts",
-    "audit": "pnpm audit --audit-level=high",
+    "audit": "bun audit --audit-level=high",
     "lighthouse:local": "lighthouse http://localhost:3000 --budget-path=budget.json --output=html --output-path=reports/lighthouse.html --quiet",
-    "upgrade:next": "pnpm dlx @next/codemod@latest upgrade latest",
-    "upgrade:tailwind": "pnpm dlx @tailwindcss/upgrade@latest"
+    "upgrade:next": "bunx @next/codemod@latest upgrade latest",
+    "upgrade:tailwind": "bunx @tailwindcss/upgrade@latest"
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",

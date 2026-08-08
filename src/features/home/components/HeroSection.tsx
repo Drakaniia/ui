@@ -5,6 +5,7 @@ import Section from "@/components/layout/main/Section";
 import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
+import { USER } from "@/lib/config";
 import Link from "next/link";
 import {
   CodeXmlIcon,
@@ -16,8 +17,9 @@ import {
   GlobeIcon,
   UserIcon,
 } from "lucide-react";
+import { LocalTime } from "./LocalTime";
 
-/* ─── Chanhdai-style info item primitives ─── */
+/* ─── Info item primitives ─── */
 
 function IntroItem({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -53,7 +55,7 @@ function HeroContent() {
   return (
     <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
       <h1 className="text-foreground px-4 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left py-2">
-        Hello, I&apos;m Alistair
+        Hello, I&apos;m {USER.firstName}
       </h1>
 
       <p className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty">
@@ -67,8 +69,8 @@ function HeroContent() {
             <CodeXmlIcon className="size-4" />
           </IntroItemIcon>
           <IntroItemContent>
-            Design Engineer{" "}
-            <span className="text-muted-foreground">@shadcncraft</span>
+            {USER.jobTitle}{" "}
+            <span className="text-muted-foreground">· 5+ years experience</span>
           </IntroItemContent>
         </IntroItem>
 
@@ -77,7 +79,8 @@ function HeroContent() {
             <LightbulbIcon className="size-4" />
           </IntroItemIcon>
           <IntroItemContent>
-            Founder <span className="text-muted-foreground">@Grail</span>
+            Building in public{" "}
+            <span className="text-muted-foreground">@{USER.username}</span>
           </IntroItemContent>
         </IntroItem>
 
@@ -85,14 +88,17 @@ function HeroContent() {
           <IntroItemIcon>
             <MapPinIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>Bislig City, Surigao del Sur</IntroItemContent>
+          <IntroItemContent>{USER.address}</IntroItemContent>
         </IntroItem>
 
         <IntroItem>
           <IntroItemIcon>
             <ClockIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>09:55 PM // 1h behind</IntroItemContent>
+          <IntroItemContent>
+            <LocalTime />{" "}
+            <span className="text-muted-foreground">{"// local time"}</span>
+          </IntroItemContent>
         </IntroItem>
 
         <IntroItem>
@@ -106,21 +112,23 @@ function HeroContent() {
           <IntroItemIcon>
             <MailIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>alistairybaez574@gmail.com</IntroItemContent>
+          <IntroItemContent>{USER.email}</IntroItemContent>
         </IntroItem>
 
         <IntroItem>
           <IntroItemIcon>
             <GlobeIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>chanhdai.com</IntroItemContent>
+          <IntroItemContent>
+            {USER.website.replace(/^https?:\/\//, "")}
+          </IntroItemContent>
         </IntroItem>
 
         <IntroItem>
           <IntroItemIcon>
             <UserIcon className="size-4" />
           </IntroItemIcon>
-          <IntroItemContent>he/him</IntroItemContent>
+          <IntroItemContent>{USER.pronouns}</IntroItemContent>
         </IntroItem>
       </div>
 

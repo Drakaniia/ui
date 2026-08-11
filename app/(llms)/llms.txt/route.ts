@@ -5,7 +5,7 @@ const allPosts = getBlogPosts();
 
 const content = `# ${SITE_INFO.url}
 
-> A minimal portfolio, and blog to showcase my work as a Frontend Developer.
+> A minimal portfolio, and blog to showcase my work as an AI Engineer & Design Engineer.
 
 - [About](${SITE_INFO.url}/about.md): A quick intro to me, my tech stack, and how to connect.
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.

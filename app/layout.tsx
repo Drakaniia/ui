@@ -55,9 +55,9 @@ function getPersonJsonLd(): WithContext<Person> {
     name: AUTHOR.name,
     url: SITE_INFO.url,
     image: OPEN_GRAPH.image,
-    jobTitle: "Frontend Developer",
+    jobTitle: "AI Engineer & Design Engineer",
     description:
-      "Frontend Developer specializing in React, Next.js, and modern web technologies",
+      "AI Engineer & Design Engineer building full-stack applications with AI.",
     sameAs: [AUTHOR.threadsUrl, AUTHOR.githubUrl].filter(Boolean),
     knowsAbout: [
       "React",
@@ -66,7 +66,9 @@ function getPersonJsonLd(): WithContext<Person> {
       "JavaScript",
       "Tailwind CSS",
       "Web Development",
-      "Frontend Development",
+      "AI Engineering",
+      "Design Engineering",
+      "Full-Stack Development",
     ],
   };
 }
@@ -89,7 +91,8 @@ export const viewport: Viewport = {
 // Metadata configuration
 export const metadata: Metadata = {
   title: {
-    default: currentPageSEO?.title ?? "Alistair | Frontend Developer",
+    default:
+      currentPageSEO?.title ?? "Alistair | AI Engineer & Design Engineer",
     template: "%s | Alistair",
   },
   generator: AUTHOR.name,

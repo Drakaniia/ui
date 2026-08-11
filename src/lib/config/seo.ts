@@ -8,6 +8,9 @@ export const KEYWORDS = [
   "Ybañez",
   "frontend",
   "developer",
+  "ai engineer",
+  "design engineer",
+  "software engineer",
   "hire",
   "san francisco",
   "javascript",
@@ -56,41 +59,41 @@ export const OPEN_GRAPH = {
 export const HEAD: HeadType[] = [
   {
     page: "Home",
-    title: truncateTitle("Alistair | Frontend Developer | 5+ Years Exp"),
+    title: truncateTitle("Alistair | AI Engineer & Design Engineer"),
     description: truncateDescription(
-      "Frontend Developer with 5+ years experience. Pixel-perfect execution in Next.js, React, & TypeScript. Building high-quality, user-centric web & mobile apps.",
+      "AI Engineer & Design Engineer building full-stack applications with AI. Clean architecture, thoughtful design, and production-ready development.",
     ),
     slug: "/",
   },
   {
     page: "About",
-    title: truncateTitle("About Alistair | Frontend Developer | 5+ Years Exp"),
+    title: truncateTitle("About Alistair | AI Engineer & Design Engineer"),
     description: truncateDescription(
-      "Learn about Alistair Ybañez, a Frontend Developer in San Francisco with 5+ years of experience building web apps with React, Next.js, and TypeScript.",
+      "Learn about Alistair Ybañez, an AI Engineer & Design Engineer based in San Francisco Bay Area.",
     ),
     slug: "/about",
   },
   {
     page: "Experience",
-    title: truncateTitle("Work Experience | Frontend Developer | 5+ Years Exp"),
+    title: truncateTitle("Work Experience | AI Engineer & Design Engineer"),
     description: truncateDescription(
-      "Work experience of Alistair, a Frontend Developer based in San Francisco Bay Area.",
+      "Work experience of Alistair, an AI Engineer & Design Engineer based in San Francisco Bay Area.",
     ),
     slug: "/experience",
   },
   {
     page: "Education",
     title: truncateTitle(
-      "Education of Alistair | Frontend Developer | 5+ Years Exp",
+      "Education of Alistair | AI Engineer & Design Engineer",
     ),
     description: truncateDescription(
-      "Education of Alistair, a Frontend Developer.",
+      "Education of Alistair, an AI Engineer & Design Engineer.",
     ),
     slug: "/education",
   },
   {
     page: "Blog",
-    title: truncateTitle("Blog | Frontend Development Insights | Alistair"),
+    title: truncateTitle("Blog | AI Engineering Insights | Alistair"),
     description: truncateDescription(
       "Thoughts on exploring new technologies and turning ideas into reality through code.",
     ),
@@ -108,9 +111,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Contact",
-    title: truncateTitle(
-      "Contact Alistair | Hire a Frontend Developer | 5+ Years Exp",
-    ),
+    title: truncateTitle("Contact Alistair | AI Engineer & Design Engineer"),
     description: truncateDescription(
       "Have a project in mind? Let's connect. Open to remote and on-site opportunities in the San Francisco Bay Area.",
     ),

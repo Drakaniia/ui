@@ -26,7 +26,7 @@ export default function Banner() {
       </div>
       <div className="aspect-video relative w-full overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
         <ImageWithLoader
-          alt="Looking for a Frontend Developer?"
+          alt="Looking for an AI Engineer & Design Engineer?"
           width={800}
           height={450}
           className="blur-0 object-cover w-full h-full"

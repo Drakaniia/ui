@@ -18,10 +18,10 @@ interface ContactMeProps {
 
 const Contact = ({
   className = "",
-  heading = "Looking for a Frontend Developer?",
+  heading = "Looking for an AI Engineer & Design Engineer?",
   description = "I'm available for in-person or remote work.",
   buttonText = "Contact Me",
-  imageAlt = "Professional frontend developer ready to collaborate on projects",
+  imageAlt = "Professional AI engineer and design engineer ready to collaborate on projects",
   showSocialLinks = false,
   backgroundImage = "/images/background.jpg",
 }: ContactMeProps) => {

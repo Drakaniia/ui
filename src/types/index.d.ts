@@ -42,7 +42,10 @@ export type User = {
   gender: string;
   pronouns: string;
   bio: string;
-  flipSentences: string[];
+  heroRoles: {
+    prefix: string;
+    suffix: string;
+  }[];
   address: string;
   phoneNumber: string;
   email: string;
@@ -54,6 +57,7 @@ export type User = {
     website: string;
   }[];
   about: string;
+  heroTagline: string;
   avatar: string;
   ogImage: string;
   namePronunciationUrl: string;

@@ -3,11 +3,11 @@ import { format } from "date-fns";
 import { SITE_INFO, SOCIAL_LINKS, TECH_STACK, USER } from "@/lib/config";
 import { getBlogPosts } from "@/features/blog/lib/blog.server";
 import { getLLMText } from "@/features/blog/lib/get-llm-text";
-import { getExperienceItems } from "@/features/experience/data/get-experience-items";
+import { getEducationLLMText } from "@/features/education/lib/get-education-llm-text";
+import { getExperienceLLMText } from "@/features/experience/lib/get-experience-llm-text";
 import { getProjects } from "@/features/projects/data/projectSource";
 
 const allPosts = getBlogPosts();
-const EXPERIENCES = getExperienceItems();
 const PROJECTS = getProjects();
 
 const formatDisplayDate = (date: string) =>
@@ -33,17 +33,6 @@ ${SOCIAL_LINKS.map((item) => `- [${item.label}](${item.href})`).join("\n")}
 
 ${TECH_STACK.map((item) => `- [${item.title}](${item.href})`).join("\n")}\n`;
 
-const experienceText = `## Experience
-
-${EXPERIENCES.map((item) =>
-  item.positions
-    .map((position) => {
-      const skills = position.skills?.join(", ") || "N/A";
-      return `### ${position.title} | ${item.companyName}\n\nDuration: ${position.employmentPeriod}\n\nSkills: ${skills}\n\n${position.description?.trim()}`;
-    })
-    .join("\n\n"),
-).join("\n\n")}
-`;
 
 const projectsText = `## Projects
 
@@ -71,14 +60,24 @@ async function getBlogContent() {
 }
 
 async function getContent() {
+  const experienceText = `## Experience
+
+${await getExperienceLLMText("###")}
+`;
+  const educationText = `## Education
+
+${await getEducationLLMText("###")}
+`;
+
   return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, achievements, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a Frontend Developer.</SYSTEM>
 
-# hiretimsf.com
+# ${SITE_INFO.url}
 
 > A minimal portfolio, and blog to showcase my work as a Frontend Developer.
 
 ${aboutText}
 ${experienceText}
+${educationText}
 ${projectsText}
 
 ## Blog

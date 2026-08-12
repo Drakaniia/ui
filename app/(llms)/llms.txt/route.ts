@@ -3,12 +3,13 @@ import { getBlogPosts } from "@/features/blog/lib/blog.server";
 
 const allPosts = getBlogPosts();
 
-const content = `# hiretimsf.com
+const content = `# ${SITE_INFO.url}
 
 > A minimal portfolio, and blog to showcase my work as a Frontend Developer.
 
 - [About](${SITE_INFO.url}/about.md): A quick intro to me, my tech stack, and how to connect.
 - [Experience](${SITE_INFO.url}/experience.md): Highlights from my career and key roles I've taken on.
+- [Education](${SITE_INFO.url}/education.md): My academic background and certifications.
 - [Projects](${SITE_INFO.url}/projects.md): Selected projects that show my skills and creativity.
 
 ## Blog

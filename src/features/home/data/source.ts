@@ -34,19 +34,18 @@ export function GET_FAQ(): FaqType[] {
       id: "faq-5",
       question: "What is your educational background?",
       answer:
-        "I have a Bachelor's degree in Computer Science from the University of Applied Sciences of Mittweida in Germany.",
+        "I'm currently pursuing a Bachelor of Science in Information Technology (BSIT) at Bukidnon State University, after completing the Computer Systems Servicing (CSS) track in Senior High School.",
     },
     {
       id: "faq-6",
       question: "What languages do you speak?",
-      answer:
-        "I speak English, German, and Mongolian fluently, and a little Russian.",
+      answer: "I speak Cebuano, Filipino, and English.",
     },
     {
       id: "faq-7",
       question: "What projects are you most passionate about?",
       answer:
-        "I enjoy building projects that make a positive impact. One example is a full stack blog app I built that has received over 450 stars from developers.",
+        "I enjoy building projects that solve real problems. Recent favorites include Holy Grail, a curated developer tools directory with a built-in CLI, and SEATS, a local-first attendance tracking desktop app for student organizations.",
     },
     {
       id: "faq-8",
@@ -106,13 +105,6 @@ export function GET_TESTIMONIALS() {
       quote: "Where are u based I need you 😭",
     },
     {
-      authorAvatar: "https://unavatar.io/twitter/alfonsusac",
-      authorName: "Alfon",
-      authorBio: "@alfonsusac",
-      url: "https://x.com/alfonsusac/status/1916331166984245599",
-      quote: "someone should hire tim fr",
-    },
-    {
       authorAvatar: "https://unavatar.io/twitter/danielcranney",
       authorName: "Daniel Cranney 🇬🇧",
       authorBio: "@danielcranney",
@@ -127,14 +119,6 @@ export function GET_TESTIMONIALS() {
       url: "https://x.com/EonWeaveLabs/status/1930622440578732190",
       quote:
         "The fact that you made this your cover photo shows you understand personal branding better than most agencies. Whoever hires Alistair is getting someone who thinks strategically!",
-    },
-    {
-      authorAvatar: "https://unavatar.io/twitter/hiretimsf",
-      authorName: "HireTimSF.com",
-      authorBio: "@hiretimsf",
-      url: "https://x.com/hiretimsf/status/1900665736135405853",
-      quote:
-        "⚡️ Exciting News!\nMy portfolio was featured on @WeAreDevs! 🎉 A huge thank you to @danielcranney for including my work. I really appreciate it! 🙌🚀",
     },
     {
       authorAvatar: "https://unavatar.io/twitter/preetsuthar17",

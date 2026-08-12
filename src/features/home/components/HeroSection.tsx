@@ -1,10 +1,14 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import type { Transition, Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
 import Section from "@/components/layout/main/Section";
 import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
+import { TextFlip } from "@/components/text-flip";
 import { USER } from "@/lib/config";
 import Link from "next/link";
 import {
@@ -18,6 +22,29 @@ import {
   UserIcon,
 } from "lucide-react";
 import { LocalTime } from "./LocalTime";
+
+/* ─── Text-flip transition tuning ─── */
+
+// Polished flip for the hero role rotation: words enter with a strong
+// deceleration curve (easeOutQuint) and a soft blur, then leave with a gentle
+// ease-in. Tuned values — adjust freely.
+const flipVariants: Variants = {
+  initial: { y: "-25%", opacity: 0, filter: "blur(3px)" },
+  animate: {
+    y: "0%",
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: { ease: [0.22, 1, 0.36, 1] },
+  },
+  exit: {
+    y: "45%",
+    opacity: 0,
+    filter: "blur(3px)",
+    transition: { ease: "easeIn" },
+  },
+};
+
+const flipTransition: Transition = { duration: 0.4 };
 
 /* ─── Info item primitives ─── */
 
@@ -52,6 +79,17 @@ function IntroItemContent({ className, ...props }: React.ComponentProps<"p">) {
 /* ─── Hero content ─── */
 
 function HeroContent() {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  // Pause the role flip while the browser tab is hidden.
+  useEffect(() => {
+    const handleVisibilityChange = () => setIsPlaying(!document.hidden);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () =>
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+  }, []);
+
   return (
     <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
       <h1 className="text-foreground px-4 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left py-2">
@@ -59,18 +97,57 @@ function HeroContent() {
       </h1>
 
       <p className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty">
-        Creating with code. Small details matter.
+        {USER.heroTagline || USER.bio}
       </p>
 
       {/* Overview info grid */}
       <div className="px-4 py-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
-        <IntroItem className="sm:col-span-2">
+        <IntroItem
+          className="sm:col-span-2"
+          onMouseEnter={() => setIsPlaying(false)}
+          onMouseLeave={() => setIsPlaying(true)}
+        >
           <IntroItemIcon>
             <CodeXmlIcon className="size-4" />
           </IntroItemIcon>
           <IntroItemContent>
-            {USER.jobTitle}{" "}
-            <span className="text-muted-foreground">· 5+ years experience</span>
+            {USER.heroRoles.length > 0 ? (
+              <>
+                <TextFlip
+                  as={motion.span}
+                  interval={2}
+                  play={isPlaying}
+                  onIndexChange={setRoleIndex}
+                  transition={flipTransition}
+                  variants={flipVariants}
+                >
+                  {USER.heroRoles.map((role) => (
+                    <span key={role.prefix}>{role.prefix}</span>
+                  ))}
+                </TextFlip>{" "}
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={USER.heroRoles[roleIndex]?.suffix}
+                    className="inline-block"
+                    layout="position"
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    variants={flipVariants}
+                    transition={{
+                      ...flipTransition,
+                      // Glide to its new position when the prefix width changes
+                      // (AI → Design → Software → Full Stack) instead of snapping.
+                      layout: { type: "spring", stiffness: 350, damping: 35 },
+                    }}
+                  >
+                    {USER.heroRoles[roleIndex]?.suffix}
+                  </motion.span>
+                </AnimatePresence>
+              </>
+            ) : (
+              USER.jobTitle
+            )}
           </IntroItemContent>
         </IntroItem>
 
@@ -153,8 +230,8 @@ export default function HeroSection() {
             {/* Desktop Image */}
             <div className="hidden lg:block relative h-full w-full">
               <ImageWithLoader
-                src="/images/home/hero-desktop.jpg"
-                alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
+                src="/images/home/hero-desktop1.png"
+                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in San Francisco Bay Area"
                 fill
                 className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
                 sizes="(min-width: 1024px) 50vw"
@@ -167,7 +244,7 @@ export default function HeroSection() {
             <div className="block lg:hidden relative w-full">
               <ImageWithLoader
                 src="/images/home/hero-mobile.jpg"
-                alt="Professional headshot of Alistair, a Frontend Developer based in San Francisco Bay Area"
+                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in San Francisco Bay Area"
                 width={600}
                 height={400}
                 priority

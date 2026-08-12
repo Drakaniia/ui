@@ -6,13 +6,13 @@ import { formatDate } from "@/lib/utils";
 export const aboutSource = createContentSource("/about", about);
 const projectsSource = createContentSource("/projects", projects);
 
-// Projects featured on the About page — matches the story in experience.md
+// Projects featured on the About page
 const ABOUT_PROJECT_SLUGS = [
   "holy-grail",
   "haven-space",
   "scholar-track",
   "magic",
-  "ees-ams",
+  "sbo-attendance-system",
 ];
 
 export function GET_WEB_APPS(): ProjectType[] {

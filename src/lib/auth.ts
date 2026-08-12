@@ -24,14 +24,14 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
     },
   },
-  trustedOrigins: ["https://hiretimsf.com", "https://www.hiretimsf.com"],
+  trustedOrigins: ["https://drakaniia.com", "https://www.drakaniia.com"],
   advanced: {
-    cookiePrefix: "hiretimsf-auth",
+    cookiePrefix: "drakaniia-auth",
     defaultCookieAttributes: {
       sameSite: "none",
       secure: true,
       domain:
-        process.env.NODE_ENV === "production" ? ".hiretimsf.com" : undefined,
+        process.env.NODE_ENV === "production" ? ".drakaniia.com" : undefined,
     },
   },
 });

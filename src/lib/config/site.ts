@@ -14,7 +14,7 @@ export const SITE_INFO = {
 };
 
 export const GITHUB_REPO_OWNER = "Drakaniia";
-export const GITHUB_REPO_NAME = "Portfolio_V2";
+export const GITHUB_REPO_NAME = "Portfolio-Website";
 export const SOURCE_CODE_GITHUB_REPO = `${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`;
 export const SOURCE_CODE_GITHUB_URL = `https://github.com/${SOURCE_CODE_GITHUB_REPO}`;
 

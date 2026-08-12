@@ -1,4 +1,4 @@
-# HireTimSF.com - Portfolio V4
+# Portfolio Website
 
 <div align="center">
   <img src="docs/images/github-heading.jpg" alt="Project Overview" width="100%" />
@@ -13,7 +13,7 @@
   <br />
 
   <h3>
-    <a href="https://hiretimsf.com">🌐 Live Demo</a>
+    <a href="https://drakaniia.com">🌐 Live Demo</a>
     <span> | </span>
     <a href="#-getting-started">🚀 Getting Started</a>
   </h3>
@@ -89,8 +89,8 @@ Follow these steps to run the project locally.
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/hiretimsf/hiretimsf.com.git
-   cd hiretimsf.com
+   git clone https://github.com/Drakaniia/Portfolio-Website.git
+   cd Portfolio-Website
    ```
 
 2. **Install dependencies**
@@ -150,7 +150,7 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 
 ### Notes
 
-> ⚠️ **Domain and auth:** `src/lib/auth.ts` (trusted origins + cookie domain), `src/lib/string/url.ts`, and the security headers in `next.config.mjs` hardcode `hiretimsf.com`. If you keep `hiretimsf.com` as your custom domain, no changes are needed. If you switch to a new domain, update those files first or better-auth OAuth/cookies will break.
+> ⚠️ **Domain and auth:** `src/lib/auth.ts` (trusted origins + cookie domain), `src/lib/string/url.ts`, and the security headers in `next.config.mjs` hardcode `drakaniia.com`. If you keep `drakaniia.com` as your custom domain, no changes are needed. If you switch to a new domain, update those files first or better-auth OAuth/cookies will break.
 
 > **Note:** `vercel.json` pins the framework and build/install commands. Deploys are standard Next.js builds — no special output mode needed.
 
@@ -161,7 +161,7 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 A quick look at the top-level directory structure:
 
 ```
-hiretimsf.com/
+Portfolio-Website/
 ├── actions/        # Server actions for mutations/data
 ├── app/            # Next.js App Router (pages & layouts)
 ├── components/     # React components (atomic: ui, common, layout)
@@ -187,14 +187,8 @@ hiretimsf.com/
 
 A history of my portfolio evolution:
 
-<div align="center">
-  <img src="docs/images/github-previous-versions.jpg" alt="Previous Versions" width="100%" />
-</div>
-
-- **v3** (2024): [Live Demo](https://hiretimsf.vercel.app/) - Next.js 16, Motion
-- **v2** (2023): [Live Demo](https://tim-portfolio-web-v2.vercel.app/) - Next.js 15, Framer Motion
-- **v1** (2022): [Live Demo](https://tim-portfolio-web-v1.vercel.app/) - Next.js 13, Basic Tailwind
-- **v0** (2021): [Live Demo](https://personal-website-76368.web.app/index.html) - HTML, CSS, jQuery
+- **Current**: [Live Demo](https://drakaniia.com/) - Next.js 16, Tailwind CSS v4
+- **v1** (2024): [Live Demo](https://drakaniia.github.io/Portfolio-Website/) - HTML, CSS, JavaScript (my first portfolio, built during my 1st year)
 
 ---
 
@@ -213,7 +207,7 @@ Special thanks to the open-source community and the creators of these tools:
 - [Lucide](https://lucide.dev) for the crisp icon set.
 
 <div align="center">
-  <a href="https://hiretimsf.com/contact">
+  <a href="https://drakaniia.com/contact">
     <img src="docs/images/github-contact.jpg" alt="Contact Me" width="100%" />
   </a>
 </div>

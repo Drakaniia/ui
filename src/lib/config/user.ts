@@ -17,13 +17,13 @@ export const USER: User = {
   address: "San Francisco, CA",
   phoneNumber: "", // E.164 format, base64 encoded
   email: "alistairybaez574@gmail.com",
-  website: "https://hiretimsf.com",
+  website: "https://drakaniia.com",
   jobTitle: "Frontend Developer",
   jobs: [
     {
       title: "Frontend Developer",
       company: "Personal Projects",
-      website: "https://hiretimsf.com",
+      website: "https://drakaniia.com",
     },
   ],
   about: `

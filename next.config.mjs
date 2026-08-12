@@ -36,11 +36,11 @@ const config = {
       },
       {
         protocol: "https",
-        hostname: "hiretimsf.com",
+        hostname: "drakaniia.com",
       },
       {
         protocol: "https",
-        hostname: "www.hiretimsf.com",
+        hostname: "www.drakaniia.com",
       },
     ],
   },
@@ -82,7 +82,7 @@ const config = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://cdn.syndication.twimg.com https://api.github.com https://hiretimsf.com https://www.hiretimsf.com",
+              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://cdn.syndication.twimg.com https://api.github.com https://drakaniia.com https://www.drakaniia.com",
               "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://www.figma.com https://www.behance.net https://drive.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
@@ -95,7 +95,7 @@ const config = {
         source: "/api/:path*",
         headers: [
           { key: "Access-Control-Allow-Credentials", value: "true" },
-          { key: "Access-Control-Allow-Origin", value: "https://www.hiretimsf.com" },
+          { key: "Access-Control-Allow-Origin", value: "https://www.drakaniia.com" },
           { key: "Access-Control-Allow-Methods", value: "GET,DELETE,PATCH,POST,PUT" },
           { key: "Access-Control-Allow-Headers", value: "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version" },
         ]

@@ -120,7 +120,7 @@ export const HEAD: HeadType[] = [
     page: "Privacy",
     title: truncateTitle("Privacy Policy | Alistair"),
     description: truncateDescription(
-      "Privacy policy for hiretimsf.com. Learn how your data is collected, used, and protected when visiting this site.",
+      "Privacy policy for drakaniia.com. Learn how your data is collected, used, and protected when visiting this site.",
     ),
     slug: "/privacy",
   },

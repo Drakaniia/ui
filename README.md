@@ -21,7 +21,7 @@
 
 <br />
 
-A minimal, high-performance portfolio and blog built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, and **Shadcn UI**. It showcases my work as a Frontend Developer, featuring a clean design, dark mode support, and a fully functional MDX blog.
+A minimal, high-performance portfolio and blog built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, and **Shadcn UI**. It showcases my work as an AI Engineer & Design Engineer, featuring a clean design, dark mode support, and a fully functional MDX blog.
 
 ---
 

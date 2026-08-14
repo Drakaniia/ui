@@ -1,8 +1,9 @@
 import { cn } from "@/lib/utils";
 import FadeGrid from "@/components/common/FadeGrid";
+import type { ReactNode } from "react";
 
 interface SectionTitleProps {
-  title: string;
+  title: ReactNode;
   /** Heading level. Page titles should pass "h1"; section titles stay "h2". */
   as?: "h1" | "h2";
   textStyleClassName?: string;

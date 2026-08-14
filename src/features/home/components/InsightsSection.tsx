@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 import { LazyRender } from "@/components/common/LazyRender";
-import FadeGrid from "@/components/common/FadeGrid";
+import Title from "@/components/layout/main/Title";
 import { cn, formatDate } from "@/lib/utils";
 import { formatDuration } from "@/lib/date/duration";
 import { getInsights } from "@/features/home/data/insights";
-import { PanelTitleCopy } from "./PanelTitleCopy";
 import { InsightsChart } from "./InsightsChart";
 
 const ID = "insights";
@@ -97,29 +96,20 @@ export async function InsightsSection() {
       data-slot="panel"
       className="screen-line-top screen-line-bottom border-x border-edge"
     >
-      <header
-        data-slot="panel-header"
-        className="screen-line-bottom relative px-4"
-      >
-        {/* Fade grid — matches the section titles above (Stack, Latest Blog, Featured Apps) */}
-        <FadeGrid
-          gridId="insights-grid"
-          className="pointer-events-none text-muted-foreground/20"
-        />
-        <h2
-          data-slot="panel-title"
-          className="group/panel-title relative text-3xl font-medium tracking-tight text-balance"
-        >
-          <a href={`#${ID}`}>Insights</a>
-          <sup className="top-[-0.75em] ml-1 text-sm font-medium tracking-normal text-muted-foreground">
-            ({formatDate(data.startDate, "dd.MM")} –{" "}
-            {formatDate(data.endDate, "dd.MM")})
-          </sup>
-          <PanelTitleCopy id={ID} />
-        </h2>
-      </header>
+      <Title
+        title={
+          <>
+            Insights
+            <sup className="top-[-0.75em] ml-1.5 text-sm font-medium tracking-normal text-muted-foreground">
+              {formatDate(data.startDate, "dd.MM")} –{" "}
+              {formatDate(data.endDate, "dd.MM")}
+            </sup>
+          </>
+        }
+        gridId="insights-grid"
+      />
 
-      <div className="relative">
+      <div className="screen-line-top relative">
         <div className="pointer-events-none absolute inset-0 -z-1 grid grid-cols-2 md:grid-cols-4">
           <div className="border-r border-edge" />
           <div className="border-r border-edge max-md:hidden" />

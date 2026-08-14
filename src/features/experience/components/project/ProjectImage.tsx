@@ -12,13 +12,15 @@ export function ProjectImage({
     <Image
       alt={imageAlt}
       src={imageUrl}
-      width={80}
-      height={80}
+      width={384}
+      height={384}
       className="size-24 rounded-md object-cover"
-      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 128px"
+      // High-res source so object-cover crops a downscaled image instead of
+      // stretching a tiny one (keeps wide screenshots sharp in the square box).
+      sizes="384px"
       priority
       placeholder="blur"
-      blurDataURL={getShimmerDataUrl(80, 80)}
+      blurDataURL={getShimmerDataUrl(384, 384)}
     />
   );
 }

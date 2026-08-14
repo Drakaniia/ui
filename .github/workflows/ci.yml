@@ -38,9 +38,12 @@ jobs:
           DATABASE_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
 
       # Fumadocs generates `.source/server.ts` from content collections.
-      # Must run before typecheck so `@/.source/server` resolves.
+      # Must run before typecheck so `@/.source/server` resolves. The config
+      # lives at `src/source.config.ts` (wired via next.config.mjs), so the
+      # CLI needs it passed explicitly — its default is a root-level
+      # `source.config.ts`, which this repo doesn't have.
       - name: Generate Fumadocs source
-        run: bunx fumadocs-mdx
+        run: bunx fumadocs-mdx ./src/source.config.ts
 
       - name: Lint
         run: bun run lint

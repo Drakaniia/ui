@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { ArrowUpRight } from "lucide-react";
 
+import Title from "@/components/layout/main/Title";
 import { getContributions } from "@/features/home/data/get-contributions";
 import { PanelTitleCopy } from "./PanelTitleCopy";
 import { CollapsibleList } from "./contributions/CollapsibleList";
@@ -24,19 +25,22 @@ export async function ContributionsSection() {
       data-slot="panel"
       className="screen-line-top screen-line-bottom border-x border-edge"
     >
-      <header data-slot="panel-header" className="screen-line-bottom px-4">
-        <h2
-          data-slot="panel-title"
-          className="group/panel-title relative mx-auto py-4 text-center text-2xl font-semibold tracking-tight sm:text-3xl"
-        >
-          <a href={`#${ID}`} className="text-foreground tracking-tight">
-            Contributions
-          </a>
-          <sup className="top-[-0.75em] ml-1.5 text-sm font-medium tracking-normal text-muted-foreground">
-            ({contributions.length})
-          </sup>
-          <PanelTitleCopy id={ID} className="right-4" />
-        </h2>
+      <header data-slot="panel-header" className="screen-line-bottom">
+        <Title
+          title={
+            <>
+              <a href={`#${ID}`} className="text-foreground tracking-tight">
+                Contributions
+              </a>
+              <sup className="top-[-0.75em] ml-1.5 text-sm font-medium tracking-normal text-muted-foreground">
+                ({contributions.length})
+              </sup>
+              <PanelTitleCopy id={ID} className="right-4" />
+            </>
+          }
+          gridId="contributions-grid"
+          textStyleClassName="group/panel-title text-2xl font-semibold sm:text-3xl"
+        />
       </header>
 
       <CollapsibleList

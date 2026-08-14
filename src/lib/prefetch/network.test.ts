@@ -15,9 +15,9 @@ describe("shouldPrefetchImages", () => {
 
   test("blocks image prefetching when the user has saveData enabled", () => {
     expect(shouldPrefetchImages({ saveData: true })).toBe(false);
-    expect(
-      shouldPrefetchImages({ saveData: true, effectiveType: "4g" }),
-    ).toBe(false);
+    expect(shouldPrefetchImages({ saveData: true, effectiveType: "4g" })).toBe(
+      false,
+    );
   });
 
   test("blocks image prefetching on slow cellular connections", () => {

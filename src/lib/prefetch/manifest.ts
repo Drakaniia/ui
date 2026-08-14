@@ -122,10 +122,7 @@ export function collectRouteImageSources(
  * Maps raw image sources through the next/image optimizer at a given width,
  * deduping the resulting URLs.
  */
-export function optimizeImages(
-  sources: string[],
-  width: number,
-): string[] {
+export function optimizeImages(sources: string[], width: number): string[] {
   return dedupeStrings(sources.map((source) => toOptimizedUrl(source, width)));
 }
 
@@ -200,10 +197,7 @@ function toManifestEntry(
   return {
     path,
     priority,
-    images: optimizeImages(
-      sources,
-      source.imageWidth ?? ARTICLE_IMAGE_WIDTH,
-    ),
+    images: optimizeImages(sources, source.imageWidth ?? ARTICLE_IMAGE_WIDTH),
   };
 }
 

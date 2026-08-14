@@ -109,10 +109,7 @@ describe("toOptimizedUrl", () => {
 
   test("encodes full remote URLs", () => {
     expect(
-      toOptimizedUrl(
-        "https://i.ytimg.com/vi/RxAA-9p-A68/hqdefault.jpg",
-        1200,
-      ),
+      toOptimizedUrl("https://i.ytimg.com/vi/RxAA-9p-A68/hqdefault.jpg", 1200),
     ).toBe(
       "/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FRxAA-9p-A68%2Fhqdefault.jpg&w=1200&q=75",
     );
@@ -257,10 +254,7 @@ describe("buildPrefetchManifest", () => {
   test("sorts by priority while preserving order within a wave", () => {
     const manifest = buildPrefetchManifest({
       staticPages: [],
-      blogPosts: [
-        { path: "a" },
-        { path: "b" },
-      ],
+      blogPosts: [{ path: "a" }, { path: "b" }],
       projects: [{ path: "x" }],
     });
     expect(manifest.map((entry) => entry.path)).toEqual([

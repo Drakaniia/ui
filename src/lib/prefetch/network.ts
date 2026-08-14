@@ -19,7 +19,10 @@ export function shouldPrefetchImages(
 ): boolean {
   if (!connection) return true;
   if (connection.saveData) return false;
-  if (connection.effectiveType === "slow-2g" || connection.effectiveType === "2g") {
+  if (
+    connection.effectiveType === "slow-2g" ||
+    connection.effectiveType === "2g"
+  ) {
     return false;
   }
   return true;

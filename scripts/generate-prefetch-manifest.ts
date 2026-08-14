@@ -138,7 +138,9 @@ function main(): void {
       imageWidth: spec.imageWidth ?? ARTICLE_IMAGE_WIDTH,
     };
     if (spec.file) {
-      const { frontmatter, content } = readMdx(path.join(CONTENT_DIR, spec.file));
+      const { frontmatter, content } = readMdx(
+        path.join(CONTENT_DIR, spec.file),
+      );
       page.frontmatter = frontmatter;
       page.content = content;
     }

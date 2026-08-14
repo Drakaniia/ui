@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import type { Variants } from "motion/react";
+import type { Easing, Variants } from "motion/react";
 
 import { cn } from "@/lib/utils";
 
@@ -126,7 +126,9 @@ export function FoldText({
         "--fold-crease": 0,
         transition: {
           duration: shouldReduceMotion ? 0.2 : duration,
-          ease,
+          // The public prop accepts any string for flexibility, but motion's
+          // Easing type is a narrower union of named easings / bezier tuples.
+          ease: ease as Easing,
         },
       },
     }),

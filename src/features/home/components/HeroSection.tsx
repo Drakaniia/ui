@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
 import { TextFlip } from "@/components/text-flip";
+import { FoldText } from "@/components/fold-text";
 import { USER } from "@/lib/config";
 import Link from "next/link";
 import {
@@ -89,18 +90,31 @@ function HeroContent() {
 
   return (
     <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
-      <h1 className="text-foreground px-4 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left py-2">
-        Hello, I&apos;m {USER.firstName}
-      </h1>
+      <FoldText
+        as={motion.h1}
+        text={`Hello, I'm ${USER.firstName}`}
+        className="text-foreground px-4 py-2 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left"
+        duration={0.55}
+        stagger={0.04}
+      />
 
       {(USER.heroTagline.length > 0 ? USER.heroTagline : [USER.bio]).map(
-        (paragraph) => (
-          <p
+        (paragraph, index) => (
+          <motion.p
             key={paragraph}
             className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty"
+            initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{
+              duration: 0.5,
+              // The heading folds for ~1s first, then the tagline paragraphs
+              // reveal in sequence. Tuned values — adjust freely.
+              delay: 0.8 + index * 0.4,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             {paragraph}
-          </p>
+          </motion.p>
         ),
       )}
 

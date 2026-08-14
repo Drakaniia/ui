@@ -24,14 +24,17 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
     },
   },
-  trustedOrigins: ["https://drakaniia.com", "https://www.drakaniia.com"],
+  trustedOrigins: [
+    "https://drakaniia.com",
+    "https://www.drakaniia.com",
+    "https://alistair-web.vercel.app",
+    "http://localhost:3000",
+  ],
   advanced: {
     cookiePrefix: "drakaniia-auth",
     defaultCookieAttributes: {
-      sameSite: "none",
-      secure: true,
-      domain:
-        process.env.NODE_ENV === "production" ? ".drakaniia.com" : undefined,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
     },
   },
 });

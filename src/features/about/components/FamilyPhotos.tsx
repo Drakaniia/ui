@@ -8,10 +8,11 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import Image from "next/image";
+// TODO: Re-enable images when family photos are added back
+// import Image from "next/image";
 import { useState } from "react";
 import { GET_FAMILY_PHOTOS } from "../data/static";
-import { getShimmerDataUrl } from "@/lib/utils";
+// import { getShimmerDataUrl } from "@/lib/utils";
 
 export default function FamilyPhotos() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,22 +35,23 @@ export default function FamilyPhotos() {
           className="w-full"
         >
           <CarouselContent>
-            {photos.map((photo, index) => (
+            {photos.map((_photo, index) => (
               <CarouselItem key={index}>
                 <div
                   className="relative w-full overflow-hidden rounded-xl cursor-pointer"
                   onClick={() => handleImageClick(index)}
                 >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
+                  {/* TODO: Add family photo image (mobile) */}
+                  {/* <Image
+                    src={_photo.src}
+                    alt={_photo.alt}
+                    width={_photo.width}
+                    height={_photo.height}
                     className="h-auto w-full rounded-xl object-cover"
                     sizes="100vw"
                     placeholder="blur"
-                    blurDataURL={getShimmerDataUrl(photo.width, photo.height)}
-                  />
+                    blurDataURL={getShimmerDataUrl(_photo.width, _photo.height)}
+                  /> */}
                 </div>
               </CarouselItem>
             ))}
@@ -61,22 +63,23 @@ export default function FamilyPhotos() {
 
       {/* Desktop Grid View */}
       <div className="hidden md:grid grid-cols-3 gap-4">
-        {photos.map((photo, index) => (
+        {photos.map((_photo, index) => (
           <div
             key={index}
             className="relative w-full overflow-hidden rounded-xl cursor-pointer"
             onClick={() => handleImageClick(index)}
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
+            {/* TODO: Add family photo image (desktop) */}
+            {/* <Image
+              src={_photo.src}
+              alt={_photo.alt}
+              width={_photo.width}
+              height={_photo.height}
               className="h-auto w-full transition-transform hover:scale-105 rounded-xl object-cover"
               sizes="33vw"
               placeholder="blur"
-              blurDataURL={getShimmerDataUrl(photo.width, photo.height)}
-            />
+              blurDataURL={getShimmerDataUrl(_photo.width, _photo.height)}
+            /> */}
           </div>
         ))}
       </div>
@@ -96,19 +99,20 @@ export default function FamilyPhotos() {
               className="w-full"
             >
               <CarouselContent>
-                {photos.map((photo, index) => (
+                {photos.map((_photo, index) => (
                   <CarouselItem key={index}>
                     <div className="relative w-full h-[80vh] flex items-center justify-center">
-                      <Image
-                        src={photo.src}
-                        alt={photo.alt}
+                      {/* TODO: Add family photo image (lightbox) */}
+                      {/* <Image
+                        src={_photo.src}
+                        alt={_photo.alt}
                         fill
                         className="object-contain"
                         sizes="100vw"
                         priority={index === initialSlide}
                         placeholder="blur"
                         blurDataURL={getShimmerDataUrl(1200, 800)}
-                      />
+                      /> */}
                     </div>
                   </CarouselItem>
                 ))}
@@ -120,9 +124,10 @@ export default function FamilyPhotos() {
         </DialogContent>
       </Dialog>
 
-      <figcaption className="text-sm text-muted-foreground">
+      {/* TODO: Add caption back when photos are restored */}
+      {/* <figcaption className="text-sm text-muted-foreground">
         A few personal photos from Alistair.
-      </figcaption>
+      </figcaption> */}
     </figure>
   );
 }

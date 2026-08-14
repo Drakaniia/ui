@@ -169,7 +169,7 @@ export default async function BlogPost({ params }: BlogPostPageProps) {
         <Divider short={true} />
         <div className="relative mx-auto w-full max-w-5xl">
           <ImageWithLoader
-            alt={post.title}
+            alt={`Cover image for ${post.title}`}
             src={post.image}
             width={1000}
             height={500}

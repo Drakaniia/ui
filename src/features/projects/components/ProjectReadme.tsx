@@ -86,7 +86,7 @@ function getImageAlt(node: unknown): string {
   );
   return (
     (img as { properties?: { alt?: string } })?.properties?.alt ??
-    "Video preview"
+    "Project video preview"
   );
 }
 
@@ -166,7 +166,7 @@ export default async function ProjectReadme({ githubUrl }: ProjectReadmeProps) {
                 return (
                   <img
                     src={resolveAssetUrl(src, owner, repo)}
-                    alt={alt ?? ""}
+                    alt={alt || "Project repository image"}
                     loading="lazy"
                   />
                 );

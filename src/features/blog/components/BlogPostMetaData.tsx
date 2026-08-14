@@ -80,7 +80,7 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
         >
           <Image
             src={authorImage}
-            alt={authorName}
+            alt={`Portrait of ${authorName}`}
             width={16}
             height={16}
             className="size-4 rounded-full"
@@ -127,7 +127,7 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
         >
           <Image
             src={authorImage}
-            alt={authorName}
+            alt={`Portrait of ${authorName}`}
             width={16}
             height={16}
             className="size-4 rounded-full"

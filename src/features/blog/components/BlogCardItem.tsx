@@ -123,7 +123,7 @@ export default function BlogCardItem({
                       <div className="relative size-5 shrink-0 overflow-hidden rounded-full mr-2">
                         <Image
                           src={item.authorAvatar || ""}
-                          alt={item.author}
+                          alt={`Portrait of ${item.author}`}
                           fill
                           className="object-cover"
                           sizes="16px"
@@ -236,7 +236,7 @@ function CoverImage({
   const content = (
     <div className="relative aspect-video w-full overflow-hidden">
       <ImageWithLoader
-        alt={imageAlt || "Card image"}
+        alt={imageAlt || "Blog post preview image"}
         src={src || ""}
         width={600}
         height={338}

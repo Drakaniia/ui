@@ -304,7 +304,7 @@ const ThumbnailImage = ({
   return (
     <div className="relative aspect-video w-full overflow-hidden">
       <ImageWithLoader
-        alt={imageAlt || "Card image"}
+        alt={imageAlt || "Project preview image"}
         src={imageUrl || ""}
         width={600}
         height={338}

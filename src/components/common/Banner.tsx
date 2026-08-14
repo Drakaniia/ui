@@ -30,7 +30,7 @@ export default function Banner({
       </div>
       <div className="aspect-video relative w-full overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
         <ImageWithLoader
-          alt="Looking for an AI Engineer & Design Engineer?"
+          alt="Looking for a Software Engineer?"
           width={800}
           height={450}
           className="blur-0 object-cover w-full h-full"

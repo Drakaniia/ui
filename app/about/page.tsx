@@ -76,7 +76,7 @@ export default async function AboutMePage() {
     pageData.imageUrlMobile ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
-    "Professional headshot of Alistair, an AI Engineer and Design Engineer";
+    "Professional headshot of Alistair, a Software Engineer based in Bislig City, Surigao del Sur";
 
   return (
     <>

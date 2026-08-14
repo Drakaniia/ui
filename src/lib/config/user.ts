@@ -39,8 +39,8 @@ Connect with me to learn more about my work and projects!
 `,
   // Mirrors the intro sentences in src/features/about/content/about.mdx — keep in sync
   heroTagline: [
-    "I am an AI Engineer and Design Engineer with about a year of experience.",
-    "I'm passionate about exploring new technologies and turning ideas into reality through clean architecture, thoughtful design, and production-ready development.",
+    "Software Engineer based in Bislig City, Surigao del Sur.",
+    "Passionate about exploring new technologies and turning ideas into reality through clean architecture, thoughtful design, and production-ready development.",
   ],
   avatar: "/images/about/about-me-mobile.jpg",
   ogImage: "/images/open-graph-image.jpg",

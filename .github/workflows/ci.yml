@@ -39,8 +39,8 @@ jobs:
 
       # Fumadocs generates `.source/server.ts` from content collections.
       # Must run before typecheck so `@/.source/server` resolves.
-      - name: Generate content manifest
-        run: bunx tsx scripts/generate-prefetch-manifest.ts
+      - name: Generate Fumadocs source
+        run: bunx fumadocs-mdx
 
       - name: Lint
         run: bun run lint

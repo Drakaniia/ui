@@ -15,13 +15,10 @@ import {
   CodeXmlIcon,
   LightbulbIcon,
   MapPinIcon,
-  ClockIcon,
   PhoneIcon,
-  MailIcon,
   GlobeIcon,
   UserIcon,
 } from "lucide-react";
-import { LocalTime } from "./LocalTime";
 
 /* ─── Text-flip transition tuning ─── */
 
@@ -96,14 +93,20 @@ function HeroContent() {
         Hello, I&apos;m {USER.firstName}
       </h1>
 
-      <p className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty">
-        {USER.heroTagline || USER.bio}
-      </p>
+      {(USER.heroTagline.length > 0 ? USER.heroTagline : [USER.bio]).map(
+        (paragraph) => (
+          <p
+            key={paragraph}
+            className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty"
+          >
+            {paragraph}
+          </p>
+        ),
+      )}
 
       {/* Overview info grid */}
-      <div className="px-4 py-4 grid gap-x-4 gap-y-3 sm:grid-cols-2">
+      <div className="px-4 py-4 grid gap-y-3">
         <IntroItem
-          className="sm:col-span-2"
           onMouseEnter={() => setIsPlaying(false)}
           onMouseLeave={() => setIsPlaying(true)}
         >
@@ -151,13 +154,20 @@ function HeroContent() {
           </IntroItemContent>
         </IntroItem>
 
-        <IntroItem className="sm:col-span-2">
+        <IntroItem>
           <IntroItemIcon>
             <LightbulbIcon className="size-4" />
           </IntroItemIcon>
           <IntroItemContent>
-            Building in public{" "}
-            <span className="text-muted-foreground">@{USER.username}</span>
+            Founder{" "}
+            <Link
+              href="https://holy-grail-eta.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            >
+              @Holy Grail
+            </Link>
           </IntroItemContent>
         </IntroItem>
 
@@ -170,26 +180,9 @@ function HeroContent() {
 
         <IntroItem>
           <IntroItemIcon>
-            <ClockIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>
-            <LocalTime />{" "}
-            <span className="text-muted-foreground">{"// local time"}</span>
-          </IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
             <PhoneIcon className="size-4" />
           </IntroItemIcon>
           <IntroItemContent>+63 962 394 1624</IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <MailIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>{USER.email}</IntroItemContent>
         </IntroItem>
 
         <IntroItem>
@@ -222,7 +215,7 @@ function HeroContent() {
 
 export default function HeroSection() {
   return (
-    <Section gridId="hero">
+    <Section gridId="hero" id="hero">
       <BrowserWrapper>
         <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 bg-background">
           {/* Image Section */}
@@ -230,8 +223,8 @@ export default function HeroSection() {
             {/* Desktop Image */}
             <div className="hidden lg:block relative h-full w-full">
               <ImageWithLoader
-                src="/images/home/hero-desktop1.png"
-                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in San Francisco Bay Area"
+                src="/images/home/hero-desktop.jpg"
+                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
                 fill
                 className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
                 sizes="(min-width: 1024px) 50vw"
@@ -244,7 +237,7 @@ export default function HeroSection() {
             <div className="block lg:hidden relative w-full">
               <ImageWithLoader
                 src="/images/home/hero-mobile.jpg"
-                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in San Francisco Bay Area"
+                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
                 width={600}
                 height={400}
                 priority

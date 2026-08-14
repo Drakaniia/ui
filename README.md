@@ -152,6 +152,19 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 
 > ⚠️ **Domain and auth:** `src/lib/auth.ts` (trusted origins + cookie domain), `src/lib/string/url.ts`, and the security headers in `next.config.mjs` hardcode `drakaniia.com`. If you keep `drakaniia.com` as your custom domain, no changes are needed. If you switch to a new domain, update those files first or better-auth OAuth/cookies will break.
 
+> 🔑 **OAuth callback URLs:** better-auth derives the redirect URI from the domain the user is on (it is not pinned to a single domain unless you set `baseURL` in `src/lib/auth.ts`). GitHub and Google match the redirect URI **exactly** — every domain you serve from must be registered, or login fails with *"The redirect_uri is not associated with this application"*. Register the full list below in **each** OAuth app (GitHub: Settings → Developer settings → OAuth Apps → *Authorization callback URL*; Google: *Authorized redirect URIs*):
+>
+> ```
+> https://drakaniia.com/api/auth/callback/github
+> https://www.drakaniia.com/api/auth/callback/github
+> https://alistair-web.vercel.app/api/auth/callback/github
+> http://localhost:3000/api/auth/callback/github
+> ```
+>
+> (same URLs with `/callback/google` for Google, one line per entry).
+>
+> **If the error still appears on a registered domain:** the `client_id` in the failing URL (check the address bar on GitHub's error page) belongs to a *different* OAuth app than the one where the callback was added — GitHub validates against the app that owns the `client_id`. Copy the `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` from the same app that has the callbacks registered, then redeploy.
+
 > **Note:** `vercel.json` pins the framework and build/install commands. Deploys are standard Next.js builds — no special output mode needed.
 
 ---

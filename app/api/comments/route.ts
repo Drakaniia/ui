@@ -1,5 +1,9 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { getResendClient, MissingResendApiKeyError } from "@/lib/resend";
+import { getBaseUrl } from "@/lib/utils";
+import { sendCommentNotificationEmails } from "@/features/blog/lib/comment-emails.server";
+import { getBlogPosts } from "@/features/blog/lib/blog.server";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -94,10 +98,16 @@ export async function POST(req: Request) {
 
     const { slug, content, parentId } = result.data;
 
+    let parentAuthor: { email: string; id: string; name: string } | null = null;
+
     if (parentId) {
       const parentComment = await prisma.comment.findUnique({
         where: { id: parentId },
-        select: { id: true, postSlug: true },
+        select: {
+          id: true,
+          postSlug: true,
+          user: { select: { email: true, id: true, name: true } },
+        },
       });
 
       if (!parentComment || parentComment.postSlug !== slug) {
@@ -106,6 +116,8 @@ export async function POST(req: Request) {
           { status: 400 },
         );
       }
+
+      parentAuthor = parentComment.user;
     }
 
     const comment = await prisma.comment.create({
@@ -125,6 +137,33 @@ export async function POST(req: Request) {
         },
       },
     });
+
+    const post = getBlogPosts().find((blogPost) => blogPost.slug === slug);
+
+    try {
+      await sendCommentNotificationEmails({
+        adminEmail: process.env.CONTACT_EMAIL || "alistairybaez574@gmail.com",
+        commentContent: content,
+        commenter: {
+          email: session.user.email,
+          id: session.user.id,
+          name: session.user.name,
+        },
+        emailClient: getResendClient(),
+        parentAuthor,
+        postSlug: slug,
+        postTitle: post?.title ?? slug,
+        postUrl: getBaseUrl(`blog/post/${slug}`),
+      });
+    } catch (error) {
+      if (error instanceof MissingResendApiKeyError) {
+        console.info(
+          "Skipping comment notification email: RESEND_API_KEY is not set",
+        );
+      } else {
+        console.error("Failed to send comment notification email:", error);
+      }
+    }
 
     return NextResponse.json(comment);
   } catch (error) {

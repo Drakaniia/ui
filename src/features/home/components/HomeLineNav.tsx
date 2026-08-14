@@ -12,6 +12,7 @@ const ITEMS: LineNavItem[] = [
   { title: "Blog", href: "#blog" },
   { title: "Stack", href: "#stack" },
   { title: "Insights", href: "#insights" },
+  { title: "Contributions", href: "#contributions" },
   { title: "Contact", href: "#contact" },
 ];
 

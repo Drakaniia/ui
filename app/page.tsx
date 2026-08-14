@@ -6,6 +6,7 @@ import FeaturedAppsSection from "@/features/home/components/FeaturedAppsSection"
 import LatestBlogPostsSection from "@/features/home/components/LatestBlogPostsSection";
 import { TechStackSection } from "@/features/home/components/TechStackSection";
 import { Insights } from "@/features/home/components/InsightsSection";
+import { Contributions } from "@/features/home/components/ContributionsSection";
 import { GitHubContributionsSection } from "@/features/home/components/GitHubContributionsSection";
 import { HomeLineNav } from "@/features/home/components/HomeLineNav";
 
@@ -31,6 +32,8 @@ export default function Home() {
       <TechStackSection />
       <Divider plain={true} />
       <Insights />
+      <Divider plain={true} />
+      <Contributions />
       <Divider short={true} />
       <Contact />
       <Divider short={true} borderBottom={false} />

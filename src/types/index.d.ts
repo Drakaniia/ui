@@ -57,7 +57,7 @@ export type User = {
     website: string;
   }[];
   about: string;
-  heroTagline: string;
+  heroTagline: string[];
   avatar: string;
   ogImage: string;
   namePronunciationUrl: string;

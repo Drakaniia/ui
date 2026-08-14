@@ -21,7 +21,7 @@ import {
   SitemapIcon as SiteMapIcon,
   ThreadsBrandIcon as ThreadsIcon,
 } from "@/components/common/BrandIcons";
-import { truncateDescription } from "@/lib/utils";
+import { truncate } from "@/lib/utils";
 
 // --- Navigation ---
 export const NAVIGATION_LINKS: NavigationLinkType[] = [
@@ -38,19 +38,19 @@ export const NAVIGATION_LINKS: NavigationLinkType[] = [
       {
         href: "/about",
         label: "About Me",
-        description: truncateDescription("Background and skills", 30),
+        description: truncate("Background and skills", 30),
         icon: AboutMeIcon,
       },
       {
         href: "/experience",
         label: "Experience",
-        description: truncateDescription("Background and Experience", 30),
+        description: truncate("Background and Experience", 30),
         icon: ExperienceIcon,
       },
       {
         href: "/education",
         label: "Education",
-        description: truncateDescription("Education and certifications", 30),
+        description: truncate("Education and certifications", 30),
         icon: EducationIcon,
       },
     ],

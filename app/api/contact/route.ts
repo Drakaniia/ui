@@ -1,17 +1,8 @@
 import { contactFormSchema } from "@/features/contact/lib/validations";
+import { getResendClient, MissingResendApiKeyError } from "@/lib/resend";
 import { getIdentifier, rateLimit } from "@/lib/utils";
 import { escape } from "html-escaper";
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-
-let resendClient: Resend | undefined;
-
-class MissingResendApiKeyError extends Error {
-  constructor() {
-    super("RESEND_API_KEY is required to send contact emails.");
-    this.name = "MissingResendApiKeyError";
-  }
-}
 
 // Rate limiter: 5 requests per minute per IP
 const limiter = rateLimit({
@@ -97,16 +88,4 @@ export async function POST(request: Request) {
       { status: 500 },
     );
   }
-}
-
-function getResendClient(): Resend {
-  if (resendClient) return resendClient;
-
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    throw new MissingResendApiKeyError();
-  }
-
-  resendClient = new Resend(apiKey);
-  return resendClient;
 }

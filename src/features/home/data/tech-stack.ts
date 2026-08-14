@@ -47,6 +47,20 @@ export const TECH_STACK: TechStackItem[] = [
     categories: ["Frontend"],
   },
   {
+    key: "svelte",
+    title: "Svelte",
+    href: "https://svelte.dev/",
+    iconSlug: "svelte",
+    categories: ["Frontend"],
+  },
+  {
+    key: "vue",
+    title: "Vue",
+    href: "https://vuejs.org/",
+    iconSlug: "vuedotjs",
+    categories: ["Frontend"],
+  },
+  {
     key: "tailwindcss",
     title: "Tailwind CSS",
     href: "https://tailwindcss.com/",
@@ -61,49 +75,21 @@ export const TECH_STACK: TechStackItem[] = [
     categories: ["Frontend"],
   },
   {
-    key: "radix-ui",
-    title: "Radix UI",
-    href: "https://www.radix-ui.com/",
-    iconSlug: "radixui",
-    categories: ["Frontend"],
-  },
-  {
-    key: "base-ui",
-    title: "Base UI",
-    href: "https://base-ui.com/",
-    iconSlug: "mui",
-    categories: ["Frontend"],
-  },
-  {
-    key: "motion",
-    title: "Motion",
-    href: "https://motion.dev/",
-    iconSlug: "framer",
-    categories: ["Frontend"],
-  },
-  {
     key: "expo",
     title: "Expo",
     href: "https://expo.dev/",
     iconSlug: "expo",
     categories: ["Frontend"],
   },
-  {
-    key: "tanstack",
-    title: "TanStack",
-    href: "https://tanstack.com/",
-    iconSlug: "reactquery",
-    categories: ["Frontend"],
-  },
-  {
-    key: "mobx-state-tree",
-    title: "MobX-State-Tree",
-    href: "https://mobx-state-tree.js.org/",
-    iconSlug: "mobx",
-    categories: ["Frontend"],
-  },
 
   // ── Backend & Database ────────────────────────────────────────────
+  {
+    key: "rust",
+    title: "Rust",
+    href: "https://www.rust-lang.org/",
+    iconSlug: "rust",
+    categories: ["Language", "Backend & Database"],
+  },
   {
     key: "nodejs",
     title: "Node.js",
@@ -227,13 +213,6 @@ export const TECH_STACK: TechStackItem[] = [
     title: "Figma",
     href: "https://www.figma.com/",
     iconSlug: "figma",
-    categories: ["Design"],
-  },
-  {
-    key: "paper",
-    title: "Paper",
-    href: "https://paper.design/",
-    iconSlug: "adobephotoshop",
     categories: ["Design"],
   },
   {

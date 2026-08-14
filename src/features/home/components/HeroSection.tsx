@@ -250,13 +250,14 @@ export default function HeroSection() {
             {/* Mobile Image */}
             <div className="block lg:hidden relative w-full">
               <ImageWithLoader
-                src="/images/home/hero-mobile.jpg"
+                src="/images/about/about-me-desktop.jpg"
                 alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
-                width={600}
-                height={400}
+                width={1000}
+                height={750}
                 priority
                 fetchPriority="high"
-                className="h-auto w-full object-cover aspect-4/3 md:aspect-auto"
+                className="aspect-4/3 w-full object-cover"
+                sizes="100vw"
               />
             </div>
           </div>

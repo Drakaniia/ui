@@ -50,7 +50,7 @@ export default function BlogCardItem({
 
         <div
           className={cn(
-            "flex w-full items-stretch justify-between border-t",
+            "flex w-full flex-1 items-stretch justify-between border-t",
             DASHED_BORDER,
           )}
         >
@@ -66,7 +66,7 @@ export default function BlogCardItem({
                 <Link href={href} className="group/title">
                   <CardTitle
                     id={`card-title-${index}`}
-                    className="line-clamp-2 px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
+                    className="line-clamp-2 min-h-[2lh] px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
                   >
                     {item.title}
                   </CardTitle>
@@ -105,7 +105,7 @@ export default function BlogCardItem({
                 </MetaCell>
               </div>
             </CardHeader>
-            <CardContent className="p-0">
+            <CardContent className="flex-1 p-0">
               <CardDescription className="my-2 line-clamp-3 px-2 text-left text-md leading-6 text-muted-foreground">
                 {item.description}
               </CardDescription>

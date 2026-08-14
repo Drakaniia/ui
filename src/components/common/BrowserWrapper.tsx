@@ -10,7 +10,7 @@ const BrowserWrapper: FC<Props> = ({ children, className }) => {
   return (
     <div
       className={cn(
-        "group bg-accent rounded-xl corner-squircle shadow-md border-black/10 dark:border-white/10 border text-sm",
+        "group flex flex-col bg-accent rounded-xl corner-squircle shadow-md border-black/10 dark:border-white/10 border text-sm",
         className,
       )}
     >
@@ -19,7 +19,9 @@ const BrowserWrapper: FC<Props> = ({ children, className }) => {
         <span className="size-3 rounded-full bg-yellow-500"></span>
         <span className="size-3 rounded-full bg-green-500 "></span>
       </div>
-      <div className="">{children}</div>
+      {/* flex-1 lets the child (e.g. a card) fill the wrapper's height so all
+          grid cards in a row stay equal-height */}
+      <div className="flex-1">{children}</div>
     </div>
   );
 };

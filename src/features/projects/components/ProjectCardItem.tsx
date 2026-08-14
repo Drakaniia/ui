@@ -83,7 +83,7 @@ export default function ProjectCardItem({
 
         <div
           className={cn(
-            "flex w-full items-stretch justify-between border-t",
+            "flex w-full flex-1 items-stretch justify-between border-t",
             DASHED_BORDER,
           )}
         >
@@ -99,7 +99,7 @@ export default function ProjectCardItem({
                 <Link href={detailHref} className="group/title">
                   <CardTitle
                     id={`card-title-${index}`}
-                    className="line-clamp-2 px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
+                    className="line-clamp-2 min-h-[2lh] px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
                   >
                     {item.title}
                   </CardTitle>
@@ -133,7 +133,7 @@ export default function ProjectCardItem({
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="p-0">
+            <CardContent className="flex-1 p-0">
               <CardDescription
                 className={cn("border-b px-2 py-2", DASHED_BORDER)}
               >

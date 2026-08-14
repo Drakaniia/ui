@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useEffect, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import type { Transition, Variants } from "motion/react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -67,17 +67,22 @@ export function TextFlip({
 }: TextFlipProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  // Track the index outside of state so the timer callback can compute the
+  // next index without reading a stale closure. State updater functions must
+  // stay pure — calling onIndexChange (a parent's setState) inside the updater
+  // would run it during the render phase and trigger a React warning.
+  const currentIndexRef = useRef(0);
+
   const items = Children.toArray(children);
 
   useEffect(() => {
     if (!play) return;
 
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => {
-        const next = (prev + 1) % items.length;
-        onIndexChange?.(next);
-        return next;
-      });
+      const next = (currentIndexRef.current + 1) % items.length;
+      currentIndexRef.current = next;
+      setCurrentIndex(next);
+      onIndexChange?.(next);
     }, interval * 1000);
 
     return () => clearInterval(timer);

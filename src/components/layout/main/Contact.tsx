@@ -3,29 +3,25 @@
 import { Button } from "@/components/ui/button";
 import { SOCIAL_LINKS } from "@/lib/config";
 import { trackEvent } from "@/lib/utils";
-import Image from "next/image";
 import Link from "next/link";
+import ImageWithLoader from "@/components/common/ImageWithLoader";
 
 interface ContactMeProps {
   className?: string;
   heading?: string;
   description?: string;
   buttonText?: string;
-  imageAlt?: string;
   showSocialLinks?: boolean;
   backgroundImage?: string;
-  image?: string;
 }
 
 const Contact = ({
   className = "",
-  heading = "Looking for an AI Engineer & Design Engineer?",
-  description = "I'm available for in-person or remote work.",
+  heading = "Looking for a Software Engineer?",
+  description = "I'm available for remote work.",
   buttonText = "Contact Me",
-  imageAlt = "Professional AI engineer and design engineer ready to collaborate on projects",
   showSocialLinks = false,
   backgroundImage = "/images/background.jpg",
-  image = "/images/contact-me.png",
 }: ContactMeProps) => {
   return (
     <section
@@ -100,12 +96,12 @@ const Contact = ({
         )}
       </div>
       <div className="flex-none">
-        <Image
-          alt={imageAlt}
-          src={image}
+        <ImageWithLoader
+          alt="Professional headshot of Alistair, an AI Engineer and Design Engineer"
+          src="/images/contact-me-nobg.png"
           width={400}
           height={400}
-          className="z-10 h-96 w-full rounded-2xl object-cover lg:aspect-square lg:h-auto lg:max-w-sm"
+          className="z-10 h-96 w-full object-contain lg:aspect-square lg:h-auto lg:max-w-sm"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
         />
       </div>

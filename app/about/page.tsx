@@ -69,14 +69,14 @@ export default async function AboutMePage() {
   const pageData = page.data as MDXPageData;
   const MDX = pageData.body;
   const title = pageData.title;
-  const defaultImage = "/images/horizontal-profile-about.jpg";
+  const defaultImage = "/images/about/about-me-desktop.jpg";
   const imageUrlDesktop =
     pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
   const imageUrlMobile =
     pageData.imageUrlMobile ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
-    "Professional headshot of Alistair, an AI Engineer and Full Stack Developer";
+    "Professional headshot of Alistair, an AI Engineer and Design Engineer";
 
   return (
     <>

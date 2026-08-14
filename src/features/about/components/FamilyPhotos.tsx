@@ -121,7 +121,7 @@ export default function FamilyPhotos() {
       </Dialog>
 
       <figcaption className="text-sm text-muted-foreground">
-        Placeholder photos — coming soon.
+        A few personal photos from Alistair.
       </figcaption>
     </figure>
   );

@@ -7,6 +7,7 @@ import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { PagePrefetcher } from "@/components/layout/PagePrefetcher";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -25,6 +26,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <NextProvider>
           <NuqsAdapter>
             <TooltipProvider>{children}</TooltipProvider>
+            <PagePrefetcher />
           </NuqsAdapter>
         </NextProvider>
         <Toaster />

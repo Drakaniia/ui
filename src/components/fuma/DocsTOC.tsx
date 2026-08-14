@@ -38,6 +38,13 @@ export interface TOCProps {
    * @defaultValue true
    */
   bannerEnabled?: boolean;
+
+  /**
+   * Image shown in the banner in the TOC
+   *
+   * @defaultValue "/images/twitter-image.jpg"
+   */
+  bannerImage?: string;
 }
 
 export function DocsTOC({
@@ -45,11 +52,13 @@ export function DocsTOC({
   footer,
   children,
   bannerEnabled = true,
+  bannerImage,
   ...props
 }: HTMLAttributes<HTMLDivElement> & {
   header?: ReactNode;
   footer?: ReactNode;
   bannerEnabled?: boolean;
+  bannerImage?: string;
 }) {
   const { toc } = usePageStyles();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -90,7 +99,7 @@ export function DocsTOC({
         {header}
         {children}
         {footer}
-        {bannerEnabled && <Banner />}
+        {bannerEnabled && <Banner image={bannerImage} />}
       </div>
     </motion.div>
   );

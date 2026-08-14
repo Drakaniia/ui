@@ -1,7 +1,11 @@
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import Link from "next/link";
 
-export default function Banner() {
+export default function Banner({
+  image = "/images/twitter-image.jpg",
+}: {
+  image?: string;
+}) {
   return (
     <Link
       href="/contact"
@@ -30,7 +34,7 @@ export default function Banner() {
           width={800}
           height={450}
           className="blur-0 object-cover w-full h-full"
-          src="/images/twitter-image.jpg"
+          src={image}
           sizes="(max-width: 768px) 100vw, 300px"
         />
       </div>

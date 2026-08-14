@@ -86,6 +86,9 @@ export default async function EducationPage() {
               toc={pageData.toc}
               prose={false}
               showDotsBackground={false}
+              tableOfContent={{
+                bannerImage: "/images/about/about-me-desktop.jpg",
+              }}
             >
               <DocsBody prose={false}>
                 <MDX code={MDX} components={{ ...getMDXComponents() }} />

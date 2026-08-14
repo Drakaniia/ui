@@ -239,7 +239,10 @@ export function DocsPage({
       </DocsPageBody>
       {slot(
         { enabled: tocEnabled, component: tocReplace },
-        <DocsTOC bannerEnabled={tocOptions.bannerEnabled}>
+        <DocsTOC
+          bannerEnabled={tocOptions.bannerEnabled}
+          bannerImage={tocOptions.bannerImage}
+        >
           {tocOptions.header}
           <h3 className="text-foreground inline-flex items-center gap-1.5 text-sm">
             <Text className="size-4" />

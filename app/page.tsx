@@ -31,14 +31,6 @@ export default function Home() {
       <TechStackSection />
       <Divider plain={true} />
       <Insights />
-      {/* <Divider plain={true}/> */}
-      {/* <Title title="What People Are Saying" /> */}
-      {/* <Divider plain={true}/> */}
-      {/* <TestimonialsSection /> */}
-      {/* <Divider plain={true}/> */}
-      {/* <Title title="FAQ" /> */}
-      {/* <Divider plain={true}/> */}
-      {/* <FaqSection /> */}
       <Divider short={true} />
       <Contact />
       <Divider short={true} borderBottom={false} />

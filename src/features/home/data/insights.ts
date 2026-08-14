@@ -17,12 +17,21 @@ type InsightsSeriesItem = {
   total_sessions: number;
 };
 
+/**
+ * `null` when the previous cycle is unavailable or was zero, since growth
+ * from zero has no meaningful percentage.
+ */
+type InsightsChanges = Record<keyof InsightsSummary, number | null>;
+
 export type InsightsResponse = {
   summary: InsightsSummary;
   series: InsightsSeriesItem[];
   startDate: ISODateString;
   endDate: ISODateString;
+  changes: InsightsChanges;
 };
+
+const WINDOW_DAYS = 30;
 
 // ── Placeholder seed data ───────────────────────────────────────────────
 // Used only when the site_view table is empty (migration not applied yet,
@@ -61,62 +70,144 @@ function seedResponse(): InsightsResponse {
     series,
     startDate: series[0]!.date,
     endDate: series[series.length - 1]!.date,
+    changes: {
+      unique_visitors: null,
+      total_sessions: null,
+      total_screen_views: null,
+      avg_session_duration: null,
+    },
+  };
+}
+
+// ── Percent change helpers ──────────────────────────────────────────────
+
+function getPercentChange(current: number, previous?: number): number | null {
+  if (previous === undefined || previous === 0) return null;
+  return ((current - previous) / previous) * 100;
+}
+
+function getChanges(
+  current: InsightsSummary,
+  previous: InsightsSummary | null,
+): InsightsChanges {
+  return {
+    unique_visitors: getPercentChange(
+      current.unique_visitors,
+      previous?.unique_visitors,
+    ),
+    total_sessions: getPercentChange(
+      current.total_sessions,
+      previous?.total_sessions,
+    ),
+    total_screen_views: getPercentChange(
+      current.total_screen_views,
+      previous?.total_screen_views,
+    ),
+    avg_session_duration: getPercentChange(
+      current.avg_session_duration,
+      previous?.avg_session_duration,
+    ),
+  };
+}
+
+// ── Query helpers ───────────────────────────────────────────────────────
+
+type RawDailyRow = {
+  date: string;
+  unique_ips: bigint;
+};
+
+type RawSummaryRow = {
+  total_views: bigint;
+  unique_ips: bigint;
+};
+
+type InsightsWindow = {
+  summary: InsightsSummary;
+  series: InsightsSeriesItem[];
+  startDate: ISODateString;
+  endDate: ISODateString;
+};
+
+/**
+ * Fetches insights for a bounded window `[startStr, endStr)`. Returns `null`
+ * when the window has no rows, since a start/end date can't be derived from
+ * an empty series.
+ *
+ * `avg_session_duration` is left at `0` — the site_view table records one
+ * view per IP per day and doesn't track session length yet.
+ */
+async function fetchWindow(
+  startStr: ISODateString,
+  endStr: ISODateString,
+): Promise<InsightsWindow | null> {
+  const dailyRows = await prisma.$queryRaw<RawDailyRow[]>`
+    SELECT
+      "date",
+      COUNT(DISTINCT "ipHash")::bigint AS unique_ips
+    FROM site_view
+    WHERE "date" >= ${startStr} AND "date" < ${endStr}
+    GROUP BY "date"
+    ORDER BY "date" ASC
+  `;
+
+  if (dailyRows.length === 0) return null;
+
+  const series: InsightsSeriesItem[] = dailyRows.map((row) => ({
+    date: row.date,
+    unique_visitors: Number(row.unique_ips),
+    // Sessions aren't tracked distinctly, so they're approximated as the
+    // number of unique visitors that day.
+    total_sessions: Number(row.unique_ips),
+  }));
+
+  const summaryRow = await prisma.$queryRaw<RawSummaryRow[]>`
+    SELECT
+      COUNT(*)::bigint AS total_views,
+      COUNT(DISTINCT "ipHash")::bigint AS unique_ips
+    FROM site_view
+    WHERE "date" >= ${startStr} AND "date" < ${endStr}
+  `;
+
+  return {
+    summary: {
+      unique_visitors: Number(summaryRow[0]?.unique_ips ?? 0),
+      total_sessions: Number(summaryRow[0]?.unique_ips ?? 0),
+      total_screen_views: Number(summaryRow[0]?.total_views ?? 0),
+      avg_session_duration: 0,
+    },
+    series,
+    startDate: series[0]!.date,
+    endDate: series[series.length - 1]!.date,
   };
 }
 
 export const getInsights = unstable_cache(
   async (): Promise<InsightsResponse> => {
     const now = new Date();
-    const thirtyDaysAgo = new Date(now);
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    const startStr = thirtyDaysAgo.toISOString().slice(0, 10);
+    const currentStart = new Date(now);
+    currentStart.setDate(currentStart.getDate() - WINDOW_DAYS);
+    const currentStartStr = currentStart.toISOString().slice(0, 10);
+
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const tomorrowStr = tomorrow.toISOString().slice(0, 10);
+
+    // The cycle immediately before the current one ends exactly where the
+    // current one starts.
+    const previousStart = new Date(currentStart);
+    previousStart.setDate(previousStart.getDate() - WINDOW_DAYS);
+    const previousStartStr = previousStart.toISOString().slice(0, 10);
 
     try {
-      const dailyRows = await prisma.$queryRaw<
-        Array<{
-          date: string;
-          total_views: bigint;
-          unique_ips: bigint;
-        }>
-      >`
-        SELECT
-          "date",
-          COUNT(*)::bigint AS total_views,
-          COUNT(DISTINCT "ipHash")::bigint AS unique_ips
-        FROM site_view
-        WHERE "date" >= ${startStr}
-        GROUP BY "date"
-        ORDER BY "date" ASC
-      `;
+      const current = await fetchWindow(currentStartStr, tomorrowStr);
+      if (current === null) return seedResponse();
 
-      if (dailyRows.length === 0) return seedResponse();
-
-      const series: InsightsSeriesItem[] = dailyRows.map((row) => ({
-        date: row.date,
-        unique_visitors: Number(row.unique_ips),
-        total_sessions: Number(row.unique_ips),
-      }));
-
-      const summaryRow = await prisma.$queryRaw<
-        Array<{ total_views: bigint; unique_ips: bigint }>
-      >`
-        SELECT
-          COUNT(*)::bigint AS total_views,
-          COUNT(DISTINCT "ipHash")::bigint AS unique_ips
-        FROM site_view
-        WHERE "date" >= ${startStr}
-      `;
+      const previous = await fetchWindow(previousStartStr, currentStartStr);
 
       return {
-        summary: {
-          unique_visitors: Number(summaryRow[0]?.unique_ips ?? 0),
-          total_sessions: Number(summaryRow[0]?.unique_ips ?? 0),
-          total_screen_views: Number(summaryRow[0]?.total_views ?? 0),
-          avg_session_duration: 0,
-        },
-        series,
-        startDate: series[0]!.date,
-        endDate: series[series.length - 1]!.date,
+        ...current,
+        changes: getChanges(current.summary, previous?.summary ?? null),
       };
     } catch {
       return seedResponse();

@@ -1,0 +1,23 @@
+@utility screen-line-top {
+  @apply relative;
+  &::before {
+    content: "";
+    @apply absolute top-0 left-[-100vw] -z-1 h-px w-[200vw] bg-edge;
+  }
+}
+
+@utility screen-line-bottom {
+  @apply relative;
+  &::after {
+    content: "";
+    @apply absolute bottom-0 left-[-100vw] -z-1 h-px w-[200vw] bg-edge;
+  }
+}
+
+@utility step {
+  counter-increment: step;
+  &::before {
+    @apply absolute inline-flex size-8 items-center justify-center rounded-full border bg-background shadow-sm text-center text-sm font-medium text-foreground -ml-11.5 md:size-8;
+    content: counter(step);
+  }
+}

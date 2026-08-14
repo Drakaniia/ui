@@ -1,0 +1,49 @@
+/* README block renders flush on the page like GitHub — neutralize the
+   package's hardcoded panel background so it blends with the site.
+   NOTE: must stay unlayered (outside @layer) because github-markdown.css
+   is imported unlayered and unlayered rules beat layered ones. */
+.markdown-body {
+  background-color: transparent;
+}
+
+@property --top-mask-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --bottom-mask-height {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 80px;
+}
+
+@utility scroll-fade-y {
+  --mask-height: 64px;
+  --scroll-buffer: 2rem;
+
+  /* Set up the mask layers */
+  mask-image:
+    linear-gradient(to top, transparent, var(--foreground) 90%),
+    linear-gradient(to bottom, transparent 0%, var(--foreground) 100%),
+    linear-gradient(var(--background), var(--background));
+
+  mask-size:
+    100% var(--top-mask-height),
+    100% var(--bottom-mask-height),
+    100% 100%;
+  mask-repeat: no-repeat, no-repeat, no-repeat;
+  mask-position:
+    0 0,
+    0 100%,
+    0 0;
+  /* Exclude the gradient areas from the solid mask */
+  mask-composite: exclude;
+
+  animation-name: show-top-mask, hide-bottom-mask;
+  animation-timeline: scroll(self), scroll(self);
+  animation-range:
+    0 var(--scroll-buffer),
+    calc(100% - var(--scroll-buffer)) 100%;
+  animation-fill-mode: both;
+}

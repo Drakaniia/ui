@@ -1,0 +1,251 @@
+:root {
+  /* white */
+  --background: oklch(1 0 0);
+
+  /* zinc-950 */
+  --foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-950 */
+  --primary: oklch(0.141 0.005 285.823);
+
+  /* zinc-50 */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* zinc-100 */
+  --secondary: oklch(0.967 0.001 286.375);
+
+  /* zinc-950 */
+  --secondary-foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-100 */
+  --muted: oklch(0.967 0.001 286.375);
+
+  /* zinc-500 */
+  --muted-foreground: oklch(0.552 0.016 285.938);
+
+  /* white */
+  --card: oklch(1 0 0);
+
+  /* zinc-950 */
+  --card-foreground: oklch(0.141 0.005 285.823);
+
+  /* white */
+  --popover: oklch(1 0 0);
+
+  /* zinc-950 */
+  --popover-foreground: oklch(0.141 0.005 285.823);
+
+  --popover-border: color-mix(in oklab, var(--color-black) 15%, transparent);
+
+  /* zinc-100 */
+  --accent: oklch(0.967 0.001 286.375);
+
+  --accent2: color-mix(in oklab, var(--accent) 50%, transparent);
+
+  /* zinc-900 */
+  --accent-foreground: oklch(0.21 0.006 285.885);
+
+  /* zinc-200 */
+  --border: oklch(0.92 0.004 286.32);
+
+  /* foreground-tinted so edge lines stay visible on white; the old border-mix washed out to ~L0.95 in light mode */
+  --edge: color-mix(in oklab, var(--foreground) 12%, var(--background));
+
+  /* zinc-200 */
+  --input: oklch(0.92 0.004 286.32);
+
+  /* zinc-400 */
+  --ring: oklch(0.705 0.015 286.067);
+
+  --info: oklch(0.67 0.17 244.98);
+
+  /* green-500 */
+  --success: oklch(0.723 0.219 149.579);
+
+  /* red-600 */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* blue-700 */
+  --link: oklch(0.488 0.243 264.376);
+
+  /* zinc-50 */
+  --code: oklch(0.985 0 0);
+
+  /* zinc-950 */
+  --code-foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-400 */
+  --code-number: oklch(0.705 0.015 286.067);
+
+  /* zinc-100 */
+  --code-highlight: oklch(0.967 0.001 286.375);
+
+  /* zinc-950 */
+  --selection: oklch(0.141 0.005 285.823);
+
+  /* zinc-50 */
+  --selection-foreground: oklch(0.985 0 0);
+
+  --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.25);
+
+  /* Theme toggle effect easing (View Transitions) */
+  --expo-out: linear(
+    0 0%,
+    0.1684 2.66%,
+    0.3165 5.49%,
+    0.446 8.52%,
+    0.5581 11.78%,
+    0.6535 15.29%,
+    0.7341 19.11%,
+    0.8011 23.3%,
+    0.8557 27.93%,
+    0.8962 32.68%,
+    0.9283 38.01%,
+    0.9529 44.08%,
+    0.9711 51.14%,
+    0.9833 59.06%,
+    0.9915 68.74%,
+    1 100%
+  );
+
+  --header-height: 3.5rem;
+
+  /* Custom colors */
+  /* blue #0072e4 */
+  --highlight-blue: oklch(0.55 0.19 250);
+  /* yellow/gold #c78f00 */
+  --highlight-yellow: oklch(0.65 0.15 75);
+  /* gray #6b6b6b */
+  --highlight-gray: oklch(0.48 0 0);
+  /* red #c70000 */
+  --highlight-red: oklch(0.52 0.23 25);
+
+  /* Chart colors */
+  --chart-background: transparent;
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-label: var(--muted-foreground);
+  --chart-line-primary: var(--foreground);
+  --chart-line-secondary: var(--muted-foreground);
+  --chart-crosshair: var(--border);
+  --chart-grid: var(--edge);
+  --chart-indicator-color: var(--foreground);
+  --chart-indicator-secondary-color: var(--muted-foreground);
+  --chart-marker-background: var(--popover);
+  --chart-marker-border: var(--border);
+  --chart-marker-foreground: var(--foreground);
+  --chart-marker-badge-background: var(--muted);
+  --chart-marker-badge-foreground: var(--muted-foreground);
+  --chart-segment-background: var(--muted);
+  --chart-segment-line: var(--border);
+}
+
+.dark {
+  /* #101f22 - deep teal-black */
+  --background: #101f22;
+
+  /* zinc-50 */
+  --foreground: oklch(0.985 0 0);
+
+  /* zinc-50 */
+  --primary: oklch(0.985 0 0);
+
+  /* zinc-950 */
+  --primary-foreground: oklch(0.141 0.005 285.823);
+
+  /* zinc-800 */
+  --secondary: oklch(0.274 0.006 286.033);
+
+  /* zinc-50 */
+  --secondary-foreground: oklch(0.985 0 0);
+
+  /* zinc-800 */
+  --muted: oklch(0.274 0.006 286.033);
+
+  /* zinc-400 */
+  --muted-foreground: oklch(0.705 0.015 286.067);
+
+  /* #1a2127 - accent */
+  --card: #1a2127;
+
+  /* zinc-50 */
+  --card-foreground: oklch(0.985 0 0);
+
+  /* #1a2127 - accent */
+  --popover: #1a2127;
+
+  /* zinc-50 */
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* zinc-700 */
+  --popover-border: oklch(0.37 0.013 285.805);
+
+  /* #1a2127 - dark blue-gray accent */
+  --accent: #1a2127;
+
+  --accent2: color-mix(in oklab, var(--accent) 20%, transparent);
+
+  /* zinc-50 */
+  --accent-foreground: oklch(0.985 0 0);
+
+  /* zinc-600 — lightened for visibility on dark bg */
+  --border: oklch(0.442 0.017 285.786);
+
+  --edge: color-mix(in oklab, var(--foreground) 10%, var(--background));
+
+  /* zinc-800 */
+  --input: oklch(0.274 0.006 286.033);
+
+  /* zinc-500 */
+  --ring: oklch(0.552 0.016 285.938);
+
+  /* green-500 */
+  --success: oklch(0.723 0.219 149.579);
+
+  /* red-700 */
+  --destructive: oklch(0.505 0.213 27.518);
+
+  /* blue-500 */
+  --link: oklch(0.623 0.214 259.815);
+
+  /* #1a2127 - accent */
+  --code: #1a2127;
+
+  /* zinc-50 */
+  --code-foreground: oklch(0.985 0 0);
+
+  /* zinc-500 */
+  --code-number: oklch(0.552 0.016 285.938);
+
+  /* zinc-800 */
+  --code-highlight: oklch(0.274 0.006 286.033);
+
+  /* zinc-50 */
+  --selection: oklch(0.985 0 0);
+
+  /* zinc-950 */
+  --selection-foreground: oklch(0.141 0.005 285.823);
+
+  --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
+
+  --header-height: 3.5rem;
+
+  /* Chart colors - dark */
+  --chart-background: transparent;
+  --chart-foreground: var(--foreground);
+  --chart-foreground-muted: var(--muted-foreground);
+  --chart-label: var(--muted-foreground);
+  --chart-line-primary: var(--foreground);
+  --chart-line-secondary: var(--muted-foreground);
+  --chart-crosshair: var(--border);
+  --chart-grid: var(--edge);
+  --chart-indicator-color: var(--foreground);
+  --chart-indicator-secondary-color: var(--muted-foreground);
+  --chart-marker-background: var(--popover);
+  --chart-marker-border: var(--border);
+  --chart-marker-foreground: var(--foreground);
+  --chart-marker-badge-background: var(--muted);
+  --chart-marker-badge-foreground: var(--muted-foreground);
+  --chart-segment-background: var(--muted);
+  --chart-segment-line: var(--border);
+}

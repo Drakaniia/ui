@@ -1,9 +1,14 @@
 import { CalendarIcon, ClockIcon, UserIcon } from "@/components/common/Icons";
+import { formatDate } from "@/lib/utils";
 
 interface PositionMetaProps {
   employmentType: string;
   employmentPeriod: string;
   employmentDuration: string;
+  /** Single issue date for certifications — replaces the period/duration pair. */
+  issuedDate?: string;
+  instructor?: string;
+  totalHours?: string | number;
 }
 
 /**
@@ -49,21 +54,49 @@ export default function PositionMeta({
   employmentType,
   employmentPeriod,
   employmentDuration,
+  issuedDate,
+  instructor,
+  totalHours,
 }: PositionMetaProps) {
-  const metaItems = [
+  const metaItems: { icon: React.ReactNode; value: string }[] = [
     {
       icon: <UserIcon className="size-4" />,
       value: employmentType,
     },
-    {
-      icon: <CalendarIcon className="size-4" />,
-      value: formatEmploymentPeriod(employmentPeriod),
-    },
-    {
-      icon: <ClockIcon className="size-4" />,
-      value: employmentDuration,
-    },
   ];
+
+  if (issuedDate) {
+    // Certifications: show the issue date plus optional instructor/hours.
+    metaItems.push({
+      icon: <CalendarIcon className="size-4" />,
+      value: `Issued: ${formatDate(issuedDate, "MMMM dd, yyyy")}`,
+    });
+
+    if (instructor) {
+      metaItems.push({
+        icon: <UserIcon className="size-4" />,
+        value: `Instructor: ${instructor}`,
+      });
+    }
+
+    if (totalHours) {
+      metaItems.push({
+        icon: <ClockIcon className="size-4" />,
+        value: `${totalHours} hours`,
+      });
+    }
+  } else {
+    metaItems.push(
+      {
+        icon: <CalendarIcon className="size-4" />,
+        value: formatEmploymentPeriod(employmentPeriod),
+      },
+      {
+        icon: <ClockIcon className="size-4" />,
+        value: employmentDuration,
+      },
+    );
+  }
 
   return (
     <div className="mx-auto flex w-full flex-col divide-y divide-black/10 dark:divide-white/10 divide-dashed border border-black/10 dark:border-white/10 border-dashed text-center md:mx-0 md:flex-row md:divide-x md:divide-y-0 md:text-left">

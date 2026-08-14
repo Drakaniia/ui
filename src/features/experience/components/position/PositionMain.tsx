@@ -10,6 +10,10 @@ interface PositionMainProps {
   employmentDuration?: string;
   fromDate?: string;
   toDate?: string;
+  /** Single issue date for certifications — replaces the period/duration pair. */
+  issuedDate?: string;
+  instructor?: string;
+  totalHours?: string | number;
   description: string;
   skills: string[];
   icon: string;
@@ -22,19 +26,27 @@ export default function PositionMain({
   employmentDuration,
   fromDate,
   toDate,
+  issuedDate,
+  instructor,
+  totalHours,
   description,
   skills,
   icon,
   title,
 }: PositionMainProps) {
+  // Certifications have a single issue date instead of a period/duration pair.
+  const isIssuedDate = Boolean(issuedDate);
+
   // Calculate period and duration from ISO dates if provided
-  const period =
-    fromDate && toDate
+  const period = isIssuedDate
+    ? ""
+    : fromDate && toDate
       ? `${formatDate(fromDate, "MM/yyyy")} - ${toDate.toLowerCase() === "present" ? "Present" : formatDate(toDate, "MM/yyyy")}`
       : employmentPeriod || "";
 
-  const duration =
-    fromDate && toDate
+  const duration = isIssuedDate
+    ? ""
+    : fromDate && toDate
       ? calculateDuration(fromDate, toDate)
       : employmentDuration || "";
 
@@ -45,6 +57,9 @@ export default function PositionMain({
         employmentType={employmentType}
         employmentPeriod={period}
         employmentDuration={duration}
+        issuedDate={issuedDate}
+        instructor={instructor}
+        totalHours={totalHours}
       />
       <PositionDescription
         description={description}

@@ -9,10 +9,24 @@ export type CompanyPosition = {
   employmentType: string;
   skills: string[];
   description: string;
+  /** Single issue date for certifications — replaces the period/duration pair. */
+  issuedDate?: string;
+  instructor?: string;
+  totalHours?: string;
+  /** Company website — used as the verify link for certifications. */
+  companyWebsite?: string;
 };
 
 const getProp = (props: string, name: string): string =>
   new RegExp(`${name}="([^"]*)"`).exec(props)?.[1] ?? "";
+
+/**
+ * Reads a prop that may be written either as a quoted string (`name="x"`) or
+ * as a JSX expression (`name={x}`), e.g. `totalHours={70}`.
+ */
+const getPropOrExpr = (props: string, name: string): string =>
+  new RegExp(`${name}=\\{([^}]*)\\}`).exec(props)?.[1]?.trim() ??
+  getProp(props, name);
 
 /**
  * Parses the structured <CompanyMain /> + <PositionMain /> components out of a
@@ -28,6 +42,7 @@ export function parseCompanyPositions(mdx: string): CompanyPosition[] {
 
   for (const block of blocks) {
     const companyName = getProp(block, "companyName") || "Unknown";
+    const companyWebsite = getProp(block, "companyWebsite") || undefined;
     const positionProps = /<PositionMain\b([\s\S]*?)\/>/.exec(block)?.[1];
     if (!positionProps) continue;
 
@@ -36,6 +51,9 @@ export function parseCompanyPositions(mdx: string): CompanyPosition[] {
     const toDate = getProp(positionProps, "toDate");
     const employmentType = getProp(positionProps, "employmentType");
     const employmentPeriod = getProp(positionProps, "employmentPeriod");
+    const issuedDate = getProp(positionProps, "issuedDate") || undefined;
+    const instructor = getProp(positionProps, "instructor") || undefined;
+    const totalHours = getPropOrExpr(positionProps, "totalHours") || undefined;
 
     const skillsRaw =
       /skills=\{\[([\s\S]*?)\]\}/.exec(positionProps)?.[1] ?? "";
@@ -48,8 +66,9 @@ export function parseCompanyPositions(mdx: string): CompanyPosition[] {
       getProp(positionProps, "description");
 
     // formatDate parses date-only strings as local time, avoiding UTC shifts
-    const period =
-      fromDate && toDate
+    const period = issuedDate
+      ? ""
+      : fromDate && toDate
         ? `${formatDate(fromDate, "MMM, yyyy")} - ${formatDate(
             toDate,
             "MMM, yyyy",
@@ -63,6 +82,10 @@ export function parseCompanyPositions(mdx: string): CompanyPosition[] {
       employmentType,
       skills,
       description,
+      issuedDate,
+      instructor,
+      totalHours,
+      companyWebsite,
     });
   }
 
@@ -81,12 +104,30 @@ export function formatCompanyPositions(
 ): string {
   return positions
     .map(
-      ({ title, companyName, period, employmentType, skills, description }) =>
+      ({
+        title,
+        companyName,
+        period,
+        employmentType,
+        skills,
+        description,
+        issuedDate,
+        instructor,
+        totalHours,
+        companyWebsite,
+      }) =>
         [
           `${headingLevel} ${title} | ${companyName}`,
-          period ? `Duration: ${period}` : "",
+          issuedDate
+            ? `Issued: ${formatDate(issuedDate, "MMMM dd, yyyy")}`
+            : period
+              ? `Duration: ${period}`
+              : "",
           employmentType ? `Type: ${employmentType}` : "",
+          instructor ? `Instructor: ${instructor}` : "",
+          totalHours ? `Total Hours: ${totalHours}` : "",
           skills.length ? `Skills: ${skills.join(", ")}` : "",
+          issuedDate && companyWebsite ? `Verify: ${companyWebsite}` : "",
           description,
         ]
           .filter(Boolean)

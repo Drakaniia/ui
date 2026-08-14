@@ -7,7 +7,7 @@ export default function FeaturedAppsSection() {
   const featuredApps = GET_FEATURED_APPS();
 
   return (
-    <Section gridId="featured-apps">
+    <Section gridId="featured-apps" id="featured-apps">
       <FeaturedAppsLazy apps={featuredApps} />
     </Section>
   );

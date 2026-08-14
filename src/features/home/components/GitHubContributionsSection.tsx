@@ -25,7 +25,7 @@ async function GitHubContributionsContent() {
 
 export function GitHubContributionsSection() {
   return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-8">
+    <section id="github" className="mx-auto w-full max-w-5xl px-4 py-8">
       <h2 className="mb-6 text-2xl font-semibold tracking-tight">
         GitHub Activity
       </h2>

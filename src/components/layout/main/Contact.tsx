@@ -27,6 +27,7 @@ const Contact = ({
 }: ContactMeProps) => {
   return (
     <section
+      id="contact"
       // Decorative full-bleed background rendered as a CSS background so it
       // never participates in layout (no CLS) and never competes for LCP.
       // Previously a lazy next/image `fill` image here scored CLS 0.76 and

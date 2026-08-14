@@ -3,16 +3,16 @@ import HeroSection from "@/features/home/components/HeroSection";
 import Title from "@/components/layout/main/Title";
 import Contact from "@/components/layout/main/Contact";
 import FeaturedAppsSection from "@/features/home/components/FeaturedAppsSection";
-// import { TestimonialsSection } from "@/features/home/components/TestimonialsSection";
-// import { FaqSection } from "@/features/home/components/FaqSection";
 import LatestBlogPostsSection from "@/features/home/components/LatestBlogPostsSection";
 import { TechStackSection } from "@/features/home/components/TechStackSection";
 import { Insights } from "@/features/home/components/InsightsSection";
 import { GitHubContributionsSection } from "@/features/home/components/GitHubContributionsSection";
+import { HomeLineNav } from "@/features/home/components/HomeLineNav";
 
 export default function Home() {
   return (
     <>
+      <HomeLineNav />
       <Divider short={true} />
       <HeroSection />
       <Divider plain={true} />

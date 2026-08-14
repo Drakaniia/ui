@@ -20,7 +20,7 @@ export default function LatestBlogPostsSection() {
     .slice(0, 3);
 
   return (
-    <Section gridId="latest-blog-posts">
+    <Section gridId="latest-blog-posts" id="blog">
       <LatestBlogPostsLazy posts={latestPosts.map(withoutBody)} />
     </Section>
   );

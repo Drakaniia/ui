@@ -99,7 +99,10 @@ export default async function EducationPage() {
         lastModified={pageData.lastModified ?? new Date().toISOString()}
       />
       <Divider short={true} />
-      <Contact />
+      <Contact
+        image="/images/about/about-me-desktop.jpg"
+        imageAlt="Professional headshot of Alistair, an AI Engineer and Design Engineer"
+      />
       <Divider short={true} borderBottom={false} />
     </>
   );

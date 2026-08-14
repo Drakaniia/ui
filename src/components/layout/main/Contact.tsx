@@ -14,6 +14,7 @@ interface ContactMeProps {
   imageAlt?: string;
   showSocialLinks?: boolean;
   backgroundImage?: string;
+  image?: string;
 }
 
 const Contact = ({
@@ -24,6 +25,7 @@ const Contact = ({
   imageAlt = "Professional AI engineer and design engineer ready to collaborate on projects",
   showSocialLinks = false,
   backgroundImage = "/images/background.jpg",
+  image = "/images/contact-me.png",
 }: ContactMeProps) => {
   return (
     <section
@@ -100,7 +102,7 @@ const Contact = ({
       <div className="flex-none">
         <Image
           alt={imageAlt}
-          src="/images/contact-me.png"
+          src={image}
           width={400}
           height={400}
           className="z-10 h-96 w-full rounded-2xl object-cover lg:aspect-square lg:h-auto lg:max-w-sm"

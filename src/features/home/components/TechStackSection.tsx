@@ -16,7 +16,7 @@ export function TechStackSection() {
         className="absolute inset-0 flex justify-center pointer-events-none"
         aria-hidden
       >
-        <div className="w-full max-w-2xl border-l border-r border-edge bg-[#1a2127]" />
+        <div className="w-full max-w-2xl border-l border-r border-edge bg-accent" />
       </div>
 
       {/* Layer 2 (content): full-width border-b horizontals, centered content */}

@@ -37,7 +37,7 @@ export default function TechStackContent({
                 {/* Category label — left column */}
                 <div className="flex items-center gap-2">
                   <span
-                    className="font-mono text-xs tabular-nums text-white/70 select-none"
+                    className="font-mono text-xs tabular-nums text-muted-foreground/70 select-none"
                     aria-hidden
                   >
                     {(index + 1).toString().padStart(2, "0")}

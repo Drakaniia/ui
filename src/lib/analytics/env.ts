@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 const envSchema = z.object({
-  RESEND_API_KEY: z.string().min(1, "RESEND_API_KEY is required"),
+  BREVO_API_KEY: z.string().min(1, "BREVO_API_KEY is required"),
   CONTACT_EMAIL: z.string().email().optional(),
   NEXT_PUBLIC_POSTHOG_KEY: z.string().optional(),
   NEXT_PUBLIC_POSTHOG_HOST: z.string().url().optional(),

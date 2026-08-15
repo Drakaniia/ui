@@ -54,7 +54,7 @@ describe("sendCommentNotificationEmails", () => {
     expect(sentEmails).toHaveLength(1);
     const email = sentEmails[0]!;
     expect(email.to).toBe("admin@example.com");
-    expect(email.from).toContain("@drakaniia.com");
+    expect(email.from).toContain("alistairybaez574@gmail.com");
     expect(email.subject).toBe('New comment on "My Post"');
     expect(email.html).toContain("Great article!");
     expect(email.html).toContain("https://drakaniia.com/blog/post/my-post");
@@ -113,7 +113,7 @@ describe("sendCommentNotificationEmails", () => {
     expect(adminNotification!.html).toContain("Bob");
 
     expect(replyNotification).toBeDefined();
-    expect(replyNotification!.from).toContain("@drakaniia.com");
+    expect(replyNotification!.from).toContain("alistairybaez574@gmail.com");
     expect(replyNotification!.subject).toBe(
       'New reply to your comment on "My Post"',
     );

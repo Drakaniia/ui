@@ -52,18 +52,6 @@ export function ContactForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        // Handle specific Resend API domain verification error
-        if (
-          data.name === "validation_error" &&
-          typeof data.message === "string" &&
-          data.message.includes("domain is not verified")
-        ) {
-          toast.error(
-            "Email service is temporarily unavailable. Please try again later or contact us directly.",
-          );
-          return;
-        }
-
         throw new Error(data.error || "Something went wrong");
       }
 

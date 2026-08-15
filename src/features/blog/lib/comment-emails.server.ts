@@ -1,6 +1,10 @@
 import { escape } from "html-escaper";
 
-const COMMENT_NOTIFICATION_FROM = "Portfolio Blog <contact@drakaniia.com>";
+// Sender must match an email verified in the Brevo dashboard (single-sender
+// verification — no custom domain required). Override via EMAIL_FROM if you
+// later verify a different address.
+const COMMENT_NOTIFICATION_FROM =
+  process.env.EMAIL_FROM ?? "Portfolio Blog <alistairybaez574@gmail.com>";
 
 export type CommentEmailPayload = {
   from: string;

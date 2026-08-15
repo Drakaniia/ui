@@ -1,6 +1,6 @@
 import { auth } from "@/lib/auth";
+import { getBrevoClient, MissingBrevoApiKeyError } from "@/lib/brevo";
 import { prisma } from "@/lib/prisma";
-import { getResendClient, MissingResendApiKeyError } from "@/lib/resend";
 import { getBaseUrl } from "@/lib/utils";
 import { sendCommentNotificationEmails } from "@/features/blog/lib/comment-emails.server";
 import { getBlogPosts } from "@/features/blog/lib/blog.server";
@@ -149,16 +149,16 @@ export async function POST(req: Request) {
           id: session.user.id,
           name: session.user.name,
         },
-        emailClient: getResendClient(),
+        emailClient: getBrevoClient(),
         parentAuthor,
         postSlug: slug,
         postTitle: post?.title ?? slug,
         postUrl: getBaseUrl(`blog/post/${slug}`),
       });
     } catch (error) {
-      if (error instanceof MissingResendApiKeyError) {
+      if (error instanceof MissingBrevoApiKeyError) {
         console.info(
-          "Skipping comment notification email: RESEND_API_KEY is not set",
+          "Skipping comment notification email: BREVO_API_KEY is not set",
         );
       } else {
         console.error("Failed to send comment notification email:", error);

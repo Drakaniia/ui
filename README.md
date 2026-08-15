@@ -141,7 +141,7 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 1. Push this repo to GitHub.
 2. In the Vercel dashboard, **Add New** → **Project** → import the repo.
 3. Vercel auto-detects Next.js — `vercel.json` sets the install/build commands (`bun install` / `bun run build`), which run `prisma generate && prisma migrate deploy && next build` via the `build` script.
-4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `NEXT_PUBLIC_BASE_URL`).
+4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `BREVO_API_KEY`, `FORMSPREE_FORM_ID`, `NEXT_PUBLIC_BASE_URL`).
 5. Click **Deploy** — Vercel builds and deploys.
 
 ### Database

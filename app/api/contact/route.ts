@@ -1,5 +1,4 @@
 import { contactFormSchema } from "@/features/contact/lib/validations";
-import { getResendClient, MissingResendApiKeyError } from "@/lib/resend";
 import { getIdentifier, rateLimit } from "@/lib/utils";
 import { escape } from "html-escaper";
 import { NextResponse } from "next/server";
@@ -9,6 +8,8 @@ const limiter = rateLimit({
   interval: 60 * 1000, // 1 minute
   uniqueTokenPerInterval: 500,
 });
+
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/";
 
 export async function POST(request: Request) {
   try {
@@ -42,45 +43,53 @@ export async function POST(request: Request) {
     const sanitizedEmail = escape(email);
     const sanitizedMessage = escape(message);
 
-    const { data, error } = await getResendClient().emails.send({
-      from: "Portfolio Contact <contact@drakaniia.com>",
-      to: process.env.CONTACT_EMAIL || "alistairybaez574@gmail.com",
-      subject: `New Contact Form Submission from ${sanitizedName}`,
-      replyTo: email,
-      html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${sanitizedName}</p>
-        <p><strong>Email:</strong> ${sanitizedEmail}</p>
-        <p><strong>Message:</strong></p>
-        <p style="white-space: pre-wrap;">${sanitizedMessage}</p>
-      `,
+    const formId = process.env.FORMSPREE_FORM_ID;
+    if (!formId) {
+      return NextResponse.json(
+        { error: "Contact form is not configured. Please try again later." },
+        { status: 503 },
+      );
+    }
+
+    // Forward the submission to Formspree, which emails it to the inbox
+    // confirmed on the form (alistairybaez574@gmail.com). No sending domain
+    // is required — Formspree handles delivery.
+    const response = await fetch(`${FORMSPREE_ENDPOINT}${formId}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: sanitizedName,
+        email: sanitizedEmail,
+        message: sanitizedMessage,
+        _subject: `New Contact Form Submission from ${sanitizedName}`,
+      }),
     });
 
-    if (error) {
-      console.error("Failed to send contact email:", error.message);
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok || data.ok !== true) {
+      const formspreeError = Array.isArray(data.errors)
+        ? data.errors[0]?.message
+        : undefined;
+      console.error(
+        "Failed to forward contact email:",
+        formspreeError ?? response.statusText,
+      );
       return NextResponse.json(
-        {
-          error: "Failed to send email. Please try again later.",
-        },
+        { error: "Failed to send email. Please try again later." },
         { status: 500 },
       );
     }
 
     return NextResponse.json({
       success: true,
-      message: "Email sent successfully",
-      data,
+      message: "Message sent successfully",
     });
   } catch (error) {
-    if (error instanceof MissingResendApiKeyError) {
-      return NextResponse.json(
-        {
-          error: "Contact email is not configured. Please try again later.",
-        },
-        { status: 503 },
-      );
-    }
-
+    console.error("Contact form error:", error);
     return NextResponse.json(
       {
         error: "An unexpected error occurred. Please try again later.",

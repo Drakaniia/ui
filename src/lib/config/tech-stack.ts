@@ -9,12 +9,6 @@ export const TECH_STACK: TechStackType[] = [
     categories: ["Language"],
   },
   {
-    key: "js",
-    title: "JavaScript",
-    href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    categories: ["Language"],
-  },
-  {
     key: "java",
     title: "Java",
     href: "https://www.java.com/",
@@ -24,6 +18,18 @@ export const TECH_STACK: TechStackType[] = [
     key: "Kotlin",
     title: "Kotlin",
     href: "https://kotlinlang.org/",
+    categories: ["Language"],
+  },
+  {
+    key: "swift",
+    title: "Swift",
+    href: "https://www.swift.org/",
+    categories: ["Language"],
+  },
+  {
+    key: "csharp",
+    title: "C#",
+    href: "https://learn.microsoft.com/en-us/dotnet/csharp/",
     categories: ["Language"],
   },
   {

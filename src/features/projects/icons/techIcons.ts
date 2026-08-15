@@ -28,7 +28,8 @@ const TECH_TO_SLUG: Record<string, string> = {
   vue: "vuedotjs", // simpleicons names it "vuedotjs", not "vue" — prevents CDN 404s
   nuxt: "nuxtdotjs",
   esp32: "espressif", // no ESP32 slug on simpleicons; Espressif is the maker
-  "c++": "cplusplus", // normalize("C++") keeps the pluses — invalid CDN path
+  "c++": "cplusplus", // normalize("C++") keeps the pluses — invalid icon path
+  "c#": "csharp", // normalize("C#") keeps the hash — invalid icon path
   "node.js": "nodedotjs", // normalize("Node.js") keeps the dot — invalid CDN path
   cli: "terminal", // custom terminal glyph — CLI/TUI aren't brands on simpleicons
   tui: "terminal", // same glyph: a TUI is a terminal UI
@@ -45,10 +46,11 @@ const toSimpleIconSlug = (tech: string): string => {
 export type TechIconComponent = FC<Omit<SimpleIconProps, "slug">>;
 
 /**
- * Returns a component that renders the tech icon via simpleicons.org CDN.
+ * Returns a component that renders the tech icon from the self-hosted
+ * copy in /public/icons (vendored from simple-icons).
  *
  * @param tech - The technology name (e.g., "React", "Next.js", "TypeScript")
- * @returns A React component rendering a CDN-fetched brand icon
+ * @returns A React component rendering the brand icon
  */
 export function getTechIcon(tech: string): TechIconComponent {
   const slug = toSimpleIconSlug(tech);

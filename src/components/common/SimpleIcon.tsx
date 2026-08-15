@@ -14,12 +14,15 @@ export type SimpleIconProps = ImgHTMLAttributes<HTMLImageElement> & {
  * same treatment GitHub/Vercel/Next.js get on dark surfaces everywhere.
  */
 const DARK_INVERT_SLUGS = new Set([
+  "amazonwebservices",
+  "circleci",
   "cursor",
   "expo",
   "github",
   "nextdotjs",
   "posthog",
   "radixui",
+  "render",
   "shadcnui",
   "vercel",
 ]);
@@ -29,9 +32,10 @@ const DARK_INVERT_SLUGS = new Set([
  * Stale grey by default; full brand color on hover.
  * Falls back gracefully: hides the image if the file is missing.
  *
- * Icons are vendored from simple-icons (some replaced by local monograms,
- * e.g. Adobe/OpenAI, which simple-icons no longer ships). Serving them
- * same-origin avoids third-party requests, TLS failures and console 404s.
+ * Icons are vendored from simple-icons; a few brands simple-icons doesn't
+ * ship (OpenAI, Pinecone, OpenPanel, CLI/TUI) use custom local glyphs in
+ * the same format. Serving them same-origin avoids third-party requests,
+ * TLS failures and console 404s.
  *
  * @example
  * <SimpleIcon slug="vue" size="1.25rem" />

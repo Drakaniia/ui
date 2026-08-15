@@ -92,7 +92,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Blog",
-    title: truncate("Blog | AI Engineering Insights | Alistair"),
+    title: truncate("Blog | AI Engineering Insights"),
     description: truncate(
       "Thoughts on exploring new technologies and turning ideas into reality through code.",
     ),
@@ -100,7 +100,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Projects",
-    title: truncate("Projects | High-Quality Web & Mobile Apps | Alistair"),
+    title: truncate("Projects | High-Quality Web & Mobile Apps"),
     description: truncate(
       "Showcasing applications built with Next.js, React, TypeScript and modern front-end technologies.",
     ),
@@ -116,7 +116,7 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Privacy",
-    title: truncate("Privacy Policy | Alistair"),
+    title: truncate("Privacy Policy"),
     description: truncate(
       "Privacy policy for drakaniia.com. Learn how your data is collected, used, and protected when visiting this site.",
     ),

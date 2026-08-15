@@ -22,8 +22,8 @@ export async function GET() {
   posts.forEach((post) => {
     feed.addItem({
       title: post.title,
-      id: getBaseUrl(`/blog/${post.slug}`),
-      link: getBaseUrl(`/blog/${post.slug}`),
+      id: getBaseUrl(`/blog/post/${post.slug}`),
+      link: getBaseUrl(`/blog/post/${post.slug}`),
       description: post.description,
       content: post.description,
       date: new Date(post.created),

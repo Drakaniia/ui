@@ -83,9 +83,14 @@ export function CommentVoteControls({
               ? "text-primary"
               : "text-muted-foreground",
           )}
+          aria-label={
+            voteState.userLike === true ? "Remove like" : "Like comment"
+          }
+          aria-pressed={voteState.userLike === true}
           onClick={() => void handleVote(true)}
         >
           <ThumbsUp
+            aria-hidden="true"
             className={cn(
               "h-4 w-4",
               voteState.userLike === true && "fill-current",
@@ -105,9 +110,14 @@ export function CommentVoteControls({
               ? "text-destructive"
               : "text-muted-foreground",
           )}
+          aria-label={
+            voteState.userLike === false ? "Remove dislike" : "Dislike comment"
+          }
+          aria-pressed={voteState.userLike === false}
           onClick={() => void handleVote(false)}
         >
           <ThumbsDown
+            aria-hidden="true"
             className={cn(
               "h-4 w-4",
               voteState.userLike === false && "fill-current",

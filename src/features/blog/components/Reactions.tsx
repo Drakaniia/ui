@@ -96,10 +96,14 @@ export default function Reactions({ slug, className }: ReactionsProps) {
           return (
             <button
               key={reaction.type}
+              type="button"
               onClick={() => handleReactionClick(reaction.type)}
               className="group relative flex flex-col items-center"
               disabled={isLoading}
+              aria-pressed={isSelected}
             >
+              {/* Accessible name — the emoji alone isn't a reliable label */}
+              <span className="sr-only">{reaction.label}</span>
               <div
                 className={cn(
                   "flex h-10 w-10 items-center justify-center text-3xl transition-all duration-300 sm:h-12 sm:w-12 sm:text-4xl",

@@ -115,7 +115,8 @@ export function ReplyForm({
               <FormControl>
                 <Textarea
                   placeholder="Write a reply..."
-                  className="min-h-[80px] text-sm resize-none bg-background focus-visible:ring-1"
+                  aria-label="Write a reply"
+                  className="min-h-[80px] text-sm resize-none bg-background focus-visible:ring-1 placeholder:text-muted-foreground"
                   autoFocus
                   {...field}
                 />

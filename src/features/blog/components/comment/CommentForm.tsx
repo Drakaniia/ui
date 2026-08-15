@@ -156,7 +156,10 @@ export function CommentForm({ slug, parentId, onSuccess }: CommentFormProps) {
                           placeholder={
                             parentId ? "Write a reply..." : "Leave a comment..."
                           }
-                          className="min-h-[100px] resize-none bg-transparent border-none focus-visible:ring-0 p-0 text-base placeholder:text-muted-foreground/70"
+                          aria-label={
+                            parentId ? "Write a reply" : "Leave a comment"
+                          }
+                          className="min-h-[100px] resize-none bg-transparent border-none focus-visible:ring-0 p-0 text-base placeholder:text-muted-foreground"
                           {...field}
                         />
                       </FormControl>

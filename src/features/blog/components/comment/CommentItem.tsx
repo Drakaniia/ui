@@ -90,11 +90,12 @@ export function CommentItem({
             <Button
               variant="ghost"
               size="sm"
-              className="h-auto p-1 text-destructive opacity-0 group-hover:opacity-100 transition-opacity"
+              className="h-auto p-1 text-destructive opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+              aria-label={`Delete comment by ${comment.user.name}`}
               onClick={() => void handleDelete()}
               disabled={isDeleting}
             >
-              <Trash2 className="h-4 w-4" />
+              <Trash2 aria-hidden="true" className="h-4 w-4" />
             </Button>
           )}
         </div>

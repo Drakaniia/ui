@@ -83,7 +83,7 @@ export default async function AboutMePage() {
       <Divider short={true} />
       <div className="mx-auto flex flex-col">
         <div className="relative">
-          {/* Mobile Image */}
+          {/* Mobile Image (LCP on <md viewports) */}
           <div className="md:hidden">
             <ImageWithLoader
               alt={imageAlt}
@@ -93,9 +93,12 @@ export default async function AboutMePage() {
               className="aspect-4/3 w-full object-cover"
               sizes="100vw"
               priority
+              fetchPriority="high"
             />
           </div>
-          {/* Desktop Image */}
+          {/* Desktop Image (LCP on md+ viewports). Eager so the largest
+              image paints as soon as bytes arrive; ImageWithLoader's spinner
+              + opacity fade only blocks LCP for non-priority images. */}
           <div className="hidden md:block">
             <ImageWithLoader
               alt={imageAlt}
@@ -105,6 +108,7 @@ export default async function AboutMePage() {
               className="w-full object-cover md:h-auto md:max-h-96"
               sizes="100vw"
               priority
+              fetchPriority="high"
             />
           </div>
         </div>

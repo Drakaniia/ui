@@ -5,6 +5,18 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 });
 
+const isDev = process.env.NODE_ENV === "development";
+const scriptSrcAllowances = [
+  "'self'",
+  "'unsafe-inline'",
+  isDev ? "'unsafe-eval'" : "",
+  "https://vercel.live",
+  "https://www.googletagmanager.com",
+  "https://platform.twitter.com",
+]
+  .filter(Boolean)
+  .join(" ");
+
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
@@ -78,11 +90,11 @@ const config = {
             key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' data: https://vercel.live https://www.googletagmanager.com https://platform.twitter.com",
+              `script-src ${scriptSrcAllowances}`,
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://cdn.syndication.twimg.com https://api.github.com https://drakaniia.com https://www.drakaniia.com",
+              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://www.googletagmanager.com https://i.ytimg.com https://www.youtube-nocookie.com https://cdn.syndication.twimg.com https://api.github.com https://drakaniia.com https://www.drakaniia.com",
               "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://www.figma.com https://www.behance.net https://drive.google.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",

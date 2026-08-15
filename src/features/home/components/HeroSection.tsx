@@ -235,20 +235,19 @@ export default function HeroSection() {
         <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 bg-background">
           {/* Image Section */}
           <div className="w-full lg:col-span-1">
-            {/* Desktop Image */}
             <div className="hidden lg:block relative h-full w-full">
               <ImageWithLoader
                 src="/images/home/hero-desktop.jpg"
                 alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
                 fill
-                className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
-                sizes="(min-width: 1024px) 50vw"
                 priority
                 fetchPriority="high"
+                className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
+                sizes="(min-width: 1024px) 50vw"
               />
             </div>
 
-            {/* Mobile Image */}
+            {/* Mobile Image (LCP on <lg viewports) */}
             <div className="block lg:hidden relative w-full">
               <ImageWithLoader
                 src="/images/about/about-me-desktop.jpg"

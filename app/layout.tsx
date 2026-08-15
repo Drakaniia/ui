@@ -1,7 +1,6 @@
 import "@/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import type { Person, WebSite, WithContext } from "schema-dts";
 
 import ConsentManager from "@/features/privacy/components/ConsentManager";
@@ -199,14 +198,20 @@ export default function RootLayout({ children }: RootLayoutProps) {
       suppressHydrationWarning
     >
       <head>
+        {/* Early connection hints for third-party origins the site actually
+            loads from: YouTube embeds & thumbnails (blog posts) and GA (after
+            consent). Saving the DNS+TLS round-trip keeps embeds snappy. */}
+        <link rel="preconnect" href="https://i.ytimg.com" />
+        <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+        {/* Inline theme bootstrap — runs before first paint to avoid a flash.
+            The redundant base64 duplicate was removed so `data:` could be
+            dropped from the production script-src CSP. */}
         <script
           type="text/javascript"
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Injecting script for theme handling
           dangerouslySetInnerHTML={{ __html: darkModeScript }}
-        />
-        <Script
-          id="theme-detection"
-          src={`data:text/javascript;base64,${btoa(darkModeScript)}`}
         />
         <script
           type="application/ld+json"
@@ -230,7 +235,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {" "}
           <ConsentManager>
             <TrackPageView />
-            <div className="mx-auto min-h-screen w-full">
+            <div className="mx-auto min-h-screen w-full overflow-x-clip">
               <Header />
               <main
                 id="main-content"

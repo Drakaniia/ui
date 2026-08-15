@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import type { Easing, Variants } from "motion/react";
 
@@ -75,6 +75,17 @@ export type FoldTextProps = {
   creaseShading?: number;
   /** Perspective for the 3D fold in pixels. @defaultValue 700 */
   perspective?: number;
+  /**
+   * Sweep a light shimmer across the text once it folds in. Each character
+   * briefly flashes to `shimmerHighlightColor` in sequence, then settles back
+   * to `shimmerColor`. Disabled automatically under reduced motion.
+   * @defaultValue false
+   */
+  shimmer?: boolean;
+  /** Resting color of each character while shimmering. @defaultValue "var(--muted-foreground)" */
+  shimmerColor?: string;
+  /** Color the shimmer flashes to. @defaultValue "var(--foreground)" */
+  shimmerHighlightColor?: string;
 };
 
 /**
@@ -93,6 +104,9 @@ export function FoldText({
   ease = [0.22, 1, 0.36, 1],
   creaseShading = 0.55,
   perspective = 700,
+  shimmer = false,
+  shimmerColor = "var(--muted-foreground)",
+  shimmerHighlightColor = "var(--foreground)",
 }: FoldTextProps) {
   const shouldReduceMotion = useReducedMotion();
   const cfg = HINGES[hinge];
@@ -137,9 +151,51 @@ export function FoldText({
 
   const chars = useMemo(() => Array.from(text), [text]);
 
+  const createCharVariants = useCallback(
+    (charIndex: number): Variants => {
+      if (!shimmer || shouldReduceMotion) return piece;
+
+      return {
+        hidden: {
+          ...piece.hidden,
+          color: shimmerColor,
+        },
+        show: {
+          opacity: 1,
+          rotateX: 0,
+          rotateY: 0,
+          "--fold-crease": 0,
+          color: [shimmerColor, shimmerHighlightColor, shimmerColor],
+          transition: {
+            duration: shouldReduceMotion ? 0.2 : duration,
+            ease: ease as Easing,
+            color: {
+              duration,
+              repeat: Infinity,
+              repeatType: "loop",
+              repeatDelay: text.length * 0.05,
+              delay: (charIndex * duration) / text.length,
+              ease: "easeInOut",
+            },
+          },
+        },
+      };
+    },
+    [
+      piece,
+      shimmer,
+      shouldReduceMotion,
+      duration,
+      ease,
+      shimmerColor,
+      shimmerHighlightColor,
+      text.length,
+    ],
+  );
+
   return (
     <Component
-      className={cn(className)}
+      className={cn(className, shimmer && "select-none")}
       initial="hidden"
       animate="show"
       variants={container}
@@ -159,7 +215,7 @@ export function FoldText({
             >
               <motion.span
                 className="fold-text-piece"
-                variants={piece}
+                variants={createCharVariants(index)}
                 style={
                   {
                     transformOrigin: cfg.origin,

@@ -96,6 +96,7 @@ function HeroContent() {
         className="text-foreground px-4 py-2 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left"
         duration={0.55}
         stagger={0.04}
+        shimmer
       />
 
       {(USER.heroTagline.length > 0 ? USER.heroTagline : [USER.bio]).map(

@@ -141,12 +141,14 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 1. Push this repo to GitHub.
 2. In the Vercel dashboard, **Add New** → **Project** → import the repo.
 3. Vercel auto-detects Next.js — `vercel.json` sets the install/build commands (`bun install` / `bun run build`), which run `prisma generate && prisma migrate deploy && next build` via the `build` script.
-4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `NEXT_PUBLIC_BASE_URL`).
+4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `NEXT_PUBLIC_BASE_URL`).
 5. Click **Deploy** — Vercel builds and deploys.
 
 ### Database
 
 `DATABASE_URL` must point at a reachable Postgres during the build (the build runs `prisma migrate deploy`) and at runtime. Use a managed Postgres provider such as [Neon](https://neon.tech), [Supabase](https://supabase.com), or Vercel Postgres.
+
+**Neon users must also set `DIRECT_URL`** to the *direct* (non-pooled) connection string — the same connection but without `-pooler` in the hostname. The Prisma CLI (`prisma migrate deploy`) reads `DIRECT_URL` from `prisma.config.ts`; running migrations through the pooled connection fails with `P1002` because the pooler can't hold the session-level advisory locks Prisma Migrate requires. The app runtime keeps using the pooled `DATABASE_URL` for queries.
 
 ### Notes
 

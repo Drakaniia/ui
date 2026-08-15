@@ -32,10 +32,11 @@ jobs:
       # The generated Prisma client is gitignored, so it must be generated
       # before typechecking. A dummy DATABASE_URL is fine here — `generate`
       # only needs a valid connection string, no live database.
+      # prisma.config.ts reads DIRECT_URL (not DATABASE_URL) for CLI commands.
       - name: Generate Prisma client
         run: bun run db:generate
         env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
+          DIRECT_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
 
       # Fumadocs generates `.source/server.ts` from content collections.
       # Must run before typecheck so `@/.source/server` resolves. The config
@@ -77,6 +78,7 @@ jobs:
           --health-retries 5
 
     env:
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/portfolio_v2
 
     steps:

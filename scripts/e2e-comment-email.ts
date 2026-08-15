@@ -23,7 +23,10 @@ async function listUsers() {
  *   signed = encodeURIComponent(`${token}.${base64(hmacSha256(token, secret))}`)
  * The raw token is what's stored in the DB and looked up by getSession.
  */
-async function signSessionCookie(token: string, secret: string): Promise<string> {
+async function signSessionCookie(
+  token: string,
+  secret: string,
+): Promise<string> {
   const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(secret),
@@ -225,7 +228,9 @@ const phases: Record<string, () => Promise<void>> = {
 
 const selected = phase ? phases[phase] : undefined;
 if (!selected) {
-  console.error("Usage: bun scripts/e2e-comment-email.ts users|run|resend|cleanup");
+  console.error(
+    "Usage: bun scripts/e2e-comment-email.ts users|run|resend|cleanup",
+  );
   process.exit(1);
 }
 

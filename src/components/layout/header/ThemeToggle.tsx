@@ -7,7 +7,7 @@ import { useMetaColor } from "@/hooks/useMetaColor";
 import { MoonIcon, SunIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
-import { useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 interface ThemeToggleProps {
   /**
@@ -23,12 +23,25 @@ const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
 
   const { setMetaColor } = useMetaColor();
 
+  // next-themes can't know the theme during SSR, so `resolvedTheme` differs
+  // between the server render and the first client render. Rendering the icon
+  // from it directly caused a hydration mismatch (server: sun, client: moon)
+  // on every page, which React resolved by discarding the SSR tree. Gate the
+  // icon on a hydration flag (false during SSR and first client paint, true
+  // afterwards) so both paints agree; the real icon then animates in after
+  // mount.
+  const isHydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const isDark = isHydrated && resolvedTheme === "dark";
+
   const switchTheme = useCallback(() => {
-    const newTheme = resolvedTheme === "dark" ? "light" : "dark";
-    const newMetaColor =
-      resolvedTheme === "dark"
-        ? META_THEME_COLORS.light
-        : META_THEME_COLORS.dark;
+    const newTheme = isDark ? "light" : "dark";
+    const newMetaColor = isDark
+      ? META_THEME_COLORS.light
+      : META_THEME_COLORS.dark;
 
     const applyTheme = () => {
       setTheme(newTheme);
@@ -44,7 +57,7 @@ const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
     }
 
     document.startViewTransition(applyTheme);
-  }, [polygonEffect, resolvedTheme, setTheme, setMetaColor]);
+  }, [polygonEffect, isDark, setTheme, setMetaColor]);
 
   return (
     <Button
@@ -54,11 +67,8 @@ const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
       className="relative text-foreground"
     >
       <IconSwap>
-        <IconSwapItem
-          key={resolvedTheme === "dark" ? "moon" : "sun"}
-          as={motion.span}
-        >
-          {resolvedTheme === "dark" ? (
+        <IconSwapItem key={isDark ? "moon" : "sun"} as={motion.span}>
+          {isDark ? (
             <MoonIcon className="size-4" />
           ) : (
             <SunIcon className="size-4" />

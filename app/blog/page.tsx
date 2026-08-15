@@ -46,6 +46,8 @@ export const metadata: Metadata = {
 
 const PAGE_SIZE = 6;
 
+export const dynamic = "force-dynamic";
+
 export default async function BlogPage() {
   const posts = getBlogPosts();
 

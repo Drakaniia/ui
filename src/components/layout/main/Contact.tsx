@@ -21,7 +21,7 @@ const Contact = ({
   description = "I'm available for remote work.",
   buttonText = "Contact Me",
   showSocialLinks = false,
-  backgroundImage = "/images/background.jpg",
+  backgroundImage = "/images/background.webp",
 }: ContactMeProps) => {
   return (
     <section
@@ -97,7 +97,7 @@ const Contact = ({
       </div>
       <div className="flex-none">
         <ImageWithLoader
-          alt="Professional headshot of Alistair, an AI Engineer and Design Engineer"
+          alt="Professional headshot of Alistair, a Software Engineer"
           src="/images/contact-me-nobg.png"
           width={400}
           height={400}

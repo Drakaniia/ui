@@ -102,7 +102,7 @@ export default async function ExperiencePage() {
         lastModified={pageData.lastModified ?? new Date().toISOString()}
       />
       <Divider short={true} />
-      <Contact backgroundImage="/images/about/about-me-desktop.jpg" />
+      <Contact />
       <Divider short={true} borderBottom={false} />
     </>
   );

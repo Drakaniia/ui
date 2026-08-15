@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
 import BrowserWrapper from "@/components/common/BrowserWrapper";
@@ -34,6 +34,13 @@ type ProjectCardItemProps = {
   sizes?: string;
   /** Load the thumbnail eagerly — set for above-the-fold cards (LCP). */
   priority?: boolean;
+  /**
+   * Defer expensive work until the card is near the viewport: the thumbnail
+   * is replaced by an empty placeholder (no network request, no spinner) and
+   * the GitHub stars fetch is skipped. Used by the About-page carousel so
+   * offscreen slides don't load their assets all at once.
+   */
+  lazy?: boolean;
 };
 
 const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";
@@ -46,11 +53,18 @@ export default function ProjectCardItem({
   item,
   sizes,
   priority = false,
+  lazy = false,
 }: ProjectCardItemProps) {
   const detailHref = `/projects/${item.slug}`;
   const [stars, setStars] = useState<number>(0);
+  // Remember the fetch ran once so the count isn't re-requested if the card
+  // scrolls out of view (goes lazy again) and comes back.
+  const starsFetched = useRef(false);
 
   useEffect(() => {
+    if (lazy || starsFetched.current) return;
+    starsFetched.current = true;
+
     const fetchStars = async () => {
       if (!item.githubUrl) return;
 
@@ -63,7 +77,7 @@ export default function ProjectCardItem({
     };
 
     fetchStars();
-  }, [item.githubUrl]);
+  }, [lazy, item.githubUrl]);
 
   return (
     <BrowserWrapper>
@@ -74,12 +88,21 @@ export default function ProjectCardItem({
         role="article"
         aria-labelledby={`card-title-${index}`}
       >
-        <ThumbnailImage
-          imageUrl={item.imageUrl}
-          imageAlt={item.imageAlt || item.title}
-          sizes={sizes}
-          priority={priority}
-        />
+        {lazy ? (
+          // Offscreen slides keep the same aspect ratio so layout is stable;
+          // the real image only mounts (and starts loading) near the viewport.
+          <div
+            aria-hidden
+            className="relative aspect-video w-full overflow-hidden bg-muted-foreground/10"
+          />
+        ) : (
+          <ThumbnailImage
+            imageUrl={item.imageUrl}
+            imageAlt={item.imageAlt || item.title}
+            sizes={sizes}
+            priority={priority}
+          />
+        )}
 
         <div
           className={cn(

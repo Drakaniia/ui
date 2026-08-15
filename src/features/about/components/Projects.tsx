@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -42,15 +42,7 @@ export default function Projects({ data }: { data: ProjectType[] }) {
       >
         <CarouselContent>
           {sortedData.map((item, index) => (
-            <CarouselItem key={index} className="basis-full md:basis-1/2">
-              <div className="h-full p-1">
-                <ProjectCardItem
-                  item={item}
-                  index={index}
-                  sizes="(max-width: 767px) 100vw, 50vw"
-                />
-              </div>
-            </CarouselItem>
+            <LazySlide key={index} item={item} index={index} />
           ))}
         </CarouselContent>
       </Carousel>
@@ -110,5 +102,33 @@ export default function Projects({ data }: { data: ProjectType[] }) {
         </PaginationContent>
       </Pagination>
     </div>
+  );
+}
+
+/**
+ * One carousel slide. The thumbnail and GitHub-stars fetch inside the card
+ * are deferred until the slide actually enters the viewport.
+ *
+ * This stops all slides from loading their images and star counts at once —
+ * on mobile, every slide sits within the browser's native lazy-load distance
+ * of the viewport vertically, so without this the whole carousel decoded its
+ * assets at the same time and made scrolling janky. Slides that haven't been
+ * viewed yet render an empty placeholder instead of a loading image.
+ */
+function LazySlide({ item, index }: { item: ProjectType; index: number }) {
+  const slideRef = React.useRef<HTMLDivElement>(null);
+  const inView = useInView(slideRef);
+
+  return (
+    <CarouselItem className="basis-full md:basis-1/2">
+      <div ref={slideRef} className="h-full p-1">
+        <ProjectCardItem
+          item={item}
+          index={index}
+          sizes="(max-width: 767px) 100vw, 50vw"
+          lazy={!inView}
+        />
+      </div>
+    </CarouselItem>
   );
 }

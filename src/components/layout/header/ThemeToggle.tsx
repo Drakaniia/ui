@@ -9,7 +9,16 @@ import { motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { useCallback } from "react";
 
-const ThemeToggle = () => {
+interface ThemeToggleProps {
+  /**
+   * When false (mobile), the theme switch skips the View Transition so only
+   * the icon-swap animation plays — a smooth theme change like chanhdai's
+   * theme-switcher. Desktop keeps the polygon-gradient reveal (see base.css).
+   */
+  polygonEffect?: boolean;
+}
+
+const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
   const { resolvedTheme, setTheme } = useTheme();
 
   const { setMetaColor } = useMetaColor();
@@ -27,14 +36,15 @@ const ThemeToggle = () => {
     };
 
     // Wrap the theme switch in a View Transition so the polygon-gradient
-    // reveal (see globals.css) plays when the browser supports it.
-    if (!document.startViewTransition) {
+    // reveal (see base.css) plays when the browser supports it. On mobile we
+    // skip it so the theme just changes smoothly with the icon animation.
+    if (!polygonEffect || !document.startViewTransition) {
       applyTheme();
       return;
     }
 
     document.startViewTransition(applyTheme);
-  }, [resolvedTheme, setTheme, setMetaColor]);
+  }, [polygonEffect, resolvedTheme, setTheme, setMetaColor]);
 
   return (
     <Button

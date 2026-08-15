@@ -25,7 +25,8 @@ const Mobile: FC<Props> = ({ currentPath, isOpen, onOpenChange }) => {
       <div className="flex items-center gap-1.5">
         {" "}
         <Search enableHotkeys={false} />
-        <ThemeToggle />
+        {/* Mobile: skip the polygon view-transition and just swap the icon. */}
+        <ThemeToggle polygonEffect={false} />
       </div>
     </nav>
   );

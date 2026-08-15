@@ -42,7 +42,7 @@ Connect with me to learn more about my work and projects!
     "Software Engineer based in Bislig City, Surigao del Sur.",
     "Passionate about exploring new technologies and turning ideas into reality through clean architecture, thoughtful design, and production-ready development.",
   ],
-  avatar: "/images/about/about-me-mobile.jpg",
+  avatar: "/images/about/about-me-desktop.jpg",
   ogImage: "/images/open-graph-image.jpg",
   namePronunciationUrl: "",
   timeZone: "Asia/Manila",

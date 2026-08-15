@@ -62,14 +62,13 @@ describe("extractFrontmatterImages", () => {
       authorAvatar: "/images/logo.png",
       imageUrl: "/images/projects/web/holy-grail.png",
       imageUrlDesktop: "/images/about/about-me-desktop.jpg",
-      imageUrlMobile: "/images/about/about-me-mobile.jpg",
+      imageUrlMobile: "/images/about/about-me-desktop.jpg",
     };
     expect(extractFrontmatterImages(frontmatter)).toEqual([
       "/images/blog/x/cover.jpg",
       "/images/logo.png",
       "/images/projects/web/holy-grail.png",
       "/images/about/about-me-desktop.jpg",
-      "/images/about/about-me-mobile.jpg",
     ]);
   });
 

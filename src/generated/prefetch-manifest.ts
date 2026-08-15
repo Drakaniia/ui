@@ -11,7 +11,7 @@ export const prefetchManifest: PrefetchManifestEntry[] = [
   { path: "/blog", priority: 0, images: ["/_next/image?url=%2Fimages%2Fblog%2Fhackathon%2Fasean_hackathon.jpg&w=640&q=75","/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FRxAA-9p-A68%2Fhqdefault.jpg&w=640&q=75","/_next/image?url=%2Fimages%2Fblog%2Fpitch-deck-competition%2Fcover.jpg&w=640&q=75"] },
   { path: "/contact", priority: 0, images: [] },
   { path: "/privacy", priority: 0, images: [] },
-  { path: "/changelog", priority: 0, images: ["/_next/image?url=%2Fimages%2Fprojects%2Fweb%2Fportfolio-app-v4.jpg&w=1200&q=75","/_next/image?url=%2Fimages%2Fprojects%2Fweb%2Fportfolio-v1.png&w=1200&q=75"] },
+  { path: "/changelog", priority: 0, images: ["/_next/image?url=%2Fimages%2Fprojects%2Fweb%2Fportfolio-app-v5.png&w=1200&q=75","/_next/image?url=%2Fimages%2Fprojects%2Fweb%2Fportfolio-v1.png&w=1200&q=75"] },
   { path: "/blog/post/asean-p2a-hackathon-and-ai-sports-mastercup", priority: 1, images: ["/_next/image?url=%2Fimages%2Fblog%2Fhackathon%2Fasean_hackathon.jpg&w=1200&q=75","/_next/image?url=%2Fimages%2Flogo.png&w=1200&q=75","/_next/image?url=%2Fimages%2Fblog%2Fhackathon%2Fai_esport_cover.jpg&w=1200&q=75"] },
   { path: "/blog/post/buwan-alight-motion-edit", priority: 1, images: ["/_next/image?url=https%3A%2F%2Fi.ytimg.com%2Fvi%2FRxAA-9p-A68%2Fhqdefault.jpg&w=1200&q=75","/_next/image?url=%2Fimages%2Flogo.png&w=1200&q=75"] },
   { path: "/blog/post/pitch-deck-competition", priority: 1, images: ["/_next/image?url=%2Fimages%2Fblog%2Fpitch-deck-competition%2Fcover.jpg&w=1200&q=75","/_next/image?url=%2Fimages%2Flogo.png&w=1200&q=75","/_next/image?url=%2Fimages%2Fblog%2Fpitch-deck-competition%2Ffigma-interface-screenshot.png&w=1200&q=75"] },

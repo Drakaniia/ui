@@ -83,7 +83,12 @@ export default async function ChangelogPage() {
             tree={privacySource.pageTree}
             containerProps={{ className: "relative bg-transparent" }}
           >
-            <DocsPage toc={pageData.toc}>
+            <DocsPage
+              toc={pageData.toc}
+              tableOfContent={{
+                bannerImage: "/images/about/about-me-desktop.jpg",
+              }}
+            >
               <DocsBody>
                 <MDX code={MDX} components={{ ...getMDXComponents() }} />
               </DocsBody>

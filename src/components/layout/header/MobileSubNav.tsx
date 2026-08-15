@@ -42,7 +42,7 @@ const MobileSubNav: FC<Props> = ({
             {label}
           </h2>
         </div>
-        <p className="text-muted-foreground group-hover:text-accent-foreground line-clamp-1 truncate text-sm">
+        <p className="text-muted-foreground group-hover:text-accent-foreground line-clamp-2 text-sm leading-snug">
           {description}
         </p>
       </div>

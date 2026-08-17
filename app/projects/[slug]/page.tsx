@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowUpRight, GlobeIcon, GithubIcon } from "lucide-react";
 import Link from "next/link";
+import type { ComponentType } from "react";
 
 import Divider from "@/components/layout/Divider";
 import FadeGrid from "@/components/common/FadeGrid";
@@ -19,15 +20,21 @@ import { getBaseUrl } from "@/lib/utils";
 import {
   getProjectBySlug,
   getProjects,
+  projectsSource,
 } from "@/features/projects/data/projectSource";
 import { getTechIcon } from "@/features/projects/icons";
 import ProjectReadme from "@/features/projects/components/ProjectReadme";
+import { getMDXComponents } from "@/mdx-components";
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import { cn } from "@/lib/utils";
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
+
+type ProjectPageData = {
+  body?: ComponentType<{ code: unknown; components?: unknown }>;
+};
 
 export async function generateStaticParams() {
   const projects = getProjects();
@@ -215,6 +222,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     return notFound();
   }
 
+  const page = projectsSource.getPage([slug]);
+  const pageData = page?.data as unknown as ProjectPageData | undefined;
+  const MDX = pageData?.body;
+
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : undefined;
   const nextProject =
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : undefined;
@@ -275,6 +286,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.description}
           </p>
         </div>
+
+        {/* Body Content */}
+        {MDX && (
+          <div className="relative w-full max-w-3xl px-4 md:px-6 xl:px-12">
+            <MDX code={MDX} components={{ ...getMDXComponents() }} />
+          </div>
+        )}
 
         <Divider plain={true} />
 

@@ -24,6 +24,7 @@ import {
 } from "@/features/projects/data/projectSource";
 import { getTechIcon } from "@/features/projects/icons";
 import ProjectReadme from "@/features/projects/components/ProjectReadme";
+import ProjectScreenshotGallery from "@/features/projects/components/ProjectScreenshotGallery";
 import { getMDXComponents } from "@/mdx-components";
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import { cn } from "@/lib/utils";
@@ -292,6 +293,17 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="relative w-full max-w-3xl px-4 md:px-6 xl:px-12">
             <MDX code={MDX} components={{ ...getMDXComponents() }} />
           </div>
+        )}
+
+        {/* Screenshot Gallery */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <>
+            <Divider plain={true} />
+            <ProjectScreenshotGallery
+              screenshots={project.screenshots}
+              projectTitle={project.title}
+            />
+          </>
         )}
 
         <Divider plain={true} />

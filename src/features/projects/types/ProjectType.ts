@@ -13,6 +13,7 @@ type ProjectType = {
   githubUrl?: string;
   videoEmbedUrl?: string;
   videoEmbedAlt?: string;
+  screenshots?: string[];
   techStacks?: string[];
   weight?: number; // 1-10
   comingSoon?: boolean;

@@ -15,6 +15,7 @@ export const baseProjectSchema = z.object({
   githubUrl: z.string().optional(),
   videoEmbedUrl: z.string().optional(),
   videoEmbedAlt: z.string().optional(),
+  screenshots: z.array(z.string()).optional(),
   comingSoon: z.boolean().default(false),
   techStacks: z.array(z.string()).default([]),
   weight: z.number().default(0),

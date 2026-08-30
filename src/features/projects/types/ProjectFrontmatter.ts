@@ -12,6 +12,7 @@ type ProjectFrontmatter = {
   githubUrl?: string;
   videoEmbedUrl?: string;
   videoEmbedAlt?: string;
+  screenshots?: string[];
   techStacks?: string[];
   weight?: number;
   comingSoon?: boolean;

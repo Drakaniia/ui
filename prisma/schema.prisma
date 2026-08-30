@@ -144,10 +144,10 @@ model SiteView {
   id        String   @id @default(cuid())
   ipHash    String
   path      String
-  date      String   // ISO date (e.g. "2026-08-01") — one view per IP per day
+  date      String   // ISO date (e.g. "2026-08-01")
+  duration  Int?     // Session duration in seconds (nullable — null when beacon was not received)
   createdAt DateTime @default(now())
 
-  @@unique([ipHash, date])
   @@index([date])
   @@map("site_view")
 }

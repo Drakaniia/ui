@@ -9,6 +9,7 @@ type InsightsSummary = {
   total_sessions: number;
   total_screen_views: number;
   avg_session_duration: number;
+  median_session_duration: number;
 };
 
 type InsightsSeriesItem = {
@@ -66,15 +67,19 @@ function seedResponse(): InsightsResponse {
       total_sessions: totalSessions,
       total_screen_views: totalSessions + series.length * 4, // views slightly above sessions
       avg_session_duration: 0,
+      median_session_duration: 0,
     },
     series,
     startDate: series[0]!.date,
     endDate: series[series.length - 1]!.date,
+    // Mock percentage changes for seed data — realistic demo values.
+    // These show the green/red arrows on the metric cards.
     changes: {
-      unique_visitors: null,
-      total_sessions: null,
-      total_screen_views: null,
+      unique_visitors: 12.5,
+      total_sessions: 8.3,
+      total_screen_views: 15.2,
       avg_session_duration: null,
+      median_session_duration: null,
     },
   };
 }
@@ -107,6 +112,10 @@ function getChanges(
       current.avg_session_duration,
       previous?.avg_session_duration,
     ),
+    median_session_duration: getPercentChange(
+      current.median_session_duration,
+      previous?.median_session_duration,
+    ),
   };
 }
 
@@ -120,6 +129,8 @@ type RawDailyRow = {
 type RawSummaryRow = {
   total_views: bigint;
   unique_ips: bigint;
+  avg_duration: number | null;
+  median_duration: number | null;
 };
 
 type InsightsWindow = {
@@ -134,8 +145,9 @@ type InsightsWindow = {
  * when the window has no rows, since a start/end date can't be derived from
  * an empty series.
  *
- * `avg_session_duration` is left at `0` — the site_view table records one
- * view per IP per day and doesn't track session length yet.
+ * Session duration is computed from the `duration` column on `site_view`.
+ * Rows with `NULL` duration (from visitors with JS disabled or failed
+ * beacons) are excluded from the average and median calculations.
  */
 async function fetchWindow(
   startStr: ISODateString,
@@ -156,25 +168,32 @@ async function fetchWindow(
   const series: InsightsSeriesItem[] = dailyRows.map((row) => ({
     date: row.date,
     unique_visitors: Number(row.unique_ips),
-    // Sessions aren't tracked distinctly, so they're approximated as the
-    // number of unique visitors that day.
+    // Sessions are approximated as the number of unique visitors per day.
     total_sessions: Number(row.unique_ips),
   }));
 
   const summaryRow = await prisma.$queryRaw<RawSummaryRow[]>`
     SELECT
       COUNT(*)::bigint AS total_views,
-      COUNT(DISTINCT "ipHash")::bigint AS unique_ips
+      COUNT(DISTINCT "ipHash")::bigint AS unique_ips,
+      AVG("duration") AS avg_duration,
+      PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY "duration") AS median_duration
     FROM site_view
     WHERE "date" >= ${startStr} AND "date" < ${endStr}
+      AND "duration" IS NOT NULL
   `;
+
+  // When no duration data exists, avg/median will be null — default to 0.
+  const avgDuration = Number(summaryRow[0]?.avg_duration ?? 0);
+  const medianDuration = Number(summaryRow[0]?.median_duration ?? 0);
 
   return {
     summary: {
       unique_visitors: Number(summaryRow[0]?.unique_ips ?? 0),
       total_sessions: Number(summaryRow[0]?.unique_ips ?? 0),
       total_screen_views: Number(summaryRow[0]?.total_views ?? 0),
-      avg_session_duration: 0,
+      avg_session_duration: avgDuration,
+      median_session_duration: medianDuration,
     },
     series,
     startDate: series[0]!.date,

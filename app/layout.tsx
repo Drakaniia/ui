@@ -23,6 +23,7 @@ import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import Footer from "@/components/layout/Footer";
 import { TrackPageView } from "@/features/home/components/TrackPageView";
+import { SessionTracker } from "@/features/home/components/SessionTracker";
 
 import { ScrollToTop } from "@/components/layout/main/ScrollToTop";
 
@@ -237,6 +238,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {" "}
           <ConsentManager>
             <TrackPageView />
+            <SessionTracker />
             <div className="mx-auto min-h-screen w-full overflow-x-clip">
               <Header />
               <main

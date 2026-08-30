@@ -149,7 +149,14 @@ export async function InsightsSection() {
               <MetricChange value={data.changes.avg_session_duration} />
             </MetricLabel>
             <MetricValue>
-              {formatDuration(data.summary.avg_session_duration)}
+              {data.summary.avg_session_duration > 0
+                ? formatDuration(data.summary.avg_session_duration)
+                : "—"}
+              {data.summary.median_session_duration > 0 && (
+                <span className="block text-xs font-normal text-muted-foreground">
+                  median {formatDuration(data.summary.median_session_duration)}
+                </span>
+              )}
             </MetricValue>
           </Metric>
         </dl>

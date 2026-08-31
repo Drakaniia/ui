@@ -1,6 +1,7 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { NextProvider } from "fumadocs-core/framework/next";
 import { ThemeProvider } from "next-themes";
@@ -30,14 +31,17 @@ export function Providers({ children }: { children: React.ReactNode }) {
           </NuqsAdapter>
         </NextProvider>
         <Toaster />
-        {/* Speed Insights is only wired up on Vercel deployments. On local
-            and CI builds the /_vercel/speed-insights/script.js route doesn't
-            exist, so rendering it here would log 404 + MIME errors (and fail
+        {/* Vercel Analytics & Speed Insights are only wired up on Vercel
+            deployments. On local and CI builds the /_vercel/* routes don't
+            exist, so rendering them would log 404 + MIME errors (and fail
             the best-practices audit). NEXT_PUBLIC_VERCEL_URL is only set by
             Vercel, so this is a reliable build-time gate. */}
         {process.env.NODE_ENV === "production" &&
         process.env.NEXT_PUBLIC_VERCEL_URL ? (
-          <SpeedInsights />
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
         ) : null}
       </ThemeProvider>
     </QueryClientProvider>

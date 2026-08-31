@@ -88,21 +88,27 @@ export default function ProjectCardItem({
         role="article"
         aria-labelledby={`card-title-${index}`}
       >
-        {lazy ? (
-          // Offscreen slides keep the same aspect ratio so layout is stable;
-          // the real image only mounts (and starts loading) near the viewport.
-          <div
-            aria-hidden
-            className="relative aspect-video w-full overflow-hidden bg-muted-foreground/10"
-          />
-        ) : (
-          <ThumbnailImage
-            imageUrl={item.imageUrl}
-            imageAlt={item.imageAlt || item.title}
-            sizes={sizes}
-            priority={priority}
-          />
-        )}
+        <Link
+          href={detailHref}
+          aria-label={`View details for ${item.title}`}
+          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          {lazy ? (
+            // Offscreen slides keep the same aspect ratio so layout is stable;
+            // the real image only mounts (and starts loading) near the viewport.
+            <div
+              aria-hidden
+              className="relative aspect-video w-full overflow-hidden bg-muted-foreground/10"
+            />
+          ) : (
+            <ThumbnailImage
+              imageUrl={item.imageUrl}
+              imageAlt={item.imageAlt || item.title}
+              sizes={sizes}
+              priority={priority}
+            />
+          )}
+        </Link>
 
         <div
           className={cn(

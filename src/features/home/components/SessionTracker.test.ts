@@ -117,7 +117,9 @@ describe("SessionTracker fetch behavior", () => {
 
   test("never throws on fetch failure", async () => {
     globalThis.fetch = (() =>
-      Promise.reject(new Error("network error"))) as unknown as typeof globalThis.fetch;
+      Promise.reject(
+        new Error("network error"),
+      )) as unknown as typeof globalThis.fetch;
 
     // Should not throw
     await expect(

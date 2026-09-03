@@ -49,9 +49,7 @@ export function getBrevoClient(): CommentEmailClient {
             to: [{ email: payload.to }],
             subject: payload.subject,
             htmlContent: payload.html,
-            ...(payload.replyTo
-              ? { replyTo: { email: payload.replyTo } }
-              : {}),
+            ...(payload.replyTo ? { replyTo: { email: payload.replyTo } } : {}),
           }),
         });
 

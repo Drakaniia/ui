@@ -52,9 +52,7 @@ export default function ProjectScreenshotGallery({
   }, [screenshots.length]);
 
   const goToNext = useCallback(() => {
-    setLightboxIndex((prev) =>
-      prev < screenshots.length - 1 ? prev + 1 : 0,
-    );
+    setLightboxIndex((prev) => (prev < screenshots.length - 1 ? prev + 1 : 0));
   }, [screenshots.length]);
 
   // Keyboard navigation for lightbox
@@ -250,7 +248,10 @@ function SwipeContainer({
       const deltaY = touch.clientY - start.y;
 
       // Only register horizontal swipes (ignore vertical scrolling)
-      if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > SWIPE_THRESHOLD) {
+      if (
+        Math.abs(deltaX) > Math.abs(deltaY) &&
+        Math.abs(deltaX) > SWIPE_THRESHOLD
+      ) {
         if (deltaX > 0) {
           onSwipeRight();
         } else {

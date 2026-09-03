@@ -12,10 +12,14 @@ const limiter = rateLimit({
 });
 
 // Injectable limiter for testing — overridden via module mock.
-let overrideLimiter: { check: (limit: number, id: string) => Promise<void> } | null = null;
+let overrideLimiter: {
+  check: (limit: number, id: string) => Promise<void>;
+} | null = null;
 
 /** @internal Set a custom limiter for tests. */
-export function _setTestLimiter(l: { check: (limit: number, id: string) => Promise<void> } | null) {
+export function _setTestLimiter(
+  l: { check: (limit: number, id: string) => Promise<void> } | null,
+) {
   overrideLimiter = l;
 }
 

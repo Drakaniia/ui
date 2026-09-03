@@ -50,9 +50,7 @@ function extractLineConfigs(children: ReactNode): LineConfig[] {
         ? childType.displayName || childType.name || ""
         : "";
     const props = child.props as LineProps | undefined;
-    const isLineComponent =
-      componentName === "Line" ||
-      child.type === Line;
+    const isLineComponent = componentName === "Line" || child.type === Line;
     if (isLineComponent && props?.dataKey) {
       configs.push({
         dataKey: props.dataKey,

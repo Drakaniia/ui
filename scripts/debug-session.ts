@@ -2,7 +2,11 @@ import { prisma } from "../src/lib/prisma";
 // better-call ships no type declarations for its internal crypto module and
 // doesn't expose it via the package exports map, so import the file directly.
 // @ts-expect-error - no declarations for better-call/dist/crypto.mjs
-import { getCryptoKey, signCookieValue, verifySignature } from "../node_modules/better-call/dist/crypto.mjs";
+import {
+  getCryptoKey,
+  signCookieValue,
+  verifySignature,
+} from "../node_modules/better-call/dist/crypto.mjs";
 
 const secret = process.env.BETTER_AUTH_SECRET!;
 console.log("secret length:", secret.length, "first4:", secret.slice(0, 4));

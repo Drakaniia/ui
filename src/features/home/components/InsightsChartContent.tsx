@@ -23,11 +23,7 @@ export function InsightsChartContent({
     >
       <Grid horizontal />
       {/* Area fills — rendered first so lines draw on top */}
-      <Area
-        dataKey="total_sessions"
-        fill="var(--chart-2)"
-        fillOpacity={0.12}
-      />
+      <Area dataKey="total_sessions" fill="var(--chart-2)" fillOpacity={0.12} />
       <Area
         dataKey="unique_visitors"
         fill="var(--chart-1)"

@@ -9,14 +9,29 @@ const limiter = rateLimit({
   uniqueTokenPerInterval: 500,
 });
 
+// Injectable limiter for testing — overridden via _setTestLimiter.
+let overrideLimiter: {
+  check: (limit: number, id: string) => Promise<void>;
+} | null = null;
+
+/** @internal Set a custom limiter for tests. */
+export function _setTestLimiter(
+  l: { check: (limit: number, id: string) => Promise<void> } | null,
+) {
+  overrideLimiter = l;
+}
+
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/";
+const SITEVERIFY_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 export async function POST(request: Request) {
   try {
     // Rate limiting check
     const identifier = getIdentifier(request);
+    const activeLimiter = overrideLimiter ?? limiter;
     try {
-      await limiter.check(5, identifier); // 5 requests per minute
+      await activeLimiter.check(5, identifier); // 5 requests per minute
     } catch {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
@@ -36,7 +51,54 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: errorMessage }, { status: 400 });
     }
 
-    const { email, message, name } = result.data;
+    const { email, message, name, turnstileToken } = result.data;
+
+    // --- Turnstile verification ---
+    const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+    if (!turnstileSecret) {
+      console.error("TURNSTILE_SECRET_KEY is not configured");
+      return NextResponse.json(
+        { error: "Contact form is not configured. Please try again later." },
+        { status: 503 },
+      );
+    }
+
+    // Fail closed: any transport error, non-2xx response, or unparseable
+    // body from Siteverify is treated as a failed verification.
+    let turnstileData: { success?: boolean; "error-codes"?: string[] } | null =
+      null;
+    try {
+      const turnstileResult = await fetch(SITEVERIFY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(10_000),
+        body: JSON.stringify({
+          secret: turnstileSecret,
+          response: turnstileToken,
+          remoteip: identifier,
+        }),
+      });
+      if (!turnstileResult.ok) {
+        throw new Error(`Turnstile siteverify HTTP ${turnstileResult.status}`);
+      }
+      turnstileData = (await turnstileResult.json()) as {
+        success?: boolean;
+        "error-codes"?: string[];
+      };
+    } catch (error) {
+      console.error("Turnstile siteverify request failed:", error);
+    }
+
+    if (turnstileData?.success !== true) {
+      console.error(
+        "Turnstile verification failed:",
+        turnstileData?.["error-codes"],
+      );
+      return NextResponse.json(
+        { error: "Verification failed. Please try again." },
+        { status: 403 },
+      );
+    }
 
     // Sanitize user input to prevent XSS
     const sanitizedName = escape(name);

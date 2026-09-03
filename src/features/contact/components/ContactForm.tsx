@@ -16,16 +16,18 @@ import {
   type ContactFormValues,
 } from "@/features/contact/lib/validations";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { trackEvent, captureException } from "@/lib/utils";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 export function ContactForm() {
-  // State to track form submission status
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const turnstileRef = useRef<TurnstileInstance>(null);
 
-  // Initialize form with validation schema and default values
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -35,18 +37,21 @@ export function ContactForm() {
     },
   });
 
-  // Handle form submission
   async function onSubmit(values: ContactFormValues) {
     try {
       setIsSubmitting(true);
 
-      // Send form data to API endpoint
+      // Use the freshest token straight from the widget (guarded in
+      // handleSubmitAttempt) rather than the cached form value.
+      const turnstileToken =
+        turnstileRef.current?.getResponse() ?? values.turnstileToken;
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, turnstileToken }),
       });
 
       const data = await response.json();
@@ -55,10 +60,8 @@ export function ContactForm() {
         throw new Error(data.error || "Something went wrong");
       }
 
-      // Show success message and reset form
       toast.success("Message sent successfully!");
 
-      // Track successful contact form submission
       trackEvent({
         name: "contact_form_submitted",
         properties: {
@@ -67,12 +70,12 @@ export function ContactForm() {
       });
 
       form.reset();
+      turnstileRef.current?.reset();
     } catch (error) {
       if (process.env.NODE_ENV === "development") {
         console.error("Form submission error:", error);
       }
 
-      // Track failed contact form submission
       trackEvent({
         name: "contact_form_failed",
         properties: {
@@ -81,23 +84,45 @@ export function ContactForm() {
         },
       });
 
-      // Capture exception for error tracking
       if (error instanceof Error) {
         captureException(error, { context: "contact_form" });
       }
 
-      // Provide a more user-friendly error message
       toast.error(
         "Failed to send message. Please try again later or contact us directly.",
       );
+      turnstileRef.current?.reset();
     } finally {
       setIsSubmitting(false);
     }
   }
 
+  function handleSubmitAttempt(event: FormEvent<HTMLFormElement>) {
+    // If verification hasn't completed (widget still loading, token expired,
+    // or challenge failed), surface a visible error instead of letting the
+    // submit be silently swallowed by validation.
+    if (!turnstileRef.current?.getResponse()) {
+      event.preventDefault();
+      const message = TURNSTILE_SITE_KEY
+        ? "Please complete the CAPTCHA verification."
+        : "CAPTCHA is not configured. Please contact us directly.";
+      form.setError("turnstileToken", {
+        type: "manual",
+        message,
+      });
+      toast.error(
+        TURNSTILE_SITE_KEY
+          ? "Please complete the verification."
+          : "CAPTCHA is not configured. Please contact us directly.",
+      );
+      return;
+    }
+    void form.handleSubmit(onSubmit)(event);
+  }
+
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="mx-auto">
+      <form onSubmit={handleSubmitAttempt} className="mx-auto">
         <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
           {/* Name input field */}
           <FormField
@@ -151,8 +176,50 @@ export function ContactForm() {
             )}
           />
         </div>
+        <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
+          <div className="max-w-xl w-full border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
+            {TURNSTILE_SITE_KEY ? (
+              <Turnstile
+                ref={turnstileRef}
+                siteKey={TURNSTILE_SITE_KEY}
+                options={{
+                  theme: "auto",
+                  size: "normal",
+                  action: "contact",
+                  retry: "auto",
+                  retryInterval: 8000,
+                }}
+                onSuccess={(token) => {
+                  form.setValue("turnstileToken", token, {
+                    shouldValidate: true,
+                  });
+                  form.clearErrors("turnstileToken");
+                }}
+                onExpire={() => {
+                  form.setValue("turnstileToken", "");
+                  toast.error("Verification expired. Please try again.");
+                }}
+                onError={() => {
+                  form.setValue("turnstileToken", "");
+                  toast.error("Verification failed. Please try again.");
+                }}
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                CAPTCHA is not configured.
+              </p>
+            )}
+            {form.formState.errors.turnstileToken?.message ? (
+              <p
+                role="alert"
+                className="text-destructive text-sm mt-2 text-center"
+              >
+                {form.formState.errors.turnstileToken.message}
+              </p>
+            ) : null}
+          </div>
+        </div>
         <div className="max-w-xl mx-auto items-center justify-center flex border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
-          {/* Submit button with loading state */}
           <Button
             variant="outline"
             type="submit"

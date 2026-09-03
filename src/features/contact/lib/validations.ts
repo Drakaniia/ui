@@ -10,6 +10,11 @@ export const contactFormSchema = z.object({
   message: z.string().min(10, {
     message: "Message must be at least 10 characters.",
   }),
+  turnstileToken: z
+    .string({ message: "Please complete the CAPTCHA verification." })
+    .min(1, {
+      message: "Please complete the CAPTCHA verification.",
+    }),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;

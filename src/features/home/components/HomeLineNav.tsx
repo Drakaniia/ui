@@ -3,66 +3,69 @@
 import { useEffect, useState } from "react";
 
 import { LineNav, type LineNavItem } from "@/components/line-nav";
-
-/** Home page sections, in document order. Must match section ids on the page. */
-const ITEMS: LineNavItem[] = [
-  { title: "Intro", href: "#hero" },
-  { title: "GitHub", href: "#github" },
-  { title: "Apps", href: "#featured-apps" },
-  { title: "Blog", href: "#blog" },
-  { title: "Stack", href: "#stack" },
-  { title: "Insights", href: "#insights" },
-  { title: "Contributions", href: "#contributions" },
-  { title: "Contact", href: "#contact" },
-];
+import { DEFAULT_HREF, ITEMS, pickActiveHref } from "./home-line-nav";
 
 /**
  * Scroll-spy LineNav pinned to the left edge of the viewport (desktop only).
  * The active item tracks the section currently in view; clicking smooth-scrolls
  * to it.
  */
-const DEFAULT_HREF = ITEMS[0]?.href ?? "";
-
 export function HomeLineNav() {
   const [activeHref, setActiveHref] = useState<string>(DEFAULT_HREF);
 
   useEffect(() => {
-    const sections = ITEMS.map((item) => ({
-      item,
-      el: document.getElementById(item.href.slice(1)),
-    })).filter(
-      (s): s is { item: LineNavItem; el: HTMLElement } => s.el !== null,
-    );
+    let frame = 0;
 
-    const onScroll = () => {
-      // A section is "active" once its top clears the upper third of the
-      // viewport (below the sticky header). The last item wins when the page
-      // is scrolled to the very bottom.
-      const threshold = window.innerHeight * 0.35;
-      let current = DEFAULT_HREF;
+    const measure = () => {
+      frame = 0;
 
-      for (const { item, el } of sections) {
-        if (el.getBoundingClientRect().top <= threshold) {
-          current = item.href;
-        }
-      }
+      // Sections are resolved on every measurement rather than once on mount:
+      // the ones behind a Suspense boundary (Insights, Contributions) only
+      // exist once the server stream finishes, which can be after hydration.
+      const sections = ITEMS.flatMap((item) => {
+        const el = document.getElementById(item.href.slice(1));
+        if (!el) return [];
 
-      if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 4
-      ) {
-        current = ITEMS[ITEMS.length - 1]?.href ?? DEFAULT_HREF;
-      }
+        const rect = el.getBoundingClientRect();
+        return [
+          {
+            href: item.href,
+            top: rect.top,
+            hasBox: rect.width > 0 || rect.height > 0,
+          },
+        ];
+      });
 
-      setActiveHref(current);
+      setActiveHref(
+        pickActiveHref(sections, {
+          viewportHeight: window.innerHeight,
+          atBottom:
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 4,
+        }),
+      );
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    // One measurement per frame: scroll events can fire faster than layout.
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+
+    // Content that arrives late (streamed Suspense boundaries, LazyRender
+    // swapping a placeholder for the real markup) moves every section below it
+    // without emitting a scroll event, so re-measure when the page resizes.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
     };
   }, []);
 

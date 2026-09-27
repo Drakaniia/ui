@@ -54,6 +54,11 @@ export async function POST(request: Request) {
     const { email, message, name, turnstileToken } = result.data;
 
     // --- Turnstile verification ---
+    // Only send remoteip when it's a real IP; a malformed value (e.g. the
+    // "anonymous" fallback) can make Siteverify reject the whole request.
+    const isValidIp =
+      /^(\d{1,3}\.){3}\d{1,3}$/.test(identifier) ||
+      /^[0-9a-fA-F:]+$/.test(identifier);
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
     if (!turnstileSecret) {
       console.error("TURNSTILE_SECRET_KEY is not configured");
@@ -75,7 +80,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           secret: turnstileSecret,
           response: turnstileToken,
-          remoteip: identifier,
+          ...(isValidIp ? { remoteip: identifier } : {}),
         }),
       });
       if (!turnstileResult.ok) {

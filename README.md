@@ -1,7 +1,7 @@
 # Portfolio Website
 
 <div align="center">
-  <img src="docs/images/github-heading.jpg" alt="Project Overview" width="100%" />
+  <img src="package/docs/images/github-heading.jpg" alt="Project Overview" width="100%" />
 
   <br />
 
@@ -30,15 +30,15 @@ A minimal, high-performance portfolio and blog built with **Next.js 16 (App Rout
 ### Desktop & Mobile
 
 <div align="center">
-  <img src="docs/images/github-desktop-mockup.jpg" alt="Desktop Preview" width="100%" />
+  <img src="package/docs/images/github-desktop-mockup.jpg" alt="Desktop Preview" width="100%" />
   <br /><br />
-  <img src="docs/images/github-mobile-mockup.jpg" alt="Mobile Preview" width="100%" />
+  <img src="package/docs/images/github-mobile-mockup.jpg" alt="Mobile Preview" width="100%" />
 </div>
 
 ### Responsive Design
 
 <div align="center">
-  <img src="docs/images/github-experience-section.png" alt="Responsive Experience Section" width="100%" />
+  <img src="package/docs/images/github-experience-section.png" alt="Responsive Experience Section" width="100%" />
 </div>
 
 ---
@@ -176,25 +176,36 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 A quick look at the top-level directory structure:
 
 ```
-Portfolio-Website/
-├── actions/        # Server actions for mutations/data
-├── app/            # Next.js App Router (pages & layouts)
-├── components/     # React components (atomic: ui, common, layout)
-│   ├── common/     # Reusable business components (cards, icons)
-│   ├── layout/     # Structural components (Header, Footer)
-│   ├── ui/         # Shadcn UI primitives
-│   └── mdx/        # MDX-specific components
-├── config/         # Static configuration (site, nav, SEO)
-├── features/       # Feature-based modules (blog, projects, home)
-│   ├── blog/       # Blog logic, components, and content
-│   ├── projects/   # Portfolio projects data and components
-│   └── home/       # Landing page sections
-├── hooks/          # Custom React hooks (useMedia, useDebounce)
-├── lib/            # Shared utilities (utils, config)
-├── public/         # Static assets (images, fonts)
-├── styles/         # Global styles & Tailwind setup
-└── types/          # TypeScript type definitions
+Portfolio-Web-v4/
+├── src/                    # All application source
+│   ├── app/                # Next.js App Router (pages, layouts, route handlers)
+│   ├── actions/            # Server actions for mutations/data
+│   ├── components/         # React components (atomic: ui, common, layout, fuma, mdx)
+│   ├── features/           # Feature-based modules (blog, projects, home, …)
+│   │   ├── blog/           # Blog logic, components, and content
+│   │   ├── projects/       # Portfolio projects data and components
+│   │   └── home/           # Landing page sections
+│   ├── hooks/              # Custom React hooks (useMedia, useDebounce)
+│   ├── lib/                # Shared utilities (config, auth, prisma, ui, …)
+│   ├── styles/             # Global styles & Tailwind setup
+│   ├── types/              # TypeScript type definitions
+│   ├── generated/          # Build-time codegen (prefetch manifest)
+│   └── source.config.ts    # fumadocs-mdx content collections
+│
+├── package/                # Non-application tooling
+│   ├── docs/               # README screenshots
+│   ├── prisma/             # Prisma schema + migrations
+│   ├── generated/prisma/   # Generated Prisma client (gitignored)
+│   ├── reports/            # Lighthouse reports (gitignored)
+│   └── scripts/            # Dev/build/verification scripts
+│
+├── public/                 # Static assets (images, icons, favicons) — must stay at root
+├── .source/                # Generated fumadocs-mdx output (gitignored)
+├── package.json  next.config.mjs  tsconfig.json  prisma.config.ts
+└── components.json  postcss.config.mjs  eslint.config.mjs  vercel.json
 ```
+
+> **Why `src/` and `public/` stay at the root:** Next.js only discovers the App Router at `<root>/app` or `<root>/src/app`, and serves `public/` exclusively from the project root. Config files (`package.json`, `next.config.mjs`, `tsconfig.json`) and `.env.*` must also remain at the root.
 
 ---
 
@@ -223,6 +234,6 @@ Special thanks to the open-source community and the creators of these tools:
 
 <div align="center">
   <a href="https://drakaniia.com/contact">
-    <img src="docs/images/github-contact.jpg" alt="Contact Me" width="100%" />
+    <img src="package/docs/images/github-contact.jpg" alt="Contact Me" width="100%" />
   </a>
 </div>

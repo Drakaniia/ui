@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 
-const file = process.argv[2] ?? 'reports/lighthouse-home.json';
+const file = process.argv[2] ?? 'package/reports/lighthouse-home.json';
 const j = JSON.parse(readFileSync(file, 'utf8'));
 
 console.log('=== URL:', j.finalDisplayedUrl || j.finalUrl, '===');

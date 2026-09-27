@@ -17,7 +17,7 @@ package-lock.json
 coverage
 
 # lighthouse reports
-reports/
+/package/reports/
 
 # next.js
 .next/
@@ -55,7 +55,7 @@ QUICK_REFERENCE.md
 posthog-setup-report.md
 
 
-/generated/prisma
+/package/generated/prisma
 /.source
 /.omo
 /.freebuff

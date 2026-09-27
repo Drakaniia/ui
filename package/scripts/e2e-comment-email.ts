@@ -6,7 +6,7 @@
  *   resend   - list recent emails from the Resend API
  *   cleanup  - remove test comments/sessions/user created by `run`
  */
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../../src/lib/prisma";
 
 const TEST_MARKER = "[comment-email-e2e]";
 const BASE_URL = process.env.E2E_BASE_URL || "http://localhost:3000";

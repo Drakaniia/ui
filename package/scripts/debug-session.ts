@@ -1,4 +1,4 @@
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../../src/lib/prisma";
 // better-call doesn't expose its internal crypto module via the package
 // exports map, so import the file directly.
 import {

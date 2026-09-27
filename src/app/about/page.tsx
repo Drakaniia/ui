@@ -1,4 +1,4 @@
-import Contact from "@/components/layout/main/Contact";
+﻿import Contact from "@/components/layout/main/Contact";
 import { DocsLayout } from "@/components/fuma/DocsLayout";
 import { DocsBody, DocsPage } from "@/components/fuma/DocsPage";
 import Title from "@/components/layout/main/Title";
@@ -19,7 +19,7 @@ import ImageWithLoader from "@/components/common/ImageWithLoader";
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
-  console.error("⚠️ HEAD configuration is missing or empty");
+  console.error("ΓÜá∩╕Å HEAD configuration is missing or empty");
 }
 
 // Define the current page for SEO configuration

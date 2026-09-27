@@ -73,7 +73,8 @@ export default async function AboutMePage() {
   // page footer read as one figure. Only one image is needed across
   // breakpoints.
   const defaultImage = "/images/about/profile-banner.png";
-  const portraitImage = pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
+  const portraitImage =
+    pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
     "Alistair Ybanez, a Software Engineer based in Bislig City, Surigao del Sur";

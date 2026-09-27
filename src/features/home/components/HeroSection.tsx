@@ -237,7 +237,7 @@ export default function HeroSection() {
           <div className="w-full lg:col-span-1">
             <div className="hidden lg:block relative h-full w-full">
               <ImageWithLoader
-                src="/images/home/hero-desktop.jpg"
+                src="/images/profile.jpeg"
                 alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
                 fill
                 priority
@@ -248,15 +248,14 @@ export default function HeroSection() {
             </div>
 
             {/* Mobile Image (LCP on <lg viewports) */}
-            <div className="block lg:hidden relative w-full">
+            <div className="block lg:hidden relative aspect-4/3 w-full">
               <ImageWithLoader
-                src="/images/about/about-me-desktop.jpg"
+                src="/images/profile.jpeg"
                 alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
-                width={1000}
-                height={750}
+                fill
                 priority
                 fetchPriority="high"
-                className="aspect-4/3 w-full object-cover"
+                className="object-cover object-top"
                 sizes="100vw"
               />
             </div>

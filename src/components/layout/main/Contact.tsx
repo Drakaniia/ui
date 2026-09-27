@@ -13,7 +13,12 @@ interface ContactMeProps {
   buttonText?: string;
   showSocialLinks?: boolean;
   backgroundImage?: string;
+  portraitImage?: string;
 }
+
+// Same portrait the /about banner paints, so the footer figure matches the
+// page banner instead of shipping a second, different cutout.
+const DEFAULT_PORTRAIT = "/images/about/profile-banner.png";
 
 const Contact = ({
   className = "",
@@ -22,6 +27,7 @@ const Contact = ({
   buttonText = "Contact Me",
   showSocialLinks = false,
   backgroundImage = "/images/background.webp",
+  portraitImage = DEFAULT_PORTRAIT,
 }: ContactMeProps) => {
   return (
     <section
@@ -30,18 +36,22 @@ const Contact = ({
       // never participates in layout (no CLS) and never competes for LCP.
       // Previously a lazy next/image `fill` image here scored CLS 0.76 and
       // became the LCP element on /projects and /blog.
-      className={`relative mx-auto flex max-w-2xl flex-col bg-cover bg-center px-6 pt-16 lg:mx-0 lg:max-w-none lg:flex-row lg:items-center lg:pt-0 ${className}`}
+      // Vertical padding lives on the text column, not the section, so the
+      // portrait can still bleed to the section's bottom edge like the /about
+      // banner. Padding below the figure would expose the photo's own lower
+      // crop as a floating hard edge.
+      className={`relative mx-auto flex max-w-2xl flex-col bg-cover bg-center px-6 lg:mx-0 lg:max-w-none lg:flex-row lg:items-stretch lg:px-10 ${className}`}
       style={{ backgroundImage: `url("${backgroundImage}")` }}
       aria-labelledby="contact-heading"
     >
-      <div className="w-full flex-auto px-6 text-center sm:text-left">
+      <div className="w-full flex-auto py-12 text-center sm:text-left lg:self-center lg:py-16">
         <h2
           id="contact-heading"
-          className="text-white z-10 text-center text-4xl font-semibold tracking-tight text-pretty sm:text-left sm:text-5xl"
+          className="text-white z-10 text-center text-3xl font-semibold tracking-tight text-pretty sm:text-left sm:text-4xl lg:text-5xl"
         >
           {heading}
         </h2>
-        <p className="text-white/80 mt-6 text-center text-lg/8 text-pretty sm:text-left sm:text-lg">
+        <p className="text-white/80 mt-4 text-center text-base/7 text-pretty sm:mt-6 sm:text-left sm:text-lg">
           {description}
         </p>
 
@@ -95,15 +105,21 @@ const Contact = ({
           </div>
         )}
       </div>
-      <div className="flex-none">
-        <ImageWithLoader
-          alt="Professional headshot of Alistair, a Software Engineer"
-          src="/images/contact-me-nobg.png"
-          width={400}
-          height={400}
-          className="z-10 h-96 w-full object-contain lg:aspect-square lg:h-auto lg:max-w-sm"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-        />
+      <div className="flex-none lg:w-[26rem] lg:translate-x-8 xl:w-[28rem] xl:translate-x-10">
+        {/* Mirrors the /about banner: the portrait is contained inside a
+            fixed-height box pinned to the section's bottom edge, so the
+            photo's own top margin becomes the space above the figure.
+            `min-h` keeps the figure at a readable size on wide screens where
+            the text column alone is shorter than the portrait. */}
+        <div className="relative mx-auto h-72 w-full max-w-64 sm:h-80 sm:max-w-72 lg:h-full lg:min-h-[26rem] lg:max-w-none">
+          <ImageWithLoader
+            alt="Portrait of Alistair, a Software Engineer"
+            src={portraitImage}
+            fill
+            className="object-contain object-bottom"
+            sizes="(max-width: 1024px) 288px, (max-width: 1280px) 448px, 480px"
+          />
+        </div>
       </div>
     </section>
   );

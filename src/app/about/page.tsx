@@ -1,4 +1,4 @@
-﻿import Contact from "@/components/layout/main/Contact";
+import Contact from "@/components/layout/main/Contact";
 import { DocsLayout } from "@/components/fuma/DocsLayout";
 import { DocsBody, DocsPage } from "@/components/fuma/DocsPage";
 import Title from "@/components/layout/main/Title";
@@ -19,7 +19,7 @@ import ImageWithLoader from "@/components/common/ImageWithLoader";
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
-  console.error("ΓÜá∩╕Å HEAD configuration is missing or empty");
+  console.error("⚠️ HEAD configuration is missing or empty");
 }
 
 // Define the current page for SEO configuration
@@ -69,44 +69,35 @@ export default async function AboutMePage() {
   const pageData = page.data as MDXPageData;
   const MDX = pageData.body;
   const title = pageData.title;
-  const defaultImage = "/images/about/about-me-desktop.jpg";
-  const imageUrlDesktop =
-    pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
-  const imageUrlMobile =
-    pageData.imageUrlMobile ?? pageData.imageUrl ?? defaultImage;
+  // Same portrait the Contact/footer section shows, so the banner and the
+  // page footer read as one figure. Only one image is needed across
+  // breakpoints.
+  const defaultImage = "/images/about/profile-banner.png";
+  const portraitImage = pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =
     pageData.imageAlt ??
-    "Professional headshot of Alistair, a Software Engineer based in Bislig City, Surigao del Sur";
+    "Alistair Ybanez, a Software Engineer based in Bislig City, Surigao del Sur";
 
   return (
     <>
       <Divider short={true} />
       <div className="mx-auto flex flex-col">
-        <div className="relative">
-          {/* Mobile Image (LCP on <md viewports) */}
-          <div className="md:hidden">
+        {/* Banner: the same decorative texture the Contact/footer section
+            uses, painted as a CSS background so it never enters the layout or
+            competes for LCP. The portrait sits on top, contained inside a
+            fixed-height box and pinned to the bottom edge, so the photo's own
+            top margin becomes the spacing above the figure. */}
+        <div
+          className="relative w-full overflow-hidden bg-cover bg-center bg-[#101f22]"
+          style={{ backgroundImage: 'url("/images/background.webp")' }}
+        >
+          <div className="relative mx-auto h-56 w-full max-w-3xl sm:h-64 md:h-72">
             <ImageWithLoader
               alt={imageAlt}
-              src={imageUrlMobile}
-              width={1000}
-              height={750}
-              className="aspect-4/3 w-full object-cover"
-              sizes="100vw"
-              priority
-              fetchPriority="high"
-            />
-          </div>
-          {/* Desktop Image (LCP on md+ viewports). Eager so the largest
-              image paints as soon as bytes arrive; ImageWithLoader's spinner
-              + opacity fade only blocks LCP for non-priority images. */}
-          <div className="hidden md:block">
-            <ImageWithLoader
-              alt={imageAlt}
-              src={imageUrlDesktop}
-              width={1000}
-              height={500}
-              className="w-full object-cover md:h-auto md:max-h-96"
-              sizes="100vw"
+              src={portraitImage}
+              fill
+              className="object-contain object-bottom"
+              sizes="(max-width: 768px) 100vw, 768px"
               priority
               fetchPriority="high"
             />

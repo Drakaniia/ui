@@ -8,7 +8,7 @@ export {
   AUTHOR,
 } from "./site";
 
-export { USER } from "./user";
+export { USER, INTRO, TAGLINE, TAGLINE_META } from "./user";
 
 export { TECH_STACK } from "./tech-stack";
 

@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
 import Web from "@/features/about/components/Web";
+import Intro from "@/features/about/components/Intro";
 import LastModified from "@/components/common/LastModified";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 
@@ -122,7 +123,10 @@ export default async function AboutMePage() {
               tableOfContent={{ bannerEnabled: false }}
             >
               <DocsBody prose={false}>
-                <MDX code={MDX} components={{ ...getMDXComponents(), Web }} />
+                <MDX
+                  code={MDX}
+                  components={{ ...getMDXComponents(), Web, Intro }}
+                />
               </DocsBody>
             </DocsPage>
           </DocsLayout>

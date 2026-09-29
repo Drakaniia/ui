@@ -1,5 +1,13 @@
 import type { User } from "@/types";
 
+// --- Positioning copy ---
+// Single source of truth for the intro sentences. The hero (via USER.heroTagline),
+// the About page intro, and the Home meta description all read from these, so the
+// wording can never drift between them.
+export const INTRO = "Software Engineer based in Bislig City, Surigao del Sur.";
+export const TAGLINE =
+  "Passionate about building innovative and unique web applications, combining seamless design with efficient backend solutions, and ensuring practical, user-friendly experiences.";
+
 // --- User ---
 export const USER: User = {
   firstName: "Alistair",
@@ -37,11 +45,8 @@ I specialize in building high-quality web and mobile apps using modern technolog
 
 Connect with me to learn more about my work and projects!
 `,
-  // Mirrors the intro sentences in src/features/about/content/about.mdx — keep in sync
-  heroTagline: [
-    "Software Engineer based in Bislig City, Surigao del Sur.",
-    "Passionate about exploring new technologies and turning ideas into reality through clean architecture, thoughtful design, and production-ready development.",
-  ],
+  // Rendered in the hero; the About page reuses the same constants via its Intro component.
+  heroTagline: [INTRO, TAGLINE],
   avatar: "/images/about/about-me-desktop.jpg",
   ogImage: "/images/open-graph-image.jpg",
   namePronunciationUrl: "",
@@ -73,3 +78,11 @@ Connect with me to learn more about my work and projects!
   ],
   dateCreated: "2025-12-11", // YYYY-MM-DD
 };
+
+// Condensed form of TAGLINE for meta descriptions, which are truncated at 160
+// characters. Role + clauses are pulled from the same copy as the tagline above.
+export const TAGLINE_META = [
+  USER.jobTitle,
+  "building innovative and unique full-stack web apps —",
+  "seamless design, efficient backends, and user-friendly experiences.",
+].join(" ");

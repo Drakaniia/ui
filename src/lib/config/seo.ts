@@ -1,5 +1,8 @@
 import type { HeadType } from "@/types";
 import { truncate } from "@/lib/utils";
+// Imported from the module directly (not the barrel) so this file can also be
+// re-exported by @/lib/config without creating an import cycle.
+import { TAGLINE_META } from "@/lib/config/user";
 
 // --- SEO ---
 export const KEYWORDS = [
@@ -61,9 +64,7 @@ export const HEAD: HeadType[] = [
   {
     page: "Home",
     title: truncate("Alistair | AI Engineer & Design Engineer"),
-    description: truncate(
-      "AI Engineer & Design Engineer building full-stack applications with AI. Clean architecture, thoughtful design, and production-ready development.",
-    ),
+    description: truncate(TAGLINE_META),
     slug: "/",
   },
   {
@@ -94,7 +95,7 @@ export const HEAD: HeadType[] = [
     page: "Blog",
     title: truncate("Blog | AI Engineering Insights"),
     description: truncate(
-      "Thoughts on exploring new technologies and turning ideas into reality through code.",
+      "Writing on AI and design engineering — building innovative web apps with seamless design, efficient backends, and practical, user-friendly experiences.",
     ),
     slug: "/blog",
   },

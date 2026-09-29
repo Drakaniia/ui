@@ -27,10 +27,12 @@ export const DEFAULT_LABELS: Labels = {
   },
 };
 
+// Heatmap ramp — light mode warms from light grey through yellow orange to
+// light red; dark mode keeps the previous monochrome scale (see tokens.css).
 export const THEME = cn(
-  'data-[level="0"]:fill-muted-foreground/5',
-  'data-[level="1"]:fill-muted-foreground/20',
-  'data-[level="2"]:fill-muted-foreground/40',
-  'data-[level="3"]:fill-muted-foreground/60',
-  'data-[level="4"]:fill-muted-foreground/80',
+  'data-[level="0"]:fill-heatmap-0',
+  'data-[level="1"]:fill-heatmap-1',
+  'data-[level="2"]:fill-heatmap-2',
+  'data-[level="3"]:fill-heatmap-3',
+  'data-[level="4"]:fill-heatmap-4',
 );

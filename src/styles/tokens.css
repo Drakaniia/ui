@@ -65,8 +65,8 @@
   /* red-600 */
   --destructive: oklch(0.577 0.245 27.325);
 
-  /* blue-700 */
-  --link: oklch(0.488 0.243 264.376);
+  /* #f2635b deepened toward the foreground (oklch L≈0.52) so links clear AA on white */
+  --link: color-mix(in oklab, var(--brand-red) 60%, var(--foreground));
 
   /* zinc-50 */
   --code: oklch(0.985 0 0);
@@ -119,15 +119,29 @@
   --dropdown-closing-translate-y: -4px;
   --dropdown-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Brand swatches (--brand-gray/orange/red) are defined in
+     src/lib/config/palette.ts and injected by the root layout. Everything
+     below is derived from them, so re-theming happens in that one file. */
+
+  /* GitHub contributions heatmap ramp — light grey → yellow orange → light red */
+  --heatmap-0: var(--brand-gray);
+  --heatmap-1: color-mix(in oklab, var(--brand-orange) 40%, var(--background));
+  --heatmap-2: var(--brand-orange);
+  --heatmap-3: color-mix(in oklab, var(--brand-red) 45%, var(--brand-orange));
+  --heatmap-4: var(--brand-red);
+
+  /* Pale warm wash used behind attention callouts (markdown) */
+  --attention-bg: color-mix(in oklab, var(--brand-orange) 18%, var(--background));
+
   /* Custom colors */
   /* blue #0072e4 */
   --highlight-blue: oklch(0.55 0.19 250);
-  /* yellow/gold #c78f00 */
-  --highlight-yellow: oklch(0.65 0.15 75);
+  /* deep orange derived from yellow orange #f7c873 — text/border safe (≈5.5:1 on white) */
+  --highlight-yellow: oklch(0.53 0.14 58);
   /* gray #6b6b6b */
   --highlight-gray: oklch(0.48 0 0);
-  /* red #c70000 */
-  --highlight-red: oklch(0.52 0.23 25);
+  /* light red #f2635b, deepened for text/border legibility */
+  --highlight-red: color-mix(in oklab, var(--brand-red) 62%, var(--foreground));
 
   /* Chart colors */
   --chart-background: transparent;
@@ -214,8 +228,8 @@
   /* red-700 */
   --destructive: oklch(0.505 0.213 27.518);
 
-  /* blue-500 */
-  --link: oklch(0.623 0.214 259.815);
+  /* brand red, lifted for the dark background (≈6:1 on teal-black) */
+  --link: var(--brand-red);
 
   /* #1a2127 - accent */
   --code: #1a2127;
@@ -238,6 +252,21 @@
   --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
 
   --header-height: 3.5rem;
+
+  /* Warm accents, tuned for the dark background: the swatches are lifted
+     rather than darkened, so the same hues read brightly on teal-black. */
+  --highlight-yellow: var(--brand-orange);
+  --highlight-red: var(--brand-red);
+  --attention-bg: color-mix(in oklab, var(--brand-orange) 14%, var(--background));
+
+  /* Heatmap ramp — dim warm steps mixed into the page background. The mix
+     percentages rise so perceived brightness rises with every level (orange is
+     brighter than red, so the red steps need to be mixed in much harder). */
+  --heatmap-0: var(--brand-gray);
+  --heatmap-1: color-mix(in oklab, var(--brand-orange) 35%, var(--background));
+  --heatmap-2: color-mix(in oklab, var(--brand-orange) 58%, var(--background));
+  --heatmap-3: color-mix(in oklab, var(--brand-red) 85%, var(--background));
+  --heatmap-4: var(--brand-red);
 
   /* Chart colors - dark */
   --chart-background: transparent;

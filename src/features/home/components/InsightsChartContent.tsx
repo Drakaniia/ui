@@ -15,8 +15,9 @@ export function InsightsChartContent({
     <LineChart
       className={cn(
         "sm:aspect-3/1!",
-        "[--chart-1:var(--color-zinc-900)] [--chart-2:var(--color-zinc-400)]",
-        "dark:[--chart-1:var(--color-zinc-100)] dark:[--chart-2:var(--color-zinc-600)]",
+        // The brand swatches are tuned per theme in the site config, so the
+        // chart no longer needs its own light/dark overrides.
+        "[--chart-1:var(--color-brand-red)] [--chart-2:var(--color-brand-orange)]",
       )}
       data={series}
       margin={{ top: 16, right: 32, bottom: 40, left: 32 }}

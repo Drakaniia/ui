@@ -31,6 +31,18 @@
   --color-selection: var(--selection);
   --color-selection-foreground: var(--selection-foreground);
 
+  /* Warm accent swatches */
+  --color-brand-gray: var(--brand-gray);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-red: var(--brand-red);
+
+  /* Contribution heatmap ramp */
+  --color-heatmap-0: var(--heatmap-0);
+  --color-heatmap-1: var(--heatmap-1);
+  --color-heatmap-2: var(--heatmap-2);
+  --color-heatmap-3: var(--heatmap-3);
+  --color-heatmap-4: var(--heatmap-4);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 

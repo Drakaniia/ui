@@ -31,7 +31,7 @@
   --bgColor-subtle: var(--muted);
   --bgColor-inset: var(--muted);
   --bgColor-emphasis: var(--primary);
-  --bgColor-attention-muted: #fff8c5;
+  --bgColor-attention-muted: var(--attention-bg);
   --bgColor-neutral-muted: var(--muted);
 
   /* Border */

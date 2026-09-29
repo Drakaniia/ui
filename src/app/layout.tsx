@@ -14,6 +14,7 @@ import {
   KEYWORDS,
   META_THEME_COLORS,
   OPEN_GRAPH,
+  PALETTE_CSS,
   SITE_INFO,
 } from "@/lib/config";
 
@@ -207,6 +208,14 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <link rel="preconnect" href="https://i.ytimg.com" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+        {/* Brand accent swatches, sourced from the site config so the whole
+            palette can be re-themed from one file. tokens.css derives the
+            heatmap ramp, links and highlights from these variables. */}
+        <style
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Injecting palette custom properties
+          dangerouslySetInnerHTML={{ __html: PALETTE_CSS }}
+        />
 
         {/* Inline theme bootstrap — runs before first paint to avoid a flash.
             The redundant base64 duplicate was removed so `data:` could be

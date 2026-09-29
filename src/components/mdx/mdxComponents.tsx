@@ -25,6 +25,7 @@ import {
 } from "./codeblock";
 import FigmaEmbed from "./figma-embed";
 import BehanceEmbed from "./behance-embed";
+import { Paragraph } from "./paragraph";
 
 function CustomLink(props: AnchorHTMLAttributes<HTMLAnchorElement>) {
   const href = props.href || "#";
@@ -122,15 +123,7 @@ const defaultMdxComponents = {
   a: CustomLink,
   Link: CustomLink,
   img: Image,
-  p: (props: HTMLAttributes<HTMLParagraphElement>) => (
-    <p
-      className={cn(
-        "leading-7.5! text-pretty text-foreground/80 dark:text-foreground/60 text-base font-normal my-4",
-        props.className,
-      )}
-      {...props}
-    />
-  ),
+  p: Paragraph,
   h1: (props: HTMLAttributes<HTMLHeadingElement>) => (
     <Heading as="h1" {...props} />
   ),

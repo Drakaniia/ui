@@ -4,12 +4,7 @@ import { cn } from "@/lib/utils";
 import type { StyleWithCssVars } from "@/lib/ui/css-vars";
 
 export type CalloutType =
-  | "info"
-  | "warn"
-  | "error"
-  | "success"
-  | "warning"
-  | "idea";
+  "info" | "warn" | "error" | "success" | "warning" | "idea";
 
 const iconClass = "size-5 -me-0.5 fill-(--callout-color) text-fd-card";
 

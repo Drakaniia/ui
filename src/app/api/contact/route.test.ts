@@ -33,11 +33,7 @@ function makeRequest(body?: unknown, ip = "192.168.1.1") {
 }
 
 type SiteverifyBehavior =
-  | "ok"
-  | "fail"
-  | "http-error"
-  | "invalid-json"
-  | "network-error";
+  "ok" | "fail" | "http-error" | "invalid-json" | "network-error";
 type FormspreeBehavior = "ok" | "fail" | "http-error" | "network-error";
 
 interface FetchPlan {

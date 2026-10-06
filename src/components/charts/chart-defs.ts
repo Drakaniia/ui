@@ -1,9 +1,4 @@
-import {
-  Children,
-  isValidElement,
-  type ReactElement,
-  type ReactNode,
-} from "react";
+import type { ReactElement } from "react";
 
 export function getChartChildComponentName(child: ReactElement): string {
   const childType = child.type as { displayName?: string; name?: string };
@@ -34,21 +29,4 @@ export function isGradientDefComponent(child: ReactElement): boolean {
     name === "LinearGradient" ||
     name === "RadialGradient"
   );
-}
-
-export function isChartDefsComponent(child: ReactElement): boolean {
-  return isPatternDefComponent(child) || isGradientDefComponent(child);
-}
-
-/**
- * Collect chart-def children (gradient / pattern defs) from React children.
- */
-export function collectChartDefsChildren(children: ReactNode): ReactElement[] {
-  const defNodes: ReactElement[] = [];
-  Children.forEach(children, (child) => {
-    if (isValidElement(child) && isChartDefsComponent(child)) {
-      defNodes.push(child);
-    }
-  });
-  return defNodes;
 }

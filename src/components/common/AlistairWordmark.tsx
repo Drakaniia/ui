@@ -32,13 +32,6 @@ export function AlistairWordmark(props: React.ComponentProps<"svg">) {
   );
 }
 
-/**
- * Returns the raw SVG markup for the wordmark (e.g. for OG images).
- */
-export function getAlistairWordmarkSVG(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 1504 256"><path fill="currentColor" d="${WORDMARK_PATH}"/></svg>`;
-}
-
 // ── Interactive Footer Wordmark ──────────────────────────────────────────
 
 const VIEWBOX_WIDTH = 1504; // 47 cols × 32px

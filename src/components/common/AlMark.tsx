@@ -19,13 +19,6 @@ export function AlMark(props: React.ComponentProps<"svg">) {
   );
 }
 
-/**
- * Returns the raw SVG markup for the AL mark (e.g. for OG images, etc.)
- */
-export function getAlMarkSVG(): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 512 256"><path fill="currentColor" d="${AL_PATH}"/></svg>`;
-}
-
 // ── Pixel grid definitions ──────────────────────────────────────────────
 
 const CELL = 32;

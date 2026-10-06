@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev --turbopack",
-    "predev": "tsx package/scripts/generate-prefetch-manifest.ts",
     "build": "prisma generate && prisma migrate deploy && next build",
-    "prebuild": "tsx package/scripts/generate-prefetch-manifest.ts",
     "start": "next start",
     "preview": "next build && next start",
     "db:generate": "prisma generate",

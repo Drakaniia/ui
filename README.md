@@ -189,7 +189,6 @@ Portfolio-Web-v4/
 │   ├── lib/                # Shared utilities (config, auth, prisma, ui, …)
 │   ├── styles/             # Global styles & Tailwind setup
 │   ├── types/              # TypeScript type definitions
-│   ├── generated/          # Build-time codegen (prefetch manifest)
 │   └── source.config.ts    # fumadocs-mdx content collections
 │
 ├── package/                # Non-application tooling

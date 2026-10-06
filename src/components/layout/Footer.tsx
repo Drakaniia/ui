@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 // Kept as a literal (like chanhdai.com's footer) so the title block always
 // shows the production domain even when `NEXT_PUBLIC_APP_URL` points at
 // localhost during development.
-const SITE_TITLE = "drakaniia.com";
+const SITE_TITLE = "alistair.runs-on.dev";
 
 const STACK = [
   "TypeScript",

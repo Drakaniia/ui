@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/navigation-menu";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 import type { FC } from "react";
 import React, { memo, useCallback } from "react";
 import AboutMenu from "./about/AboutMenu";
@@ -74,12 +75,14 @@ const Desktop: FC<Props> = memo(({ activePath }) => {
 
       return (
         <NavigationMenuItem key={link.href}>
-          <NavigationMenuLink
-            href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
-            className={cn(navBase)}
-          >
-            {link.label}
+          <NavigationMenuLink asChild>
+            <Link
+              href={link.href}
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={cn(navBase)}
+            >
+              {link.label}
+            </Link>
           </NavigationMenuLink>
         </NavigationMenuItem>
       );

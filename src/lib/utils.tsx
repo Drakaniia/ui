@@ -40,6 +40,5 @@ export { getContextAroundMatch } from "./search/context";
 export { highlightMatches } from "./component/highlight";
 export { renderMarkdownContent } from "./component/markdown";
 
-// Environment & Analytics Utilities
-export { validateEnv, type Env } from "./analytics/env";
+// Analytics Utilities
 export { trackEvent, captureException, type Event } from "./analytics/tracking";

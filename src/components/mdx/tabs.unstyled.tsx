@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import * as Primitive from "@radix-ui/react-tabs";
+import { Tabs as Primitive } from "radix-ui";
 import { mergeRefs } from "@/lib/utils";
 
 type ChangeListener = (v: string) => void;

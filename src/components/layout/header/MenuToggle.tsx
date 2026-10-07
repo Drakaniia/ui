@@ -12,7 +12,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { IconSwap, IconSwapItem } from "@/components/icon-swap";
 import { NAVIGATION_LINKS } from "@/lib/config";
-import * as PopoverPrimitive from "@radix-ui/react-popover";
+import { Popover as PopoverPrimitive } from "radix-ui";
 import { MenuIcon, XIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";

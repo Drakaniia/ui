@@ -1,4 +1,5 @@
 import fs from "fs";
+import path from "path";
 
 import { formatDate } from "@/lib/utils";
 
@@ -170,4 +171,25 @@ export function companyMdxToLLMText(
   }
 
   return formatCompanyPositions(positions, headingLevel);
+}
+
+/**
+ * Resolves a content source page's file and returns its company/position MDX
+ * as plain text for the LLM endpoints. Falls back to `fallbackFile` when the
+ * page (or its file path) is unavailable. Shared by /experience and
+ * /education, which differ only in their source, directory, and file name.
+ */
+export function sourceMdxToLLMText(
+  page: unknown,
+  contentDir: string,
+  fallbackFile: string,
+  label: string,
+  headingLevel?: string,
+): string {
+  const file = (page as { file?: { path?: string } } | undefined)?.file?.path;
+  const filePath = file
+    ? path.join(process.cwd(), contentDir, file)
+    : path.join(process.cwd(), contentDir, fallbackFile);
+
+  return companyMdxToLLMText(filePath, label, headingLevel);
 }

@@ -1,6 +1,4 @@
-import path from "path";
-
-import { companyMdxToLLMText } from "@/lib/content/company-llm";
+import { sourceMdxToLLMText } from "@/lib/content/company-llm";
 import { experienceSource } from "@/features/experience/data/experienceSource";
 
 /**
@@ -11,20 +9,11 @@ import { experienceSource } from "@/features/experience/data/experienceSource";
 export async function getExperienceLLMText(
   headingLevel?: string,
 ): Promise<string> {
-  const page = experienceSource.getPage(["experience"]);
-  if (!page) return "";
-
-  const pageWithFile = page as typeof page & { file?: { path?: string } };
-  const filePath = pageWithFile.file?.path
-    ? path.join(
-        process.cwd(),
-        "src/features/experience/content",
-        pageWithFile.file.path,
-      )
-    : path.join(
-        process.cwd(),
-        "src/features/experience/content/experience.mdx",
-      );
-
-  return companyMdxToLLMText(filePath, "experience", headingLevel);
+  return sourceMdxToLLMText(
+    experienceSource.getPage(["experience"]),
+    "src/features/experience/content",
+    "experience.mdx",
+    "experience",
+    headingLevel,
+  );
 }

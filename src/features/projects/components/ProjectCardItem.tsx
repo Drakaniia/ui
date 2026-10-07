@@ -63,17 +63,21 @@ export default function ProjectCardItem({
 
   useEffect(() => {
     if (lazy || starsFetched.current) return;
+    if (!item.githubUrl) return;
+
+    const parsed = parseGitHubUrl(item.githubUrl);
+    if (!parsed) return;
+
     starsFetched.current = true;
 
+    const { owner, repo } = parsed;
     const fetchStars = async () => {
-      if (!item.githubUrl) return;
-
-      const parsed = parseGitHubUrl(item.githubUrl);
-      if (!parsed) return;
-
-      const { owner, repo } = parsed;
-      const { stars } = await getGitHubStars(owner, repo);
-      setStars(stars);
+      try {
+        const { stars } = await getGitHubStars(owner, repo);
+        setStars(stars);
+      } catch {
+        // getGitHubStars already falls back to 0 — never crash the card.
+      }
     };
 
     fetchStars();

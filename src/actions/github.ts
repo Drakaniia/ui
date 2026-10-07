@@ -72,29 +72,51 @@ const fetchGitHubStars = cache(
   async (owner: string, repo: string): Promise<number> => {
     const url = `https://api.github.com/repos/${owner}/${repo}`;
 
-    const headers: HeadersInit = {
-      Accept: "application/vnd.github.v3+json",
+    const token = process.env.GITHUB_API_TOKEN?.trim();
+
+    const buildHeaders = (withToken: boolean): HeadersInit => {
+      const headers: Record<string, string> = {
+        Accept: "application/vnd.github.v3+json",
+        // GitHub requires a User-Agent; some runtimes/proxies drop the
+        // default one, surfacing as a 403 that looks like rate limiting.
+        "User-Agent": "Portfolio-Web",
+      };
+      if (withToken && token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+      return headers;
     };
 
-    if (process.env.GITHUB_API_TOKEN) {
-      headers.Authorization = `Bearer ${process.env.GITHUB_API_TOKEN}`;
-    }
+    const fetchOpts = (withToken: boolean) =>
+      ({
+        headers: buildHeaders(withToken),
+        next: { revalidate: ONE_HOUR },
+      }) as RequestInit & { next: { revalidate: number } };
 
-    const response = await fetch(url, {
-      headers,
-      next: { revalidate: ONE_HOUR },
-    });
+    let response = await fetch(url, fetchOpts(true));
+
+    // An expired/revoked (or rate-limited) token must not pin every card to
+    // 0 when the public endpoint would succeed — retry once without it.
+    // ponytail: single retry, no queue/backoff until rate limits are observed
+    if ((response.status === 401 || response.status === 403) && token) {
+      response = await fetch(url, fetchOpts(false));
+    }
 
     if (!response.ok) {
       const errorText = await response.text();
       if (process.env.NODE_ENV === "development") {
-        console.error("GitHub API Error:", errorText);
+        console.error(
+          `GitHub API Error ${response.status} for ${owner}/${repo} (reset: ${response.headers.get("x-ratelimit-reset") ?? "n/a"}):`,
+          errorText,
+        );
       }
-      throw new Error("GitHub API request failed");
+      throw new Error(
+        `GitHub API request failed with status ${response.status}`,
+      );
     }
 
     const data: GitHubRepoResponse = await response.json();
-    return data.stargazers_count;
+    return data.stargazers_count ?? 0;
   },
 );
 

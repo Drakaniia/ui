@@ -29,10 +29,5 @@ export function rateLimit(options?: RateLimitOptions) {
         throw new Error("Rate limit exceeded");
       }
     },
-
-    getUsage: (token: string): number => {
-      const tokenCount = tokenCache.get(token);
-      return tokenCount?.[0] ?? 0;
-    },
   };
 }

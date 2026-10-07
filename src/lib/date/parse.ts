@@ -17,20 +17,3 @@ export function parseDate(dateStr?: string): number {
   const timestamp = new Date(dateToParse).getTime();
   return isNaN(timestamp) ? 0 : timestamp;
 }
-
-/**
- * Gets the most recent date from a list of employment positions to determine sort order
- */
-export function getMostRecentDate(
-  positions: Array<{ employmentPeriod: string }>,
-): Date {
-  const timestamps = positions
-    .map((pos) => parseDate(pos.employmentPeriod))
-    .filter((timestamp) => timestamp !== 0);
-
-  if (timestamps.length === 0) return new Date(0);
-
-  timestamps.sort((a, b) => b - a);
-  const mostRecent = timestamps[0];
-  return new Date(mostRecent ?? 0);
-}

@@ -25,7 +25,7 @@ export { getBaseUrl } from "./string/url";
 
 // Date & Time Utilities
 export { formatDate } from "./date/format";
-export { parseDate, getMostRecentDate } from "./date/parse";
+export { parseDate } from "./date/parse";
 export { calculateDuration } from "./date/duration";
 
 // Networking & Security Utilities

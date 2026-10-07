@@ -12,7 +12,7 @@ export { USER, INTRO, TAGLINE, TAGLINE_META } from "./user";
 
 export { PALETTE, PALETTE_CSS } from "./palette";
 
-export { TECH_STACK } from "./tech-stack";
+export { TECH_STACK, groupByCategory, type TechStackItem } from "./tech-stack";
 
 export {
   NAVIGATION_LINKS,

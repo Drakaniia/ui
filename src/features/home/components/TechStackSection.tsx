@@ -1,4 +1,4 @@
-import { TECH_STACK, groupByCategory } from "@/features/home/data/tech-stack";
+import { TECH_STACK, groupByCategory } from "@/lib/config";
 import TechStackLazy from "./TechStackLazy";
 
 const ID = "stack";

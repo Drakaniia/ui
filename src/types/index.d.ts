@@ -26,14 +26,6 @@ export type SocialLinkType = {
   icon: React.ComponentType<{ className?: string }>;
   label: string;
 };
-export type TechStackType = {
-  key: string;
-  title: string;
-  href: string;
-  categories: string[];
-  theme?: boolean;
-};
-
 export type User = {
   firstName: string;
   lastName: string;

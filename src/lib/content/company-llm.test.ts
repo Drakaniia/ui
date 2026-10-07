@@ -15,7 +15,7 @@ const certificationMdx = `<CompanyMain
   instructor="Raul Lecaros"
   totalHours={70}
   employmentType="Certification"
-  icon="GraduateIcon"
+  icon="GraduationCapIcon"
   skills={["Network Fundamentals", "Security Fundamentals", "Switching"]}
   description={\`The first in a three-course series to build your networking skills.
 
@@ -37,7 +37,7 @@ const degreeMdx = `<CompanyMain
   fromDate="2024-08-01"
   toDate="present"
   employmentType="Student"
-  icon="GraduateIcon"
+  icon="GraduationCapIcon"
   skills={[]}
   description={\`- Currently in my third year of a Bachelor of Science in Information Technology (BSIT).\`}
 />

@@ -1,5 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
-import GlobeIcon from "@/features/experience/icons/globe-icon";
+import { ArrowUpRight, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type CompanyWebsiteProps = {
@@ -32,7 +31,7 @@ export default function CompanyWebsite({
     >
       <dt className="sr-only">Website</dt>
       <dd className="flex items-center justify-center gap-1.5 align-middle">
-        <GlobeIcon className="size-4 align-middle" aria-hidden="true" />
+        <Globe className="size-4 align-middle" aria-hidden="true" />
         <a
           href={companyWebsite}
           target="_blank"

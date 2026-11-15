@@ -161,6 +161,9 @@ export default function Footer() {
             <Link className="link-underline" href="/rss.xml">
               RSS
             </Link>
+            <a className="link-underline" href="https://ui.drakaniia.com">
+              UI library
+            </a>
           </div>
 
           <div className="flex items-center gap-3">

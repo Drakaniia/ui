@@ -4,7 +4,16 @@
   "type": "module",
   "license": "MIT",
   "description": "Copy @drakaniia/ui components into your project.",
-
+  "homepage": "https://ui.drakaniia.com/docs/cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drakaniia/Portfolio_V2.git",
+    "directory": "packages/cli"
+  },
+  "keywords": ["cli", "components", "registry", "react", "tailwindcss"],
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "drakaniia": "./dist/cli.js"
   },
@@ -16,7 +25,7 @@
   },
   "scripts": {
     "build": "bun build src/cli.ts --target node --outfile dist/cli.js",
-
+    "prepack": "bun run build",
     "test": "bun test",
     "check-types": "tsc --noEmit --pretty"
   },

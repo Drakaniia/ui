@@ -131,6 +131,17 @@ jobs:
       - name: Build bin
         run: bun run build && node dist/cli.js --version
 
+      # Lints the tarballs exactly as npm would publish them.
+      - name: publint + attw
+        if: runner.os == 'Linux'
+        working-directory: .
+        run: |
+          mkdir -p .packs
+          (cd packages/ui && npm pack --pack-destination ../../.packs)
+          (cd packages/cli && npm pack --pack-destination ../../.packs)
+          for t in .packs/*.tgz; do bunx publint "$t"; done
+          bunx @arethetypeswrong/cli .packs/drakaniia-ui-*.tgz --profile esm-only --exclude-entrypoints ./theme.css
+
   # Docs site (ui.drakaniia.com): typecheck, build, visual regression of every demo in light + dark.
   # windows-latest matches the committed win32 screenshot baselines.
   docs:

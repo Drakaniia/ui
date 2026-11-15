@@ -1,7 +1,9 @@
 // Builds the drakaniia-registry@1 JSON from packages/ui: r/index.json, r/{name}.json
-// and the pinned snapshot r/v/{version}/{name}.json. Run: bun build.ts [outDir]
+// and the pinned snapshots r/v/{version}/{name}.json. Run: bun build.ts [outDir] [--snapshot]
+// Released versions are frozen in snapshots/{version} (`--snapshot`, run by the release
+// workflow right after `changeset version`) and served as-is forever after.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import config from "../ui/registry.config";
 
@@ -9,7 +11,7 @@ export const FORMAT = "drakaniia-registry@1";
 const UI = resolve(import.meta.dir, "../ui");
 const DOCS = "https://ui.drakaniia.com/docs/components";
 const PEERS = new Set(["react", "react-dom"]);
-
+const SNAPSHOTS = join(import.meta.dir, "snapshots");
 
 export const sha256 = (s: string) =>
   createHash("sha256").update(s.replace(/\r\n/g, "\n")).digest("hex");
@@ -99,11 +101,13 @@ export function buildRegistry(outDir: string) {
     writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`);
   };
   write("index.json", index);
-  for (const item of items) {
-    write(`${item.name}.json`, item);
-    write(`v/${version}/${item.name}.json`, item);
+  for (const item of items) write(`${item.name}.json`, item);
+  if (existsSync(SNAPSHOTS)) cpSync(SNAPSHOTS, join(outDir, "v"), { recursive: true });
+  // Unreleased version: generate its snapshot from source until it is frozen.
+  if (!existsSync(join(SNAPSHOTS, version))) {
+    for (const item of items) write(`v/${version}/${item.name}.json`, item);
+    write(`v/${version}/index.json`, index);
   }
-  write(`v/${version}/index.json`, index);
   return { version, count: items.length };
 }
 
@@ -111,5 +115,8 @@ if (import.meta.main) {
   const out = resolve(process.argv[2] ?? join(import.meta.dir, "dist/r"));
   const { version, count } = buildRegistry(out);
   console.log(`registry ${version}: ${count} items -> ${out}`);
-
+  if (process.argv.includes("--snapshot") && !existsSync(join(SNAPSHOTS, version))) {
+    cpSync(join(out, "v", version), join(SNAPSHOTS, version), { recursive: true });
+    console.log(`froze snapshots/${version}`);
+  }
 }

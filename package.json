@@ -7,9 +7,13 @@
     "build": "bun --filter web build",
     "test": "bun --filter \"*\" test",
     "registry": "bun --filter @drakaniia/registry build",
-
+    "release:version": "changeset version && bun install && bun packages/registry/build.ts --snapshot",
+    "release:publish": "changeset publish",
     "lint": "bun --filter web lint",
     "check-types": "bun --filter \"*\" check-types",
     "format:check": "bun --filter web format:check"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3"
   }
 }

@@ -55,3 +55,4 @@ npx @drakaniia/cli@latest <command>
 
 The CLI reads static JSON from `https://ui.drakaniia.com/r/index.json` and `/r/<name>.json`. Each component page links to its JSON. Exit codes: `0` success, `1` usage or validation error, `2` network or registry error.
 
+Every release is also frozen at `/r/v/<version>`. Pin a project to it with `--registry https://ui.drakaniia.com/r/v/1.0.0` (or the `registry` field in `drakaniia.json`).

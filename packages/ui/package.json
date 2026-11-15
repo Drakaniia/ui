@@ -3,7 +3,25 @@
   "version": "0.0.0",
   "type": "module",
   "license": "MIT",
-  "sideEffects": false,
+  "description": "Dashed, technical React primitives on Radix and Tailwind v4.",
+  "homepage": "https://ui.drakaniia.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drakaniia/Portfolio_V2.git",
+    "directory": "packages/ui"
+  },
+  "keywords": ["react", "radix", "tailwindcss", "components", "ui"],
+  "sideEffects": ["*.css"],
+  "files": ["dist", "src/styles"],
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./cn": { "types": "./dist/lib/cn.d.ts", "default": "./dist/lib/cn.js" },
+      "./theme.css": "./src/styles/theme.css",
+      "./package.json": "./package.json",
+      "./*": { "types": "./dist/components/*.d.ts", "default": "./dist/components/*.js" }
+    }
+  },
   "exports": {
     "./cn": "./src/lib/cn.ts",
     "./theme.css": "./src/styles/theme.css",
@@ -11,6 +29,9 @@
     "./*": "./src/components/*.tsx"
   },
   "scripts": {
+    "build": "bun build.ts",
+    "prepack": "bun build.ts --pack",
+    "postpack": "bun build.ts --unpack",
     "check-types": "tsc --noEmit --pretty"
   },
   "dependencies": {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import { IconSwap, IconSwapItem } from "@/components/icon-swap";
 import { META_THEME_COLORS } from "@/lib/config";
 import { useMetaColor } from "@/hooks/useMetaColor";

@@ -3,13 +3,13 @@
 import { LinkIcon, ShareIcon } from "lucide-react";
 import { toast } from "sonner";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@drakaniia/ui/dropdown-menu";
 import { copyText } from "@/features/blog/utils/copy";
 import { trackEvent } from "@/lib/utils";
 import {

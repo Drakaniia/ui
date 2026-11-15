@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Tailwind only auto-scans apps/web; include the workspace UI package. */
+@source "../../../../packages/ui/src";
+
 /* Reserve the scrollbar gutter up front so the scrollbar appearing during
    load (or full-bleed w-screen pseudo-element lines) can't cause layout
    shifts. Mobile overlay scrollbars are unaffected. */

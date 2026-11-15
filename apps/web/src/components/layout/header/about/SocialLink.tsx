@@ -2,7 +2,7 @@ import type { SocialLinkType } from "@/types";
 import Link from "next/link";
 import type { FC } from "react";
 import AnimatedArrow from "../AnimatedArrow";
-import { NavigationMenuLink } from "@/components/ui/navigation-menu";
+import { NavigationMenuLink } from "@drakaniia/ui/navigation-menu";
 
 const SocialLink: FC<SocialLinkType> = ({ href, icon: Icon, label }) => {
   return (

@@ -12,7 +12,7 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 import { useCopyButton } from "@/hooks/useCopyButton";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@drakaniia/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs.unstyled";
 import { mergeRefs } from "@/lib/utils";
 import type { StyleWithCssVars } from "@/lib/ui/css-vars";

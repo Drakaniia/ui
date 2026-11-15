@@ -7,7 +7,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
+} from "@drakaniia/ui/tooltip";
 import type { Activity } from "@/components/contribution-graph";
 import {
   ContributionGraph,

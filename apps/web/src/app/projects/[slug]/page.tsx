@@ -9,7 +9,7 @@ import FadeGrid from "@/components/common/FadeGrid";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import Contact from "@/components/layout/main/Contact";
 import BackButton from "@/features/blog/components/buttons/BackButton";
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   CalendarIcon,
   TechStackIcon,

@@ -10,7 +10,7 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+} from "@drakaniia/ui/navigation-menu";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { cn } from "@/lib/utils";
 import Link from "next/link";

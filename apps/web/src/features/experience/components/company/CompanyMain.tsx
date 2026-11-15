@@ -1,4 +1,4 @@
-import { Separator } from "@/components/ui/separator";
+import { Separator } from "@drakaniia/ui/separator";
 import DotsBackground from "@/components/common/BackgroundDots";
 import CompanyLocation from "./CompanyLocation";
 import CompanyLogo from "./CompanyLogo";

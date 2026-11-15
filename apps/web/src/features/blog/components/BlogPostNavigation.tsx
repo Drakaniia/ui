@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
+} from "@drakaniia/ui/tooltip";
+import { Kbd, KbdGroup } from "@drakaniia/ui/kbd";
 import { LLMCopyButtonWithViewOptions } from "@/features/blog/components/buttons/ActionButton";
 import type { BlogPostType } from "@/features/blog/types/BlogPostType";
 import { ShareButton } from "@/features/blog/components/buttons/ShareButton";

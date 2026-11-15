@@ -5,7 +5,7 @@ import { ArrowUpRight, Terminal } from "lucide-react";
 import { Collapsible } from "radix-ui";
 
 import { ChevronsUpDownIcon } from "@/components/common/ChevronsUpDownIcon";
-import { Separator } from "@/components/ui/separator";
+import { Separator } from "@drakaniia/ui/separator";
 import { formatDate } from "@/lib/utils";
 import type { Contribution } from "@/features/home/data/contributions";
 

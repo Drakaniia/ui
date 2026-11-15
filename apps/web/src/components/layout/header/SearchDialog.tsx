@@ -24,7 +24,7 @@ import {
   CommandItem,
   CommandList,
   CommandSeparator,
-} from "@/components/ui/command";
+} from "@drakaniia/ui/command";
 import { MENU_LINKS, SOCIAL_COMMAND_LINKS } from "./search/constants";
 import { CommandLinkGroup } from "./search/CommandLinkGroup";
 import { CommandMenuFooter } from "./search/CommandMenuFooter";

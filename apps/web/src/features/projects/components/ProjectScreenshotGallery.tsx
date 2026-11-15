@@ -11,14 +11,14 @@ import {
   CarouselItem,
   type CarouselApi,
   useCarouselMetrics,
-} from "@/components/ui/carousel";
+} from "@drakaniia/ui/carousel";
 import {
   Dialog,
   DialogContent,
   DialogOverlay,
   DialogPortal,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+} from "@drakaniia/ui/dialog";
+import { Button } from "@drakaniia/ui/button";
 import { cn } from "@/lib/utils";
 
 type ProjectScreenshotGalleryProps = {

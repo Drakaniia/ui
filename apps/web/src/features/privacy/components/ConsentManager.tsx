@@ -6,7 +6,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useSyncExternalStore } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   GA_MEASUREMENT_ID,
   getConsentStatus,

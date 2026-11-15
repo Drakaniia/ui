@@ -1,7 +1,7 @@
 import { useCommandState } from "cmdk";
 import { CornerDownLeftIcon } from "lucide-react";
-import { Kbd } from "@/components/ui/kbd";
-import { Separator } from "@/components/ui/separator";
+import { Kbd } from "@drakaniia/ui/kbd";
+import { Separator } from "@drakaniia/ui/separator";
 import { COMMAND_META_MAP, ENTER_ACTION_LABELS } from "./constants";
 
 /**

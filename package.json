@@ -7,7 +7,7 @@
     "build": "bun --filter web build",
     "test": "bun --filter web test",
     "lint": "bun --filter web lint",
-    "check-types": "bun --filter web check-types",
+    "check-types": "bun --filter \"*\" check-types",
     "format:check": "bun --filter web format:check"
   }
 }

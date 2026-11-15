@@ -6,8 +6,8 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useHotkeys } from "react-hotkeys-hook";
 
-import { Button } from "@/components/ui/button";
-import { Kbd, KbdGroup } from "@/components/ui/kbd";
+import { Button } from "@drakaniia/ui/button";
+import { Kbd, KbdGroup } from "@drakaniia/ui/kbd";
 
 const SearchDialog = dynamic(() => import("./SearchDialog"), {
   ssr: false,

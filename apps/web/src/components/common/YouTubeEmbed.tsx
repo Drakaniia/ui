@@ -1,4 +1,4 @@
-import { cn } from "@/lib/ui/cn";
+import { cn } from "@/lib/utils";
 
 type YouTubeEmbedProps = {
   embedUrl: string;

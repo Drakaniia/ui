@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import { trackEvent, captureException } from "@/lib/utils";
 import { useEffect } from "react";
 

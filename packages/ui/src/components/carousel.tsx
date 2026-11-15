@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { cn } from "../lib/cn";
 import useEmblaCarousel from "embla-carousel-react";
 import type { ComponentProps, KeyboardEvent } from "react";
 import { useCallback, useEffect } from "react";

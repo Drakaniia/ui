@@ -6,8 +6,8 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/components/ui/carousel";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+} from "@drakaniia/ui/carousel";
+import { Dialog, DialogContent, DialogTitle } from "@drakaniia/ui/dialog";
 // TODO: Re-enable images when family photos are added back
 // import Image from "next/image";
 import { useState } from "react";

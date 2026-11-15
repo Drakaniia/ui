@@ -5,8 +5,8 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+} from "@drakaniia/ui/accordion";
+import { Button } from "@drakaniia/ui/button";
 import { ChevronDown, LayoutList } from "lucide-react";
 
 export function ProjectAccordion({ children }: { children: React.ReactNode }) {

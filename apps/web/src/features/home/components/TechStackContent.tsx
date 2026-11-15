@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 import { SimpleIcon } from "@/components/common/SimpleIcon";
-import { cn } from "@/lib/ui/cn";
+import { cn } from "@/lib/utils";
 
 type StackItem = {
   key: string;

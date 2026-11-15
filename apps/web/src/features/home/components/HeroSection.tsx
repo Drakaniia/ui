@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Transition, Variants } from "motion/react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import Section from "@/components/layout/main/Section";
 import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";

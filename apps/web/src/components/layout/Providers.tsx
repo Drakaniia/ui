@@ -4,13 +4,19 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { NextProvider } from "fumadocs-core/framework/next";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider, useTheme } from "next-themes";
 import { useState } from "react";
 import { ReactLenis } from "lenis/react";
 import "lenis/dist/lenis.css";
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@drakaniia/ui/sonner";
+import { TooltipProvider } from "@drakaniia/ui/tooltip";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
+
+// The library Toaster is theme-agnostic; feed it next-themes' current theme.
+function ThemedToaster() {
+  const { theme = "system" } = useTheme();
+  return <Toaster theme={theme as "light" | "dark" | "system"} />;
+}
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
@@ -32,7 +38,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             </NuqsAdapter>
           </NextProvider>
         </ReactLenis>
-        <Toaster />
+        <ThemedToaster />
         {/* Vercel Analytics & Speed Insights are only wired up on Vercel
             deployments. On local and CI builds the /_vercel/* routes don't
             exist, so rendering them would log 404 + MIME errors (and fail

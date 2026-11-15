@@ -13,13 +13,13 @@ import { useMemo, useOptimistic, useTransition } from "react";
 
 import { motionIconProps } from "@/features/blog/components/buttons/CopyButton";
 
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@drakaniia/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "@drakaniia/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { MarkdownIcon } from "@/features/blog/icons/MarkDownIcon";
 import { OpenAIIcon } from "@/features/blog/icons/OpenAI-Icon";

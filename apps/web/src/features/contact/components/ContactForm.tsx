@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   Form,
   FormControl,
@@ -8,9 +8,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+} from "@drakaniia/ui/form";
+import { Input } from "@drakaniia/ui/input";
+import { Textarea } from "@drakaniia/ui/textarea";
 import {
   contactFormSchema,
   type ContactFormValues,

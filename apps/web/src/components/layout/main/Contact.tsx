@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import { SOCIAL_LINKS } from "@/lib/config";
 import { trackEvent } from "@/lib/utils";
 import Link from "next/link";

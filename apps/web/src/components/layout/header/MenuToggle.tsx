@@ -6,10 +6,10 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Popover, PopoverTrigger } from "@/components/ui/popover";
+} from "@drakaniia/ui/accordion";
+import { Button } from "@drakaniia/ui/button";
+import { ScrollArea } from "@drakaniia/ui/scroll-area";
+import { Popover, PopoverTrigger } from "@drakaniia/ui/popover";
 import { IconSwap, IconSwapItem } from "@/components/icon-swap";
 import { NAVIGATION_LINKS } from "@/lib/config";
 import { Popover as PopoverPrimitive } from "radix-ui";

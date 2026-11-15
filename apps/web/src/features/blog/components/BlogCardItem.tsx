@@ -9,14 +9,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "@drakaniia/ui/card";
 import type { BlogPostType } from "@/features/blog/types/BlogPostType";
 import { CalendarIcon, ClockIcon, FolderIcon } from "@/components/common/Icons";
 import { cn, formatDate, trackEvent, getShimmerDataUrl } from "@/lib/utils";
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 
 const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";

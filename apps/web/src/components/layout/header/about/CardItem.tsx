@@ -1,4 +1,4 @@
-import { NavigationMenuLink } from "@/components/ui/navigation-menu";
+import { NavigationMenuLink } from "@drakaniia/ui/navigation-menu";
 import Link from "next/link";
 import type { FC } from "react";
 

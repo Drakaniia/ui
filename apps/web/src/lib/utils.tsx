@@ -13,7 +13,7 @@
  */
 
 // UI & Core Utilities
-export { cn } from "./ui/cn";
+export { cn } from "@drakaniia/ui/cn";
 export { mergeRefs } from "./ui/refs";
 export { isActive } from "./ui/navigation";
 export { getShimmerDataUrl } from "./ui/shimmer";

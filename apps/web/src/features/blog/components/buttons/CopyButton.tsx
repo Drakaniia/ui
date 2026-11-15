@@ -8,7 +8,7 @@ import type { Event } from "@/lib/utils";
 import { trackEvent } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 
 export function copyToClipboardWithEvent(value: string, event?: Event) {
   if (event) {

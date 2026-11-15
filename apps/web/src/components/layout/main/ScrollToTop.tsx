@@ -5,7 +5,7 @@ import { useLenis } from "lenis/react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import { cn } from "@/lib/utils";
 
 export function ScrollToTop({

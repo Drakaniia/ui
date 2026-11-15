@@ -1,7 +1,7 @@
 import type { LucideProps } from "lucide-react";
 import Image from "next/image";
 import React from "react";
-import { CommandGroup, CommandItem } from "@/components/ui/command";
+import { CommandGroup, CommandItem } from "@drakaniia/ui/command";
 import type { CommandLinkItem } from "./types";
 
 /**

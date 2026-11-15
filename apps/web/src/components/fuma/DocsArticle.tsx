@@ -1,4 +1,4 @@
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@drakaniia/ui/button";
 import { cn } from "@/lib/utils";
 import { Edit } from "lucide-react";
 import { type ComponentProps, forwardRef, type ReactNode } from "react";

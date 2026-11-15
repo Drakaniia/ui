@@ -11,8 +11,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+} from "@drakaniia/ui/card";
+import { Button } from "@drakaniia/ui/button";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import { CalendarIcon, StarIcon } from "@/components/common/Icons";
 import { cn, trackEvent, formatDate } from "@/lib/utils";

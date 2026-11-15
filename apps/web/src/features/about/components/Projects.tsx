@@ -4,19 +4,19 @@ import * as React from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { motion, useInView } from "motion/react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@drakaniia/ui/button";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   type CarouselApi,
   useCarouselMetrics,
-} from "@/components/ui/carousel";
+} from "@drakaniia/ui/carousel";
 import {
   Pagination,
   PaginationContent,
   PaginationItem,
-} from "@/components/ui/pagination";
+} from "@drakaniia/ui/pagination";
 
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import ProjectCardItem from "@/features/projects/components/ProjectCardItem";

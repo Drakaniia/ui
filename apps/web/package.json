@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@better-auth/infra": "^0.3.7",
+    "@drakaniia/ui": "workspace:*",
     "@hookform/resolvers": "^5.2.2",
     "@marsidev/react-turnstile": "^1.6.1",
     "@prisma/adapter-pg": "^7.9.1",

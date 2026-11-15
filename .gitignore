@@ -25,6 +25,10 @@ out/
 
 # production
 build
+/packages/*/dist
+
+# cli fixture runs
+/packages/cli/test/.tmp
 
 # misc
 .DS_Store

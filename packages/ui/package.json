@@ -6,6 +6,8 @@
   "sideEffects": false,
   "exports": {
     "./cn": "./src/lib/cn.ts",
+    "./theme.css": "./src/styles/theme.css",
+    "./package.json": "./package.json",
     "./*": "./src/components/*.tsx"
   },
   "scripts": {

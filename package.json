@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "bun --filter web dev",
     "build": "bun --filter web build",
-    "test": "bun --filter web test",
+    "test": "bun --filter \"*\" test",
+    "registry": "bun --filter @drakaniia/registry build",
+
     "lint": "bun --filter web lint",
     "check-types": "bun --filter \"*\" check-types",
     "format:check": "bun --filter web format:check"

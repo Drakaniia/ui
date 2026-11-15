@@ -1,7 +1,7 @@
 # Portfolio Website
 
 <div align="center">
-  <img src="package/docs/images/github-heading.jpg" alt="Project Overview" width="100%" />
+  <img src="apps/web/package/docs/images/github-heading.jpg" alt="Project Overview" width="100%" />
 
   <br />
 
@@ -30,15 +30,15 @@ A minimal, high-performance portfolio and blog built with **Next.js 16 (App Rout
 ### Desktop & Mobile
 
 <div align="center">
-  <img src="package/docs/images/github-desktop-mockup.jpg" alt="Desktop Preview" width="100%" />
+  <img src="apps/web/package/docs/images/github-desktop-mockup.jpg" alt="Desktop Preview" width="100%" />
   <br /><br />
-  <img src="package/docs/images/github-mobile-mockup.jpg" alt="Mobile Preview" width="100%" />
+  <img src="apps/web/package/docs/images/github-mobile-mockup.jpg" alt="Mobile Preview" width="100%" />
 </div>
 
 ### Responsive Design
 
 <div align="center">
-  <img src="package/docs/images/github-experience-section.png" alt="Responsive Experience Section" width="100%" />
+  <img src="apps/web/package/docs/images/github-experience-section.png" alt="Responsive Experience Section" width="100%" />
 </div>
 
 ---
@@ -104,7 +104,7 @@ Follow these steps to run the project locally.
    Copy the example to create your local environment file:
 
    ```bash
-   cp .env.example .env.local
+   cp apps/web/.env.example apps/web/.env.local
    ```
 
    Open `.env.local` and add any optional integration variables you use locally:
@@ -139,7 +139,7 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 ### One-click deployment
 
 1. Push this repo to GitHub.
-2. In the Vercel dashboard, **Add New** → **Project** → import the repo.
+2. In the Vercel dashboard, **Add New** → **Project** → import the repo and set **Root Directory** to `apps/web`.
 3. Vercel auto-detects Next.js — `vercel.json` sets the install/build commands (`bun install` / `bun run build`), which run `prisma generate && prisma migrate deploy && next build` via the `build` script.
 4. Add the env vars from `.env.example` (minimum: `DATABASE_URL`, `DIRECT_URL`, `BETTER_AUTH_SECRET`, `BREVO_API_KEY`, `FORMSPREE_FORM_ID`, `NEXT_PUBLIC_BASE_URL`).
 5. Click **Deploy** — Vercel builds and deploys.
@@ -175,8 +175,10 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 
 A quick look at the top-level directory structure:
 
+The repo is a Bun-workspaces monorepo; the portfolio lives in `apps/web`, and the tree below is relative to it.
+
 ```
-Portfolio-Web-v4/
+apps/web/
 ├── src/                    # All application source
 │   ├── app/                # Next.js App Router (pages, layouts, route handlers)
 │   ├── actions/            # Server actions for mutations/data
@@ -233,6 +235,6 @@ Special thanks to the open-source community and the creators of these tools:
 
 <div align="center">
   <a href="https://drakaniia.com/contact">
-    <img src="package/docs/images/github-contact.jpg" alt="Contact Me" width="100%" />
+    <img src="apps/web/package/docs/images/github-contact.jpg" alt="Contact Me" width="100%" />
   </a>
 </div>

@@ -9,6 +9,11 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The portfolio lives in the apps/web workspace; bun resolves the root lockfile from there.
+defaults:
+  run:
+    working-directory: apps/web
+
 jobs:
   lint-typecheck:
     name: Lint, Typecheck & Format

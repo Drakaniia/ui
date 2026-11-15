@@ -1,0 +1,62 @@
+---
+title: Installation
+description: Use the npm package, or copy the source with the CLI.
+---
+
+<Tabs items={["npm package", "CLI"]}>
+<Tab value="npm package">
+
+### 1. Install
+
+```npm
+npm i @drakaniia/ui tw-animate-css
+```
+
+Some components need an optional peer. Each component page lists it (for example `cmdk` for Command).
+
+### 2. Add the theme
+
+```css title="app/globals.css"
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@drakaniia/ui/theme.css";
+@source "../node_modules/@drakaniia/ui";
+```
+
+`@source` lets Tailwind see the classes the components use. Adjust the relative path to where your CSS file lives.
+
+### 3. Import
+
+```tsx
+import { Button } from "@drakaniia/ui/button";
+
+export default function Page() {
+  return <Button>Click me</Button>;
+}
+```
+
+Every component has its own subpath. There is no root import.
+
+</Tab>
+<Tab value="CLI">
+
+### 1. Initialise
+
+```npm
+npx @drakaniia/cli@latest init
+```
+
+`init` detects your package manager and framework, reuses the aliases from an existing shadcn `components.json`, writes `drakaniia.json` and a `cn` helper, adds the theme tokens to your CSS entry, and installs the base dependencies.
+
+### 2. Add components
+
+```npm
+npx @drakaniia/cli add button card
+```
+
+Files go to your `ui` alias (`components/ui` by default). Registry dependencies such as `dialog` for `command` come along automatically.
+
+</Tab>
+</Tabs>
+
+Dark mode follows a `.dark` class on any ancestor, which is what `next-themes` and most theme switchers set.

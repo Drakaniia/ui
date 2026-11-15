@@ -1,0 +1,26 @@
+---
+title: Theming
+description: shadcn token names, plus a few optional extras for the dashed style.
+---
+
+`@drakaniia/ui/theme.css` defines the light (`:root`) and dark (`.dark`) palettes, maps them to Tailwind colours with `@theme inline`, and declares the `dark` variant.
+
+## Customizer
+
+Pick a radius, base colour and border style, then copy the block into your CSS **after** the theme import.
+
+<ThemeCustomizer />
+
+## Tokens
+
+The standard shadcn tokens are all supported: `--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent` (each with `-foreground`), `--destructive`, `--border`, `--input`, `--ring`, `--radius` and `--chart-1` to `--chart-5`.
+
+The dashed style adds a few optional tokens. Each falls back to a sensible default:
+
+| Token | Used for | Fallback |
+| --- | --- | --- |
+| `--edge` | Dashed borders | `--border` |
+| `--popover-border` | Popover outlines | `--border` |
+| `--shadow-popover` | Floating surfaces | Soft black shadow |
+| `--success` | Success states | Green |
+| `--info` | Info states | Blue |

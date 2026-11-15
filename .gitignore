@@ -27,6 +27,11 @@ out/
 build
 /packages/*/dist
 
+# docs site: generated registry + playwright output
+/apps/ui/public/r
+/apps/ui/test-results
+/apps/ui/playwright-report
+
 # cli fixture runs
 /packages/cli/test/.tmp
 

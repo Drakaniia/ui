@@ -1,0 +1,57 @@
+---
+title: CLI
+description: Copy components into your project with @drakaniia/cli.
+---
+
+Run it with your package manager's runner. No install is needed.
+
+```npm
+npx @drakaniia/cli@latest <command>
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `init` | Writes `drakaniia.json` and the `cn` helper, adds theme tokens to your CSS, installs base dependencies |
+| `add [names...]` | Copies components and their registry dependencies. With no names, it opens a searchable picker |
+| `diff [name]` | Shows upstream changes. With no name, it lists installed components that have updates |
+| `update [names...]` | Applies upstream changes and asks before overwriting local edits (`--all` updates everything) |
+| `remove <names...>` | Deletes copied files and warns if another installed component depends on them |
+| `list` / `search <query>` | Browses the registry (`--json` for scripts) |
+
+## Options
+
+| Flag | Meaning |
+| --- | --- |
+| `-y, --yes` | Accept defaults without prompting (existing files are skipped) |
+| `--overwrite` | Overwrite existing or locally modified files |
+| `-f, --force` | `init`: run again; `remove`: ignore dependents |
+| `--cwd <path>` | Project directory, e.g. a workspace package in a monorepo |
+| `--framework <id>` | `next-app`, `next-pages`, `vite`, `react-router`, `tanstack-start` or `astro` |
+| `--css <path>` | CSS entry file |
+| `--path <dir>` | `add`: target directory instead of the `ui` alias |
+| `--dry-run` | `add`: print the planned writes and installs |
+| `--skip-install` | Do not run the package manager |
+| `--registry <url>` | Registry base URL (default `https://ui.drakaniia.com/r`) |
+
+## drakaniia.json
+
+```json
+{
+  "framework": "next-app",
+  "rsc": true,
+  "tsx": true,
+  "css": "src/app/globals.css",
+  "aliases": { "ui": "@/components/ui", "utils": "@/lib/utils", "lib": "@/lib", "hooks": "@/hooks" },
+  "registry": "https://ui.drakaniia.com/r",
+  "installed": {}
+}
+```
+
+`installed` records the version and original hash of each copied file. `diff`, `update` and `remove` use it to tell your local edits apart from upstream changes.
+
+## Registry
+
+The CLI reads static JSON from `https://ui.drakaniia.com/r/index.json` and `/r/<name>.json`. Each component page links to its JSON. Exit codes: `0` success, `1` usage or validation error, `2` network or registry error.
+

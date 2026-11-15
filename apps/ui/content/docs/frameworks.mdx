@@ -1,0 +1,53 @@
+---
+title: Framework guides
+description: Setup notes for each framework the CLI supports.
+---
+
+`init` detects the framework from your dependencies. Override it with `--framework <id>`, and set a different CSS file with `--css <path>`.
+
+## Next.js App Router
+
+Id `next-app`. CSS entry `app/globals.css` (or `src/app/globals.css`). Components keep `"use client"`, so they work inside Server Components.
+
+## Next.js Pages Router
+
+Id `next-pages`. CSS entry `styles/globals.css`.
+
+## Vite + React
+
+Id `vite`. CSS entry `src/index.css`. Vite does not read `tsconfig` paths, so add the `@` alias:
+
+```ts title="vite.config.ts"
+import path from "node:path";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+});
+```
+
+Add the same alias under `compilerOptions.paths` in `tsconfig.json`: `"@/*": ["./src/*"]`.
+
+## React Router v7
+
+Id `react-router` (also detected for Remix). CSS entry `app/app.css`. Uses framework mode.
+
+## TanStack Start
+
+Id `tanstack-start`. The CLI looks for `src/styles/app.css`, `src/styles.css` or `app/styles/app.css`. TanStack Start is treated as non-RSC.
+
+## Astro
+
+Id `astro`. CSS entry `src/styles/global.css`. It requires `@astrojs/react`. Put interactive components (dialogs, menus, forms) inside a React component and hydrate it as an island:
+
+```astro
+---
+import { SettingsDialog } from "@/components/settings-dialog";
+---
+<SettingsDialog client:load />
+```
+
+Static components such as Button or Card render without a `client:*` directive.

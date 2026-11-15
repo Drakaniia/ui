@@ -1,0 +1,37 @@
+---
+title: Sonner
+description: Toast notifications built on Sonner.
+---
+
+import Demo from "@/demos/sonner";
+
+<Preview name="sonner">
+  <Demo />
+</Preview>
+
+## Installation
+
+<Install name="sonner" />
+
+Render `<Toaster />` once near the root of your app, then call `toast()` from `sonner` anywhere.
+
+## Theme
+
+`Toaster` does not import a theme library. Pass `theme` from whatever your app uses:
+
+```tsx
+"use client";
+import { Toaster } from "@drakaniia/ui/sonner";
+import { useTheme } from "next-themes";
+
+export function AppToaster() {
+  const { resolvedTheme } = useTheme();
+  return <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} />;
+}
+```
+
+Without a `theme` prop it follows the system setting.
+
+## Props
+
+<Props of="Toaster" from="sonner" />

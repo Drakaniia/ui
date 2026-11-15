@@ -22,6 +22,7 @@ const STACK = [
   "Tailwind CSS",
   "Supabase",
   "Motion",
+  "Corepass Remy",
 ];
 
 const INSPIRED_BY = [

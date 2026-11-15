@@ -15,6 +15,8 @@ const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
     <Sonner
       theme={theme}
       className="toaster group"
+      // Sonner's own CSS sets a solid border; `!` is needed to win specificity.
+      toastOptions={{ classNames: { toast: "border-dashed!" } }}
       icons={{
         success: <CircleCheckIcon className="size-4" />,
         info: <InfoIcon className="size-4" />,
@@ -26,7 +28,7 @@ const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
         {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
+          "--normal-border": "var(--edge)",
           "--border-radius": "var(--radius)",
         } as React.CSSProperties
       }

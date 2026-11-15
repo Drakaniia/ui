@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUpIcon } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
 
@@ -12,6 +13,7 @@ export function ScrollToTop({
   ...props
 }: React.ComponentProps<"button">) {
   const { scrollY } = useScroll();
+  const lenis = useLenis();
 
   const [visible, setVisible] = useState(false);
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down");
@@ -37,7 +39,7 @@ export function ScrollToTop({
       )}
       variant="secondary"
       size="icon-lg"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => lenis?.scrollTo(0, { duration: 1.2 })}
       {...props}
     >
       <ArrowUpIcon className="size-5" />

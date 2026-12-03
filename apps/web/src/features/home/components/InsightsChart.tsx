@@ -9,7 +9,7 @@ const InsightsChartContent = dynamic(
     loading: () => (
       <div
         aria-hidden="true"
-        className="sm:aspect-3/1! w-full animate-pulse bg-muted/40"
+        className="aspect-2/1 sm:aspect-3/1! w-full animate-pulse bg-muted/40"
       />
     ),
   },

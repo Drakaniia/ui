@@ -14,7 +14,7 @@ export function InsightsChartContent({
   return (
     <LineChart
       className={cn(
-        "sm:aspect-3/1!",
+        "aspect-2/1 sm:aspect-3/1!",
         // The brand swatches are tuned per theme in the site config, so the
         // chart no longer needs its own light/dark overrides.
         "[--chart-1:var(--color-brand-red)] [--chart-2:var(--color-brand-orange)]",

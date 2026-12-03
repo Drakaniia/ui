@@ -33,7 +33,15 @@ const TECH_TO_SLUG: Record<string, string> = {
   "node.js": "nodedotjs", // normalize("Node.js") keeps the dot — invalid CDN path
   cli: "terminal", // custom terminal glyph — CLI/TUI aren't brands on simpleicons
   tui: "terminal", // same glyph: a TUI is a terminal UI
+  java: "openjdk", // simpleicons dropped the Java mark; OpenJDK is its stand-in
+  maplibregl: "maplibre",
 };
+
+/**
+ * Techs with no icon in /public/icons (simpleicons ships none). Rendering
+ * nothing for these avoids a 404 request per card.
+ */
+const NO_ICON = new Set(["zustand", "libgdx", "photoimpact"]);
 
 /**
  * Converts a display tech name to a simpleicons CDN slug.
@@ -55,7 +63,7 @@ export type TechIconComponent = FC<Omit<SimpleIconProps, "slug">>;
 export function getTechIcon(tech: string): TechIconComponent {
   const slug = toSimpleIconSlug(tech);
   const TechIcon: TechIconComponent = (props) =>
-    createElement(SimpleIcon, { slug, ...props });
+    NO_ICON.has(slug) ? null : createElement(SimpleIcon, { slug, ...props });
   TechIcon.displayName = `TechIcon(${slug})`;
   return TechIcon;
 }

@@ -187,7 +187,7 @@ export function DocsTOCPopover(props: HTMLAttributes<HTMLDivElement>) {
       className={cn("sticky z-10 overflow-visible", tocNav, props.className)}
       style={{
         ...props.style,
-        top: "4.5rem",
+        top: "var(--header-height)",
       }}
     >
       <TocPopoverContext

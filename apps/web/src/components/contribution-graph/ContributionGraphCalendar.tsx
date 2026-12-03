@@ -38,14 +38,18 @@ export const ContributionGraphCalendar = ({
 
   return (
     <div
+      // Focusable so keyboard users can scroll it; the scrollbar is hidden.
+      tabIndex={0}
       className={cn(
         "no-scrollbar max-w-full scroll-fade-x overflow-x-auto overflow-y-hidden",
+        // RTL makes a narrow viewport open on the newest weeks, not the oldest.
+        "[direction:rtl]",
         className,
       )}
       {...props}
     >
       <svg
-        className="block overflow-visible"
+        className="block overflow-visible [direction:ltr]"
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         width={width}

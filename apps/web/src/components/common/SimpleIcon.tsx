@@ -18,12 +18,18 @@ const DARK_INVERT_SLUGS = new Set([
   "circleci",
   "cursor",
   "expo",
+  "express",
   "github",
+  "gradle",
   "nextdotjs",
+  "openai",
+  "openjdk",
   "posthog",
+  "prisma",
   "radixui",
   "render",
   "shadcnui",
+  "sqlite",
   "vercel",
 ]);
 

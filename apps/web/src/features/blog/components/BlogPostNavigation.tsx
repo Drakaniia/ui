@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { Button } from "@drakaniia/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@drakaniia/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@drakaniia/ui/tooltip";
 import { Kbd, KbdGroup } from "@drakaniia/ui/kbd";
 import { LLMCopyButtonWithViewOptions } from "@/features/blog/components/buttons/ActionButton";
 import type { BlogPostType } from "@/features/blog/types/BlogPostType";

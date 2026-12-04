@@ -3,11 +3,7 @@
 import { format } from "date-fns";
 
 import { cn } from "@/lib/utils";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@drakaniia/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@drakaniia/ui/tooltip";
 import type { Activity } from "@/components/contribution-graph";
 import {
   ContributionGraph,

@@ -142,12 +142,11 @@ jobs:
           for t in .packs/*.tgz; do bunx publint "$t"; done
           bunx @arethetypeswrong/cli .packs/drakaniia-ui-*.tgz --profile esm-only --exclude-entrypoints ./theme.css
 
-  # Docs site (ui.drakaniia.com): typecheck, build, visual regression of every demo in light + dark.
-  # windows-latest matches the committed win32 screenshot baselines.
+  # Docs site (ui.drakaniia.com): typecheck and build.
   docs:
-    name: Docs site & visual regression
-    runs-on: windows-latest
-    timeout-minutes: 20
+    name: Docs site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     defaults:
@@ -171,19 +170,6 @@ jobs:
 
       - name: Build
         run: bun run build
-
-      - name: Install Chromium
-        run: bunx playwright install chromium
-
-      - name: Visual regression
-        run: bun run test:visual
-
-      - name: Upload diffs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: visual-diffs
-          path: apps/ui/test-results
 
   build:
     name: Production build

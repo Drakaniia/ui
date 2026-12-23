@@ -1,9 +1,7 @@
 "use client";
 
 import { ArrowUpIcon } from "lucide-react";
-import { useLenis } from "lenis/react";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@drakaniia/ui/button";
 import { cn } from "@/lib/utils";
@@ -12,19 +10,34 @@ export function ScrollToTop({
   className,
   ...props
 }: React.ComponentProps<"button">) {
-  const { scrollY } = useScroll();
-  const lenis = useLenis();
-
   const [visible, setVisible] = useState(false);
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down");
 
-  useMotionValueEvent(scrollY, "change", (latestValue) => {
-    setVisible(latestValue >= 400);
+  useEffect(() => {
+    let frame = 0;
+    let lastY = window.scrollY;
 
-    const prev = scrollY.getPrevious() ?? 0;
-    const diff = latestValue - prev;
-    setScrollDirection(diff > 0 ? "down" : "up");
-  });
+    const update = () => {
+      frame = 0;
+      const currentY = window.scrollY;
+      setVisible(currentY >= 400);
+      if (currentY !== lastY) {
+        setScrollDirection(currentY > lastY ? "down" : "up");
+        lastY = currentY;
+      }
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <Button
@@ -39,7 +52,7 @@ export function ScrollToTop({
       )}
       variant="secondary"
       size="icon-lg"
-      onClick={() => lenis?.scrollTo(0, { duration: 1.2 })}
+      onClick={() => window.scrollTo({ top: 0, behavior: "instant" })}
       {...props}
     >
       <ArrowUpIcon className="size-5" />

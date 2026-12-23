@@ -6,8 +6,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { NextProvider } from "fumadocs-core/framework/next";
 import { ThemeProvider, useTheme } from "next-themes";
 import { useState } from "react";
-import { ReactLenis } from "lenis/react";
-import "lenis/dist/lenis.css";
 import { Toaster } from "@drakaniia/ui/sonner";
 import { TooltipProvider } from "@drakaniia/ui/tooltip";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -31,13 +29,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
         defaultTheme="system"
         attribute="class"
       >
-        <ReactLenis root options={{ lerp: 0.1 }}>
-          <NextProvider>
-            <NuqsAdapter>
-              <TooltipProvider>{children}</TooltipProvider>
-            </NuqsAdapter>
-          </NextProvider>
-        </ReactLenis>
+        <NextProvider>
+          <NuqsAdapter>
+            <TooltipProvider>{children}</TooltipProvider>
+          </NuqsAdapter>
+        </NextProvider>
         <ThemedToaster />
         {/* Vercel Analytics & Speed Insights are only wired up on Vercel
             deployments. On local and CI builds the /_vercel/* routes don't

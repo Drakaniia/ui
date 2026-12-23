@@ -7,8 +7,7 @@ import { DEFAULT_HREF, ITEMS, pickActiveHref } from "./home-line-nav";
 
 /**
  * Scroll-spy LineNav pinned to the left edge of the viewport (desktop only).
- * The active item tracks the section currently in view; clicking smooth-scrolls
- * to it.
+ * The active item tracks the section currently in view; clicking jumps to it.
  */
 export function HomeLineNav() {
   const [activeHref, setActiveHref] = useState<string>(DEFAULT_HREF);
@@ -77,7 +76,7 @@ export function HomeLineNav() {
     // scroll-margin-top on [id] keeps the sticky header clear.
     document
       .getElementById(item.href.slice(1))
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      ?.scrollIntoView({ block: "start" });
   };
 
   return (

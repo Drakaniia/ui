@@ -56,7 +56,6 @@
     "geist": "^1.5.1",
     "github-markdown-css": "^5.9.0",
     "html-escaper": "^3.0.3",
-    "lenis": "^1.3.26",
     "lru-cache": "^11.2.4",
     "lucide-react": "^0.562.0",
     "motion": "^12.23.26",

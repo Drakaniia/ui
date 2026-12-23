@@ -18,7 +18,7 @@ interface ContactMeProps {
 
 // Same portrait the /about banner paints, so the footer figure matches the
 // page banner instead of shipping a second, different cutout.
-const DEFAULT_PORTRAIT = "/images/about/profile-banner.png";
+const DEFAULT_PORTRAIT = "/images/about/profile-banner.webp";
 
 const Contact = ({
   className = "",

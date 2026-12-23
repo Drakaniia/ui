@@ -20,7 +20,7 @@ import ImageWithLoader from "@/components/common/ImageWithLoader";
 // Validate SEO configuration to ensure all required fields are present
 // This helps catch missing or incomplete SEO setup early
 if (!HEAD || HEAD.length === 0) {
-  console.error("⚠️ HEAD configuration is missing or empty");
+  console.error("âš ï¸ HEAD configuration is missing or empty");
 }
 
 // Define the current page for SEO configuration
@@ -73,7 +73,7 @@ export default async function AboutMePage() {
   // Same portrait the Contact/footer section shows, so the banner and the
   // page footer read as one figure. Only one image is needed across
   // breakpoints.
-  const defaultImage = "/images/about/profile-banner.png";
+  const defaultImage = "/images/about/profile-banner.webp";
   const portraitImage =
     pageData.imageUrlDesktop ?? pageData.imageUrl ?? defaultImage;
   const imageAlt =

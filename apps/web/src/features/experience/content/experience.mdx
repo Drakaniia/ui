@@ -1,24 +1,34 @@
 ---
-title: Work Experience
-description: Work Experience
+title: Experience
+description: Experience
 ---
 
 import CompanyMain from "@/features/experience/components/company/CompanyMain";
 import PositionMain from "@/features/experience/components/position/PositionMain";
 import { ProjectAccordion } from "@/features/experience/components/project/ProjectAccordion";
-import { ProjectMain } from "@/features/experience/components/project/ProjectMain";
 
 <div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## BukSU College of Technologies â€” Student Body Organization (SBO)
+## BukSU College of Technologies — Student Body Organization (SBO)
 </div>
 <div className="border-r border-b border-border-edge border-dashed sm:mr-6">
   <CompanyMain
-    companyName="BukSU College of Technologies â€” Student Body Organization (SBO)"
+    companyName="BukSU College of Technologies — Student Body Organization (SBO)"
     companyWebsite="https://buksu.edu.ph"
     companyLogo="/images/experience/buksu-logo.png"
     companyLogoAlt="BukSU College of Technologies Logo"
     companyLocation="Malaybalay City, Bukidnon"
     country="PH"
+  />
+  <PositionMain
+    title="System Administrator"
+    fromDate="2025-07-01"
+    toDate="present"
+    employmentType="Volunteer"
+    icon="TerminalIcon"
+    skills={["System Administration", "Server Management", "Technical Support"]}
+    description={`Serving as System Administrator for the Student Body Organization.
+
+- Managing organization systems, accounts, and technical infrastructure.`}
   />
   <PositionMain
     title="Technical Officer"
@@ -31,209 +41,36 @@ import { ProjectMain } from "@/features/experience/components/project/ProjectMai
 
 - Responsible for technical operations and support for organization events and activities.`}
   />
-  </div>
-
-<div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## Holy Grail
-</div>
-<div className="border-r border-b border-border-edge border-dashed sm:mr-6">
-  <CompanyMain
-    companyName="Holy Grail"
-    companyWebsite="https://holy-grail-eta.vercel.app"
-    companyLogo="/images/projects/web/holy-grail.png"
-    companyLogoAlt="Holy Grail â€” Curated Developer Tools Directory"
-    companyLocation="Remote"
-    country="PH"
-  />
-  <PositionMain
-    title="Founder & Lead Software Engineer"
-    fromDate="2026-03-01"
-    toDate="present"
-    employmentType="Founder"
-    icon="SparklesIcon"
-    skills={["Vue", "Supabase", "Bun", "Pinia"]}
-    description={`Building technology with AI as the Founder and Lead Software Engineer of Holy Grail â€” a handpicked, curated directory of developer tools, AI platforms, browser extensions, and learning resources built for developers who value signal over noise.
-
-- Designed and shipped grail-cli, a built-in CLI skill manager for discovering and installing AI coding skills across Windows, macOS, and Linux.
-- Architected the full stack with Vue, Supabase, Bun, and Pinia, combining seamless design with efficient backend solutions.`}
-  />
-  <ProjectAccordion>
-    <ProjectMain
-  title="Holy Grail"
-  description="A handpicked, curated directory of developer tools, AI platforms, browser extensions, and learning resources â€” built for developers who value signal over noise. Features a built-in CLI skill manager (grail-cli) for discovering and installing AI coding skills across Windows, macOS, and Linux."
-  imageUrl="/images/projects/web/holy-grail.png"
-  imageAlt="Holy Grail â€” Curated Developer Tools Directory"
-  fromDate="2026-03-01"
-  toDate="present"
-  techStacks={["Vue", "Supabase", "Bun", "Pinia"]}
-  websiteUrl="https://holy-grail-eta.vercel.app"
-  githubUrl="https://github.com/Drakaniia/holy-grail"
-  hasBorderTop={true}
-  isLast={true}
-  />
-    </ProjectAccordion>
 </div>
 
 <div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## Haven Space
+## BukSU College of Technologies — Computer Society (COMSOC)
 </div>
 <div className="border-r border-b border-border-edge border-dashed sm:mr-6">
   <CompanyMain
-    companyName="Haven Space"
-    companyWebsite="https://haven-space.pages.dev"
-    companyLogo="/images/projects/web/haven-space.webp"
-    companyLogoAlt="Haven Space â€” Boarding House Platform"
+    companyName="BukSU College of Technologies — Computer Society (COMSOC)"
+    companyWebsite="https://www.facebook.com/profile.php?id=100084944944804"
+    companyLogo="/images/experience/comsoc-logo.png"
+    companyLogoAlt="BukSU Computer Society (COMSOC) Logo"
     companyLocation="Malaybalay City, Bukidnon"
     country="PH"
   />
   <PositionMain
-    title="Design Engineer"
-    fromDate="2026-02-01"
-    toDate="2026-06-30"
-    employmentType="Capstone"
-    icon="PaletteIcon"
-    skills={["TypeScript", "Hono", "Cloudflare Workers", "D1", "Cloudflare Pages", "Bun"]}
-    description={`Design Engineer for Haven Space, a full-stack boarding house platform built as the IPT1 capstone project.
-
-- Designed and built role-based dashboards for boarders, landlords, and admins with a focus on seamless design and practical, user-friendly experiences.
-- Shipped the stack on TypeScript, Hono, Cloudflare Workers, D1, Cloudflare Pages, and Bun.`}
-  />
-  <ProjectAccordion>
-    <ProjectMain
-  title="Haven Space"
-  description="IPT1 capstone project: a full-stack boarding house platform with role-based dashboards for boarders, landlords, and admins."
-  imageUrl="/images/projects/web/haven-space.webp"
-  imageAlt="Haven Space â€” Boarding House Platform"
-  fromDate="2026-02-01"
-  toDate="2026-06-30"
-  techStacks={["TypeScript", "Hono", "Cloudflare Workers", "D1", "Cloudflare Pages", "Bun"]}
-  websiteUrl="https://haven-space.pages.dev"
-  githubUrl="https://github.com/Drakaniia/Haven-Space"
-  hasBorderTop={true}
-  isLast={true}
-  />
-    </ProjectAccordion>
-</div>
-
-<div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## ScholarTrack
-</div>
-<div className="border-r border-b border-border-edge border-dashed sm:mr-6">
-  <CompanyMain
-    companyName="ScholarTrack"
-    companyWebsite="https://scholar-tracking.vercel.app"
-    companyLogo="/images/projects/web/scholar-track.webp"
-    companyLogoAlt="ScholarTrack â€” Scholarship Tracking System"
-    companyLocation="Remote"
-    country="PH"
-  />
-  <PositionMain
-    title="Full Stack Developer"
-    fromDate="2026-01-31"
-    toDate="2026-07-31"
-    employmentType="Contract"
-    icon="GraduationCapIcon"
-    skills={["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Shadcn UI"]}
-    description={`Full Stack Developer for ScholarTrack, a web-based platform for administrators managing student records, scholarships, and compliance-ready reports.
-
-- Built the full stack with Next.js, TypeScript, PostgreSQL, and Prisma for reliable, scalable data management.
-- Delivered a clean Shadcn UI interface focused on compliance-ready reporting for administrators.`}
-  />
-  <ProjectAccordion>
-    <ProjectMain
-  title="ScholarTrack"
-  description="A web-based platform for administrators who manage student records, scholarships, and compliance-ready reports."
-  imageUrl="/images/projects/web/scholar-track.webp"
-  imageAlt="ScholarTrack â€” Scholarship Tracking System"
-  fromDate="2026-01-31"
-  toDate="2026-07-31"
-  techStacks={["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Tailwind CSS", "Shadcn UI"]}
-  websiteUrl="https://scholar-tracking.vercel.app"
-  githubUrl="https://github.com/Drakaniia/scholar-track"
-  hasBorderTop={true}
-  isLast={true}
-  />
-    </ProjectAccordion>
-</div>
-
-<div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## Magic Port Killer
-</div>
-<div className="border-r border-b border-border-edge border-dashed sm:mr-6">
-  <CompanyMain
-    companyName="Magic Port Killer"
-    companyWebsite="https://github.com/Drakaniia/magic"
-    companyLogo="/images/projects/web/magic.jpg"
-    companyLogoAlt="Magic Port Killer"
-    companyLocation="Remote"
-    country="PH"
-  />
-  <PositionMain
-    title="Software Engineer"
-    fromDate="2025-10-01"
-    toDate="2026-06-06"
-    employmentType="Open Source"
-    icon="TerminalIcon"
-    skills={["Rust", "CLI", "TUI"]}
-    description={`Software Engineer behind Magic Port Killer, a globally installable Rust CLI that makes killing stuck dev-server processes as easy as typing magic.
-
-- Built an interactive TUI that scans common dev ports and shows the processes holding them.
-- Engineered a fast, dependency-free terminal tool in pure Rust for local development workflows.`}
-  />
-  <ProjectAccordion>
-    <ProjectMain
-  title="Magic Port Killer"
-  description="A globally installable terminal port killer for local development. Scans common dev ports, shows the running processes in an interactive TUI, and makes killing stuck port processes as easy as typing magic."
-  imageUrl="/images/projects/web/magic.jpg"
-  imageAlt="Magic Port Killer"
-  fromDate="2025-10-01"
-  toDate="2026-06-06"
-  techStacks={["Rust", "CLI", "TUI"]}
-  websiteUrl="https://github.com/Drakaniia/magic"
-  githubUrl="https://github.com/Drakaniia/magic"
-  hasBorderTop={true}
-  isLast={true}
-  />
-    </ProjectAccordion>
-</div>
-
-<div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
-## Department of Education
-</div>
-<div className="border-r border-b border-border-edge border-dashed sm:mr-6">
-  <CompanyMain
-    companyName="Department of Education"
-    companyWebsite="https://www.deped.gov.ph"
-    companyLogo="/images/projects/desktop/ees_ams.png"
-    companyLogoAlt="DepEd School Form 2 Automation & Attendance system desktop application interface"
-    companyLocation="Bislig City, Surigao del Sur"
-    country="PH"
-  />
-  <PositionMain
-    title="Full Stack Developer"
-    fromDate="2025-03-01"
+    title="System Administrator"
+    fromDate="2025-07-01"
     toDate="present"
-    employmentType="Freelance"
-    icon="AppWindowIcon"
-    skills={["Tauri", "SvelteKit", "Rust", "SQLite"]}
-    description={`Full Stack Developer for the DepEd School Form 2 Automation & Attendance system, a desktop application that automates attendance tracking and School Form 2 reports under the Department of Education.
+    employmentType="Volunteer"
+    icon="TerminalIcon"
+    skills={["System Administration", "Server Management", "Technical Support"]}
+    description={`Serving as System Administrator for the Computer Society (COMSOC).
 
-- Built a cross-platform desktop attendance system using Tauri, SvelteKit, Rust, and SQLite that automates attendance tracking and School Form 2 (SF2) reporting.
-- Integrated ID card reader support and a polished desktop application interface for day-to-day attendance tracking.`}
+- Managing organization systems, infrastructure, and technical operations.`}
   />
   <ProjectAccordion>
-    <ProjectMain
-  title="DepEd School Form 2 Automation & Attendance system"
-  description="A cross-platform desktop application that automates attendance tracking and School Form 2 (SF2) reports for the Department of Education, with ID card reader support."
-  imageUrl="/images/projects/desktop/ees_ams.png"
-  imageAlt="DepEd School Form 2 Automation & Attendance system desktop application interface"
-  fromDate="2025-03-01"
-  toDate="present"
-  techStacks={["Tauri", "SvelteKit", "Rust", "SQLite"]}
-  websiteUrl="https://github.com/Drakaniia/EES-AMS/releases"
-  githubUrl="https://github.com/Drakaniia/EES-AMS"
-  hasBorderTop={true}
-  isLast={true}
-  />
-    </ProjectAccordion>
+    <div className="px-6 md:px-8">
+      <div className="border-x border-t border-black/10 dark:border-white/10 border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+        No projects yet.
+      </div>
+    </div>
+  </ProjectAccordion>
 </div>

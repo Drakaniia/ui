@@ -72,7 +72,7 @@ export default async function ExperiencePage() {
       <div className="mx-auto flex flex-col">
         <Title
           as="h1"
-          title={title ?? "Work Experience"}
+          title={title ?? "Experience"}
           textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-experience"
         />

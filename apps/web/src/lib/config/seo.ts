@@ -77,9 +77,9 @@ export const HEAD: HeadType[] = [
   },
   {
     page: "Experience",
-    title: truncate("Work Experience | AI Engineer & Design Engineer"),
+    title: truncate("Experience | AI Engineer & Design Engineer"),
     description: truncate(
-      "Work experience of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur.",
+      "Experience of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur.",
     ),
     slug: "/experience",
   },

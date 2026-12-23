@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import Divider from "@/components/layout/Divider";
 import { getRepoReadme } from "@/actions/github";
 import { parseGitHubUrl } from "@/lib/github";
+import "@/styles/markdown.css";
 
 type ProjectReadmeProps = {
   githubUrl?: string;

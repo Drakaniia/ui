@@ -21,13 +21,24 @@ const scriptSrcAllowances = [
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: [
+      "@visx/curve",
+      "@visx/event",
+      "@visx/grid",
+      "@visx/responsive",
+      "@visx/scale",
+      "@visx/shape",
+      "motion",
+    ],
+  },
   // @drakaniia/ui ships TypeScript source from the workspace.
   transpilePackages: ["@drakaniia/ui"],
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

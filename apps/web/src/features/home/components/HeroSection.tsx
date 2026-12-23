@@ -21,30 +21,28 @@ import {
   UserIcon,
 } from "lucide-react";
 
-/* ─── Text-flip transition tuning ─── */
+/* â”€â”€â”€ Text-flip transition tuning â”€â”€â”€ */
 
 // Polished flip for the hero role rotation: words enter with a strong
 // deceleration curve (easeOutQuint) and a soft blur, then leave with a gentle
-// ease-in. Tuned values — adjust freely.
+// ease-in. Tuned values â€” adjust freely.
 const flipVariants: Variants = {
-  initial: { y: "-25%", opacity: 0, filter: "blur(3px)" },
+  initial: { y: "-25%", opacity: 0 },
   animate: {
     y: "0%",
     opacity: 1,
-    filter: "blur(0px)",
     transition: { ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
     y: "45%",
     opacity: 0,
-    filter: "blur(3px)",
     transition: { ease: "easeIn" },
   },
 };
 
 const flipTransition: Transition = { duration: 0.4 };
 
-/* ─── Info item primitives ─── */
+/* â”€â”€â”€ Info item primitives â”€â”€â”€ */
 
 function IntroItem({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -74,7 +72,7 @@ function IntroItemContent({ className, ...props }: React.ComponentProps<"p">) {
   return <p className={cn("text-balance", className)} {...props} />;
 }
 
-/* ─── Hero content ─── */
+/* â”€â”€â”€ Hero content â”€â”€â”€ */
 
 function HeroContent() {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -104,13 +102,11 @@ function HeroContent() {
           <motion.p
             key={paragraph}
             className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty"
-            initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{
-              duration: 0.5,
-              // The heading folds for ~1s first, then the tagline paragraphs
-              // reveal in sequence. Tuned values — adjust freely.
-              delay: 0.8 + index * 0.4,
+              duration: 0.35,
+              delay: 0.1 + index * 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -155,7 +151,7 @@ function HeroContent() {
                     transition={{
                       ...flipTransition,
                       // Glide to its new position when the prefix width changes
-                      // (AI → Design → Software → Full Stack) instead of snapping.
+                      // (AI â†’ Design â†’ Software â†’ Full Stack) instead of snapping.
                       layout: { type: "spring", stiffness: 350, damping: 35 },
                     }}
                   >
@@ -235,28 +231,15 @@ export default function HeroSection() {
         <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 bg-background">
           {/* Image Section */}
           <div className="w-full lg:col-span-1">
-            <div className="hidden lg:block relative h-full w-full">
+            <div className="relative aspect-4/3 w-full lg:aspect-auto lg:h-full">
               <ImageWithLoader
-                src="/images/profile.jpeg"
+                src="/images/profile.webp"
                 alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
                 fill
                 priority
                 fetchPriority="high"
-                className="object-cover object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
-                sizes="(min-width: 1024px) 50vw"
-              />
-            </div>
-
-            {/* Mobile Image (LCP on <lg viewports) */}
-            <div className="block lg:hidden relative aspect-4/3 w-full">
-              <ImageWithLoader
-                src="/images/profile.jpeg"
-                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
-                fill
-                priority
-                fetchPriority="high"
-                className="object-cover object-top"
-                sizes="100vw"
+                className="object-cover object-top lg:object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
+                sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>
           </div>

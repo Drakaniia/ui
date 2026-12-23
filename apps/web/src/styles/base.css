@@ -14,7 +14,6 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
     font-synthesis-weight: none;
-    text-rendering: optimizeLegibility;
   }
 
   /* Custom scrollbar styling. Thanks @shadcn-ui */

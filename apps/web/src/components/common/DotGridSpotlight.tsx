@@ -52,19 +52,30 @@ export default function DotGridSpotlight({
     let width = 0;
     let height = 0;
     let padTop = 0;
+    let rectLeft = 0;
+    let rectTop = 0;
     let frameId: number | null = null;
+    let color = "";
     const mouse = { x: -1000, y: -1000, active: false };
+
+    const updateColor = () => {
+      color =
+        getComputedStyle(document.documentElement)
+          .getPropertyValue("--foreground")
+          .trim() || "currentColor";
+    };
+
+    const updateRect = () => {
+      const rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
+    };
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
       if (!mouse.active || width === 0 || height === 0) return;
 
-      // Resolve the theme's foreground on every frame so highlights follow
-      // light/dark mode (tokens.css defines --foreground as literal oklch).
-      const color =
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--foreground")
-          .trim() || "currentColor";
+      ctx.fillStyle = color;
 
       // Only iterate dots that can possibly be lit.
       const minX = Math.max(0, mouse.x - interactionRadius);
@@ -92,7 +103,6 @@ export default function DotGridSpotlight({
             0,
             Math.PI * 2,
           );
-          ctx.fillStyle = color;
           ctx.fill();
         }
       }
@@ -102,11 +112,14 @@ export default function DotGridSpotlight({
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;
       padTop = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
+      updateColor();
 
       // The canvas box matches the svg box (both absolute inset-0); its
       // content area starts below the pt-1 padding, so grid coordinates line
       // up with the svg pattern.
       const rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
       width = rect.width;
       height = Math.max(0, rect.height - padTop);
       if (width === 0 || height === 0) return;
@@ -122,9 +135,8 @@ export default function DotGridSpotlight({
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top - padTop;
+      mouse.x = e.clientX - rectLeft;
+      mouse.y = e.clientY - rectTop - padTop;
       mouse.active = true;
 
       if (frameId === null) {
@@ -145,8 +157,23 @@ export default function DotGridSpotlight({
       }
     };
 
+    const themeObserver = new MutationObserver(() => {
+      updateColor();
+      if (mouse.active && frameId === null) {
+        frameId = requestAnimationFrame(() => {
+          draw();
+          frameId = null;
+        });
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     parent.addEventListener("mousemove", handleMouseMove);
     parent.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("scroll", updateRect, { passive: true });
 
     const resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(parent);
@@ -156,6 +183,8 @@ export default function DotGridSpotlight({
     return () => {
       parent.removeEventListener("mousemove", handleMouseMove);
       parent.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("scroll", updateRect);
+      themeObserver.disconnect();
       resizeObserver.disconnect();
       if (frameId !== null) cancelAnimationFrame(frameId);
     };

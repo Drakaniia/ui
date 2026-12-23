@@ -14,7 +14,6 @@
 @import "tw-animate-css";
 @import "fumadocs-ui/css/shadcn.css";
 @import "fumadocs-ui/css/preset.css";
-@import "github-markdown-css/github-markdown.css";
 
 @plugin "@tailwindcss/typography";
 @plugin "@toolwind/corner-shape";
@@ -38,4 +37,3 @@
 @import "./utilities.css";
 @import "./base.css";
 @import "./components.css";
-@import "./markdown.css";

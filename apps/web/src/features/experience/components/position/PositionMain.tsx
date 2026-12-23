@@ -14,6 +14,7 @@ interface PositionMainProps {
   issuedDate?: string;
   instructor?: string;
   totalHours?: string | number;
+  certificateUrl?: string;
   description: string;
   skills: string[];
   icon: string;
@@ -29,6 +30,7 @@ export default function PositionMain({
   issuedDate,
   instructor,
   totalHours,
+  certificateUrl,
   description,
   skills,
   icon,
@@ -60,6 +62,7 @@ export default function PositionMain({
         issuedDate={issuedDate}
         instructor={instructor}
         totalHours={totalHours}
+        certificateUrl={certificateUrl}
       />
       <PositionDescription
         description={description}

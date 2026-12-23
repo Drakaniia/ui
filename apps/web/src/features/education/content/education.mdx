@@ -7,6 +7,42 @@ import CompanyMain from "@/features/experience/components/company/CompanyMain";
 import PositionMain from "@/features/experience/components/position/PositionMain";
 
 <div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
+  ## CCNA: Switching, Routing, and Wireless Essentials
+</div>
+<div className="border-r border-b border-border-edge border-dashed sm:mr-6">
+  <CompanyMain
+    companyName="Cisco Networking Academy"
+    companyWebsite=""
+    companyLogo="/images/education/ccna-switching-routing-wireless-essentials-badge.png"
+    companyLogoAlt="Cisco Networking Academy CCNA: Switching, Routing, and Wireless Essentials badge"
+    companyLocation="Malaybalay City, Bukidnon"
+    country="PH"
+  />
+  <PositionMain
+    title="CCNA: Switching, Routing, and Wireless Essentials"
+    issuedDate="2026-12-14"
+    instructor="Raul Lecaros"
+    totalHours={70}
+    certificateUrl="/certificates/ccna-switching-routing-wireless-essentials.pdf"
+    employmentType="Certification"
+    icon="GraduationCapIcon"
+    skills={[
+      "VLANs & Inter-VLAN Routing",
+      "STP & EtherChannel",
+      "Switch Security",
+      "WLANs & WLC",
+      "IPv4 & IPv6 Static Routing",
+      "Dynamic Addressing & FHRP",
+    ]}
+    description={`The second in a three-course series to build your networking skills and get ready for CCNA certification and associate-level jobs.
+
+- Configured VLANs, inter-VLAN routing, and redundancy on switched networks using STP and EtherChannel.
+- Implemented switch security to mitigate LAN attacks and configured WLANs using a WLC and L2 security best practices.
+- Configured IPv4 and IPv6 static routing, dynamic address allocation, and first-hop redundancy protocols.`}
+  />
+</div>
+
+<div className="absolute opacity-0 pointer-events-none h-0 w-0 overflow-hidden">
   ## CCNA: Introduction to Networks
 </div>
 <div className="border-r border-b border-border-edge border-dashed sm:mr-6">
@@ -23,6 +59,7 @@ import PositionMain from "@/features/experience/components/position/PositionMain
     issuedDate="2026-05-07"
     instructor="Raul Lecaros"
     totalHours={70}
+    certificateUrl="/certificates/ccna-introduction-to-networks.pdf"
     employmentType="Certification"
     icon="GraduationCapIcon"
     skills={["Network Fundamentals", "Security Fundamentals", "Switching"]}

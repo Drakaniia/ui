@@ -1,3 +1,4 @@
+import { ArrowUpRight, FileText } from "lucide-react";
 import { CalendarIcon, ClockIcon, UserIcon } from "@/components/common/Icons";
 import { formatDate } from "@/lib/utils";
 
@@ -9,6 +10,7 @@ interface PositionMetaProps {
   issuedDate?: string;
   instructor?: string;
   totalHours?: string | number;
+  certificateUrl?: string;
 }
 
 /**
@@ -57,8 +59,9 @@ export default function PositionMeta({
   issuedDate,
   instructor,
   totalHours,
+  certificateUrl,
 }: PositionMetaProps) {
-  const metaItems: { icon: React.ReactNode; value: string }[] = [
+  const metaItems: { icon: React.ReactNode; value: string; href?: string }[] = [
     {
       icon: <UserIcon className="size-4" />,
       value: employmentType,
@@ -85,6 +88,14 @@ export default function PositionMeta({
         value: `${totalHours} hours`,
       });
     }
+
+    if (certificateUrl) {
+      metaItems.push({
+        icon: <FileText className="size-4" aria-hidden="true" />,
+        value: "View Certificate",
+        href: certificateUrl,
+      });
+    }
   } else {
     metaItems.push(
       {
@@ -100,7 +111,7 @@ export default function PositionMeta({
 
   return (
     <div className="mx-auto flex w-full flex-col divide-y divide-black/10 dark:divide-white/10 divide-dashed border border-black/10 dark:border-white/10 border-dashed text-center md:mx-0 md:flex-row md:divide-x md:divide-y-0 md:text-left">
-      {metaItems.map(({ icon, value }, index) => (
+      {metaItems.map(({ icon, value, href }, index) => (
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: meta items are static
           key={index}
@@ -109,7 +120,19 @@ export default function PositionMeta({
           }`}
         >
           {icon}
-          {value}
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 hover:text-foreground hover:underline hover:underline-offset-4"
+            >
+              {value}
+              <ArrowUpRight className="size-3.5 text-muted-foreground group-hover:text-foreground" />
+            </a>
+          ) : (
+            value
+          )}
         </div>
       ))}
     </div>

@@ -33,7 +33,7 @@ npx @drakaniia/cli@latest <command>
 | `--path <dir>` | `add`: target directory instead of the `ui` alias |
 | `--dry-run` | `add`: print the planned writes and installs |
 | `--skip-install` | Do not run the package manager |
-| `--registry <url>` | Registry base URL (default `https://ui.drakaniia.com/r`) |
+| `--registry <url>` | Registry base URL (default `https://alistair.runs-on.dev/ui/r`) |
 
 ## drakaniia.json
 
@@ -44,7 +44,7 @@ npx @drakaniia/cli@latest <command>
   "tsx": true,
   "css": "src/app/globals.css",
   "aliases": { "ui": "@/components/ui", "utils": "@/lib/utils", "lib": "@/lib", "hooks": "@/hooks" },
-  "registry": "https://ui.drakaniia.com/r",
+  "registry": "https://alistair.runs-on.dev/ui/r",
   "installed": {}
 }
 ```
@@ -53,6 +53,6 @@ npx @drakaniia/cli@latest <command>
 
 ## Registry
 
-The CLI reads static JSON from `https://ui.drakaniia.com/r/index.json` and `/r/<name>.json`. Each component page links to its JSON. Exit codes: `0` success, `1` usage or validation error, `2` network or registry error.
+The CLI reads static JSON from `https://alistair.runs-on.dev/ui/r/index.json` and `/r/<name>.json`. Each component page links to its JSON. Exit codes: `0` success, `1` usage or validation error, `2` network or registry error.
 
-Every release is also frozen at `/r/v/<version>`. Pin a project to it with `--registry https://ui.drakaniia.com/r/v/1.0.0` (or the `registry` field in `drakaniia.json`).
+Every release is also frozen at `/r/v/<version>`. Pin a project to it with `--registry https://alistair.runs-on.dev/ui/r/v/1.0.0` (or the `registry` field in `drakaniia.json`).

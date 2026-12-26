@@ -9,7 +9,7 @@ import config from "../ui/registry.config";
 
 export const FORMAT = "drakaniia-registry@1";
 const UI = resolve(import.meta.dir, "../ui");
-const DOCS = "https://ui.drakaniia.com/docs/components";
+const DOCS = "https://alistair.runs-on.dev/ui/docs/components";
 const PEERS = new Set(["react", "react-dom"]);
 const SNAPSHOTS = join(import.meta.dir, "snapshots");
 

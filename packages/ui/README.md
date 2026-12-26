@@ -1,6 +1,6 @@
 # @drakaniia/ui
 
-Dashed, technical React primitives built on Radix and Tailwind CSS v4. Docs, live previews and a theme customizer are at [ui.drakaniia.com](https://ui.drakaniia.com).
+Dashed, technical React primitives built on Radix and Tailwind CSS v4. Docs, live previews and a theme customizer are at [alistair.runs-on.dev/ui](https://alistair.runs-on.dev/ui).
 
 Prefer to own the source? [`@drakaniia/cli`](https://www.npmjs.com/package/@drakaniia/cli) copies the same components into your project.
 

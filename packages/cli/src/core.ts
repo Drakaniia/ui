@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 
-export const DEFAULT_REGISTRY = "https://ui.drakaniia.com/r";
+export const DEFAULT_REGISTRY = "https://alistair.runs-on.dev/ui/r";
 const FORMAT_MAJOR = 1;
 
 export class CliError extends Error {

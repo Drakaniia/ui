@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import "./global.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ui.drakaniia.com"),
+  metadataBase: new URL("https://alistair.runs-on.dev/ui"),
   title: { default: "@drakaniia/ui", template: "%s | @drakaniia/ui" },
   description: "Dashed technical React components for Tailwind v4. Install from npm or copy the source with the CLI.",
 };

@@ -3,7 +3,7 @@
   "private": true,
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "bun --filter web dev",
+    "dev": "bun scripts/dev.mjs",
     "build": "bun --filter web build",
     "test": "bun --filter \"*\" test",
     "registry": "bun --filter @drakaniia/registry build",

@@ -2,6 +2,7 @@ import { createMDX } from "fumadocs-mdx/next";
 
 /** @type {import('next').NextConfig} */
 const config = {
+  basePath: "/ui",
   reactStrictMode: true,
   // @drakaniia/ui ships TypeScript source from the workspace.
   transpilePackages: ["@drakaniia/ui"],

@@ -82,6 +82,12 @@
     backface-visibility: hidden;
   }
 
+  /* Keep hero heading solid and readable in light mode without touching dark mode. */
+  :root:not(.dark) .hero-fold-text .fold-text-piece {
+    color: var(--foreground) !important;
+    opacity: 1 !important;
+  }
+
   .fold-text-piece::after {
     content: "";
     position: absolute;
@@ -131,5 +137,29 @@
     .t-dropdown {
       animation: none !important;
     }
+  }
+}
+
+/* Unlayered so Tailwind v4's @layer utilities `transition-colors` on
+   BrowserWrapper does not strip `opacity` from transition-property. */
+.project-spotlight > * {
+  opacity: 1;
+  will-change: opacity;
+  transition:
+    border-color 150ms ease-in-out,
+    opacity 220ms ease-in-out;
+}
+
+.project-spotlight[data-spotlight-active]
+  > :not([data-spotlight-active]):not([data-spotlight-focus]),
+.project-spotlight[data-spotlight-focus]
+  > :not([data-spotlight-focus]):not([data-spotlight-active]) {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-spotlight > * {
+    will-change: auto;
+    transition: none;
   }
 }

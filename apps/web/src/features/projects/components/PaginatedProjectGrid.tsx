@@ -1,6 +1,7 @@
 "use client";
 
 import ProjectCardItem from "@/features/projects/components/ProjectCardItem";
+import { useProjectSpotlight } from "@/features/projects/hooks/useProjectSpotlight";
 import { usePaging } from "@/components/common/Paging";
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 
@@ -15,10 +16,14 @@ export default function PaginatedProjectGrid({
 }: PaginatedProjectGridProps) {
   const { startIndex, endIndex } = usePaging("page", PAGE_SIZE);
   const paginatedProjects = projects.slice(startIndex, endIndex);
+  const spotlightProps = useProjectSpotlight();
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        className="project-spotlight grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        {...spotlightProps}
+      >
         {paginatedProjects.map((project, index) => (
           <ProjectCardItem
             key={project.id}

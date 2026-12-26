@@ -72,7 +72,7 @@ function HeroContent() {
         <FoldText
           as={motion.h1}
           text={`Hello, I'm ${USER.firstName}`}
-          className="mt-3 text-[clamp(1.75rem,5vw,2.875rem)] leading-tight font-semibold tracking-[-0.04em] text-foreground"
+          className="hero-fold-text mt-3 text-[clamp(1.75rem,5vw,2.875rem)] leading-tight font-semibold tracking-[-0.04em] text-foreground"
           duration={0.55}
           stagger={0.04}
           shimmer={!reduceMotion}

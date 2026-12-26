@@ -21,11 +21,13 @@ import {
 
 import type { ProjectType } from "@/features/projects/types/ProjectType";
 import ProjectCardItem from "@/features/projects/components/ProjectCardItem";
+import { useProjectSpotlight } from "@/features/projects/hooks/useProjectSpotlight";
 
 export default function Projects({ data }: { data: ProjectType[] }) {
   const [api, setApi] = React.useState<CarouselApi>();
   const { selectedIndex, slidesCount } = useCarouselMetrics(api);
   const current = selectedIndex + 1;
+  const spotlightProps = useProjectSpotlight();
 
   return (
     <div className="w-full space-y-4">
@@ -37,7 +39,7 @@ export default function Projects({ data }: { data: ProjectType[] }) {
           loop: true,
         }}
       >
-        <CarouselContent>
+        <CarouselContent className="project-spotlight" {...spotlightProps}>
           {data.map((item, index) => (
             <LazySlide key={item.slug} item={item} index={index} />
           ))}

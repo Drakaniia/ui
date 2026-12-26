@@ -38,8 +38,11 @@ const getPropOrExpr = (props: string, name: string): string =>
 export function parseCompanyPositions(mdx: string): CompanyPosition[] {
   const positions: CompanyPosition[] = [];
 
+  // Strip MDX/JSX comments so drafted blocks aren't parsed as live entries.
+  const activeMdx = mdx.replace(/\{\/\*[\s\S]*?\*\/\}/g, "");
+
   // Each entry block starts with a <CompanyMain ... /> component
-  const blocks = mdx.split(/<CompanyMain\b/).slice(1);
+  const blocks = activeMdx.split(/<CompanyMain\b/).slice(1);
 
   for (const block of blocks) {
     const companyName = getProp(block, "companyName") || "Unknown";

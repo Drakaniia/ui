@@ -49,7 +49,9 @@ export default function TechStackContent({
   const categories = Object.keys(grouped);
 
   const byKey = new Map(
-    categories.flatMap((c) => (grouped[c] ?? []).map((item) => [item.key, item] as const)),
+    categories.flatMap((c) =>
+      (grouped[c] ?? []).map((item) => [item.key, item] as const),
+    ),
   );
   const featured = FEATURED_KEYS.map((key) => byKey.get(key)).filter(
     (item): item is StackItem => Boolean(item),
@@ -61,8 +63,16 @@ export default function TechStackContent({
         <motion.div
           key="minimal"
           initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.25, ease: EASE_OUT } }}
-          exit={{ opacity: 0, y: -6, transition: { duration: 0.15, ease: "easeIn" } }}
+          animate={{
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.25, ease: EASE_OUT },
+          }}
+          exit={{
+            opacity: 0,
+            y: -6,
+            transition: { duration: 0.15, ease: "easeIn" },
+          }}
           className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 px-5 py-4"
         >
           <ul className="flex flex-wrap gap-1.5" aria-label="Core stack">
@@ -93,7 +103,11 @@ export default function TechStackContent({
           key="full"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, transition: { duration: 0.15 } }}
-          exit={{ opacity: 0, y: -6, transition: { duration: 0.15, ease: "easeIn" } }}
+          exit={{
+            opacity: 0,
+            y: -6,
+            transition: { duration: 0.15, ease: "easeIn" },
+          }}
         >
           {categories.map((category, index) => {
             const items = grouped[category];

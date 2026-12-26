@@ -112,7 +112,8 @@ export function buildRegistry(outDir: string) {
 }
 
 if (import.meta.main) {
-  const out = resolve(process.argv[2] ?? join(import.meta.dir, "dist/r"));
+  const outArg = process.argv.slice(2).find((a) => !a.startsWith("-"));
+  const out = resolve(outArg ?? join(import.meta.dir, "dist/r"));
   const { version, count } = buildRegistry(out);
   console.log(`registry ${version}: ${count} items -> ${out}`);
   if (process.argv.includes("--snapshot") && !existsSync(join(SNAPSHOTS, version))) {

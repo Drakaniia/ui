@@ -2,7 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "lucide-react";
 import { useInView } from "motion/react";
 
 import { Button } from "@drakaniia/ui/button";

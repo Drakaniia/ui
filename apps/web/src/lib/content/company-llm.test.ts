@@ -99,6 +99,27 @@ describe("parseCompanyPositions", () => {
       "Bachelor of Science in Information Technology",
     );
   });
+
+  test("ignores commented-out MDX draft blocks", () => {
+    const draftMdx = `{/* Draft: not started yet
+<CompanyMain companyName="Draft Org" />
+<PositionMain
+  title="Incoming Role"
+  fromDate="TBD"
+  toDate="present"
+  employmentType="Incoming Officer"
+  skills={[]}
+  description={\`Draft description.\`}
+/>
+*/}
+
+${degreeMdx}`;
+
+    const positions = parseCompanyPositions(draftMdx);
+
+    expect(positions).toHaveLength(1);
+    expect(positions[0]!.companyName).toBe("Bukidnon State University");
+  });
 });
 
 describe("formatCompanyPositions", () => {

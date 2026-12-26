@@ -15,9 +15,9 @@ export const PALETTE = {
     red: "#f2635b",
   },
   dark: {
-    // Tuned for the dark teal-black background: the same hues lifted in
-    // lightness so they stay legible and warm instead of muddy.
-    gray: "#2c3b40",
+    // Tuned for the neutral dark grey background: warm hues lifted in
+    // lightness so they stay legible instead of muddy.
+    gray: "#262626",
     orange: "#f9cd80",
     red: "#f6746b",
   },

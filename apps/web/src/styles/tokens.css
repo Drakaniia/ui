@@ -2,60 +2,60 @@
   /* white */
   --background: oklch(1 0 0);
 
-  /* zinc-950 */
-  --foreground: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --foreground: oklch(0.145 0 0);
 
-  /* zinc-950 */
-  --primary: oklch(0.141 0.005 285.823);
+  /* neutral-900 */
+  --primary: oklch(0.205 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --primary-foreground: oklch(0.985 0 0);
 
-  /* zinc-100 */
-  --secondary: oklch(0.967 0.001 286.375);
+  /* neutral-100 */
+  --secondary: oklch(0.97 0 0);
 
-  /* zinc-950 */
-  --secondary-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-900 */
+  --secondary-foreground: oklch(0.205 0 0);
 
-  /* zinc-100 */
-  --muted: oklch(0.967 0.001 286.375);
+  /* neutral-100 */
+  --muted: oklch(0.97 0 0);
 
-  /* zinc-500 */
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  /* neutral-500 */
+  --muted-foreground: oklch(0.556 0 0);
 
   /* white */
   --card: oklch(1 0 0);
 
-  /* zinc-950 */
-  --card-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --card-foreground: oklch(0.145 0 0);
 
   /* white */
   --popover: oklch(1 0 0);
 
-  /* zinc-950 */
-  --popover-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --popover-foreground: oklch(0.145 0 0);
 
-  --popover-border: color-mix(in oklab, var(--color-black) 15%, transparent);
+  --popover-border: color-mix(in oklab, var(--foreground) 15%, transparent);
 
-  /* zinc-100 */
-  --accent: oklch(0.967 0.001 286.375);
+  /* neutral-100 */
+  --accent: oklch(0.97 0 0);
 
   --accent2: color-mix(in oklab, var(--accent) 50%, transparent);
 
-  /* zinc-900 */
-  --accent-foreground: oklch(0.21 0.006 285.885);
+  /* neutral-900 */
+  --accent-foreground: oklch(0.205 0 0);
 
-  /* zinc-200 */
-  --border: oklch(0.92 0.004 286.32);
+  /* neutral-200 */
+  --border: oklch(0.922 0 0);
 
   /* foreground-tinted so edge lines stay visible on white; the old border-mix washed out to ~L0.95 in light mode */
   --edge: color-mix(in oklab, var(--foreground) 12%, var(--background));
 
-  /* zinc-200 */
-  --input: oklch(0.92 0.004 286.32);
+  /* neutral-200 */
+  --input: oklch(0.922 0 0);
 
-  /* zinc-400 */
-  --ring: oklch(0.705 0.015 286.067);
+  /* neutral-400 */
+  --ring: oklch(0.708 0 0);
 
   --info: oklch(0.67 0.17 244.98);
 
@@ -68,22 +68,22 @@
   /* #f2635b deepened toward the foreground (oklch L≈0.52) so links clear AA on white */
   --link: color-mix(in oklab, var(--brand-red) 60%, var(--foreground));
 
-  /* zinc-50 */
+  /* neutral-50 */
   --code: oklch(0.985 0 0);
 
-  /* zinc-950 */
-  --code-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --code-foreground: oklch(0.145 0 0);
 
-  /* zinc-400 */
-  --code-number: oklch(0.705 0.015 286.067);
+  /* neutral-400 */
+  --code-number: oklch(0.708 0 0);
 
-  /* zinc-100 */
-  --code-highlight: oklch(0.967 0.001 286.375);
+  /* neutral-100 */
+  --code-highlight: oklch(0.97 0 0);
 
-  /* zinc-950 */
-  --selection: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --selection: oklch(0.145 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --selection-foreground: oklch(0.985 0 0);
 
   --shadow-popover: 0 6px 24px rgba(0, 0, 0, 0.25);
@@ -123,12 +123,12 @@
      src/lib/config/palette.ts and injected by the root layout. Everything
      below is derived from them, so re-theming happens in that one file. */
 
-  /* GitHub contributions heatmap ramp — light grey → yellow orange → light red */
+  /* GitHub contributions heatmap ramp — monochrome scale derived from --brand-gray and --foreground */
   --heatmap-0: var(--brand-gray);
-  --heatmap-1: color-mix(in oklab, var(--brand-orange) 40%, var(--background));
-  --heatmap-2: var(--brand-orange);
-  --heatmap-3: color-mix(in oklab, var(--brand-red) 45%, var(--brand-orange));
-  --heatmap-4: var(--brand-red);
+  --heatmap-1: color-mix(in oklab, var(--foreground) 18%, var(--brand-gray));
+  --heatmap-2: color-mix(in oklab, var(--foreground) 38%, var(--brand-gray));
+  --heatmap-3: color-mix(in oklab, var(--foreground) 62%, var(--brand-gray));
+  --heatmap-4: color-mix(in oklab, var(--foreground) 86%, var(--brand-gray));
 
   /* Pale warm wash used behind attention callouts (markdown) */
   --attention-bg: color-mix(in oklab, var(--brand-orange) 18%, var(--background));
@@ -164,109 +164,105 @@
 }
 
 .dark {
-  /* #101f22 - deep teal-black */
-  --background: #101f22;
+  /* neutral-950 (matches @drakaniia/ui) */
+  --background: oklch(0.145 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --foreground: oklch(0.985 0 0);
 
-  /* zinc-50 */
-  --primary: oklch(0.985 0 0);
+  /* neutral-200 */
+  --primary: oklch(0.922 0 0);
 
-  /* zinc-950 */
-  --primary-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-900 */
+  --primary-foreground: oklch(0.205 0 0);
 
-  /* zinc-800 */
-  --secondary: oklch(0.274 0.006 286.033);
+  /* neutral-800 */
+  --secondary: oklch(0.269 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --secondary-foreground: oklch(0.985 0 0);
 
-  /* zinc-800 */
-  --muted: oklch(0.274 0.006 286.033);
+  /* neutral-800 */
+  --muted: oklch(0.269 0 0);
 
-  /* zinc-400 */
-  --muted-foreground: oklch(0.705 0.015 286.067);
+  /* neutral-400 */
+  --muted-foreground: oklch(0.708 0 0);
 
-  /* #1a2127 - accent */
-  --card: #1a2127;
+  /* neutral-900 */
+  --card: oklch(0.205 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --card-foreground: oklch(0.985 0 0);
 
-  /* #1a2127 - accent */
-  --popover: #1a2127;
+  /* neutral-900 */
+  --popover: oklch(0.205 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --popover-foreground: oklch(0.985 0 0);
 
-  /* zinc-700 */
-  --popover-border: oklch(0.37 0.013 285.805);
+  --popover-border: color-mix(in oklab, var(--foreground) 15%, transparent);
 
-  /* #1a2127 - dark blue-gray accent */
-  --accent: #1a2127;
+  /* neutral-800 */
+  --accent: oklch(0.269 0 0);
 
   --accent2: color-mix(in oklab, var(--accent) 20%, transparent);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --accent-foreground: oklch(0.985 0 0);
 
-  /* zinc-600 — lightened for visibility on dark bg */
-  --border: oklch(0.442 0.017 285.786);
+  /* matches @drakaniia/ui */
+  --border: oklch(1 0 0 / 10%);
 
   --edge: color-mix(in oklab, var(--foreground) 10%, var(--background));
 
-  /* zinc-800 */
-  --input: oklch(0.274 0.006 286.033);
+  /* matches @drakaniia/ui */
+  --input: oklch(1 0 0 / 15%);
 
-  /* zinc-500 */
-  --ring: oklch(0.552 0.016 285.938);
+  /* neutral-500 */
+  --ring: oklch(0.556 0 0);
 
   /* green-500 */
   --success: oklch(0.723 0.219 149.579);
 
-  /* red-700 */
-  --destructive: oklch(0.505 0.213 27.518);
+  /* red-400 (matches @drakaniia/ui) */
+  --destructive: oklch(0.704 0.191 22.216);
 
-  /* brand red, lifted for the dark background (≈6:1 on teal-black) */
+  /* brand red, lifted for the dark background */
   --link: var(--brand-red);
 
-  /* #1a2127 - accent */
-  --code: #1a2127;
+  /* neutral-900 */
+  --code: oklch(0.205 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --code-foreground: oklch(0.985 0 0);
 
-  /* zinc-500 */
-  --code-number: oklch(0.552 0.016 285.938);
+  /* neutral-500 */
+  --code-number: oklch(0.556 0 0);
 
-  /* zinc-800 */
-  --code-highlight: oklch(0.274 0.006 286.033);
+  /* neutral-800 */
+  --code-highlight: oklch(0.269 0 0);
 
-  /* zinc-50 */
+  /* neutral-50 */
   --selection: oklch(0.985 0 0);
 
-  /* zinc-950 */
-  --selection-foreground: oklch(0.141 0.005 285.823);
+  /* neutral-950 */
+  --selection-foreground: oklch(0.145 0 0);
 
-  --shadow-popover: 0 0 24px rgba(0, 0, 0, 0.5);
+  --shadow-popover: 0 0 24px rgb(0 0 0 / 0.5);
 
   --header-height: 3.5rem;
 
-  /* Warm accents, tuned for the dark background: the swatches are lifted
-     rather than darkened, so the same hues read brightly on teal-black. */
+  /* Warm accents, tuned for the dark background */
   --highlight-yellow: var(--brand-orange);
   --highlight-red: var(--brand-red);
   --attention-bg: color-mix(in oklab, var(--brand-orange) 14%, var(--background));
 
-  /* Heatmap ramp — dim warm steps mixed into the page background. The mix
-     percentages rise so perceived brightness rises with every level (orange is
-     brighter than red, so the red steps need to be mixed in much harder). */
+  /* Heatmap ramp — monochrome neutral grey scale derived from --brand-gray and --foreground */
   --heatmap-0: var(--brand-gray);
-  --heatmap-1: color-mix(in oklab, var(--brand-orange) 35%, var(--background));
-  --heatmap-2: color-mix(in oklab, var(--brand-orange) 58%, var(--background));
-  --heatmap-3: color-mix(in oklab, var(--brand-red) 85%, var(--background));
-  --heatmap-4: var(--brand-red);
+  --heatmap-1: color-mix(in oklab, var(--foreground) 18%, var(--brand-gray));
+  --heatmap-2: color-mix(in oklab, var(--foreground) 38%, var(--brand-gray));
+  --heatmap-3: color-mix(in oklab, var(--foreground) 62%, var(--brand-gray));
+  --heatmap-4: color-mix(in oklab, var(--foreground) 86%, var(--brand-gray));
 
   /* Chart colors - dark */
   --chart-background: transparent;

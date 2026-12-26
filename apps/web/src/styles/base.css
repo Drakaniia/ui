@@ -58,45 +58,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     Theme toggle effect (polygon gradient) — View Transitions API.
-     The reveal is driven by document.startViewTransition in ThemeToggle.
+     Theme toggle effect (fast cross-fade) — View Transitions API.
+     The transition is driven by document.startViewTransition in ThemeToggle.
      ------------------------------------------------------------------------ */
-  ::view-transition-group(root) {
-    animation-timing-function: var(--expo-out);
-  }
-
-  ::view-transition-new(root) {
-    mask: url('data:image/svg+xml,<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H40L0 40V0Z" fill="url(%23paint0_linear_16_14)"/><defs><linearGradient id="paint0_linear_16_14" x1="0" y1="0" x2="20.5" y2="20.5" gradientUnits="userSpaceOnUse"><stop stop-color="current"/><stop offset="0.84506" stop-color="current" stop-opacity="0.99"/><stop offset="0.9506" stop-color="current" stop-opacity="0"/><stop offset="1" stop-color="current" stop-opacity="0"/></linearGradient></defs></svg>')
-      top left / 0 no-repeat;
-    mask-origin: top left;
-    animation: theme-toggle-scale 1.5s;
-    animation-fill-mode: both;
-  }
-
   ::view-transition-old(root),
-  .dark::view-transition-old(root) {
-    animation: theme-toggle-old-out 1.5s var(--expo-out);
-    animation-fill-mode: both;
-    z-index: -1;
-    transform-origin: top left;
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+    animation-timing-function: ease-out;
   }
 
-  @keyframes theme-toggle-scale {
-    to {
-      mask-size: 200vmax;
-    }
-  }
-
-  /* The old theme stays fully opaque while the polygon sweeps across, then
-     fades out in the final stretch so the last uncovered corner eases into
-     the new theme instead of blinking away. */
-  @keyframes theme-toggle-old-out {
-    0%,
-    60% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0ms;
     }
   }
 }

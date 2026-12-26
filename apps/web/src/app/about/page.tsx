@@ -90,7 +90,7 @@ export default async function AboutMePage() {
             fixed-height box and pinned to the bottom edge, so the photo's own
             top margin becomes the spacing above the figure. */}
         <div
-          className="relative w-full overflow-hidden bg-cover bg-center bg-[#101f22]"
+          className="relative w-full overflow-hidden bg-cover bg-center bg-background"
           style={{ backgroundImage: 'url("/images/background.webp")' }}
         >
           <div className="relative mx-auto h-56 w-full max-w-3xl sm:h-64 md:h-72">

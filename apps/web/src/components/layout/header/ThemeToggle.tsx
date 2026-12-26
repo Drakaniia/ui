@@ -1,35 +1,23 @@
 "use client";
 
 import { Button } from "@drakaniia/ui/button";
-import { IconSwap, IconSwapItem } from "@/components/icon-swap";
 import { META_THEME_COLORS } from "@/lib/config";
 import { useMetaColor } from "@/hooks/useMetaColor";
-import { MoonIcon, SunIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useTheme } from "next-themes";
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useId, useSyncExternalStore } from "react";
 
-interface ThemeToggleProps {
-  /**
-   * When false (mobile), the theme switch skips the View Transition so only
-   * the icon-swap animation plays — a smooth theme change like chanhdai's
-   * theme-switcher. Desktop keeps the polygon-gradient reveal (see base.css).
-   */
-  polygonEffect?: boolean;
-}
+const RAY_TRANSITION = { duration: 0.18, ease: "easeOut" } as const;
+const MORPH_SPRING = { type: "spring", stiffness: 320, damping: 24 } as const;
 
-const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
+const ThemeToggle = () => {
   const { resolvedTheme, setTheme } = useTheme();
-
   const { setMetaColor } = useMetaColor();
+  // Unique mask ID so Desktop and Mobile instances mounted together don't collide.
+  const maskId = useId();
 
-  // next-themes can't know the theme during SSR, so `resolvedTheme` differs
-  // between the server render and the first client render. Rendering the icon
-  // from it directly caused a hydration mismatch (server: sun, client: moon)
-  // on every page, which React resolved by discarding the SSR tree. Gate the
-  // icon on a hydration flag (false during SSR and first client paint, true
-  // afterwards) so both paints agree; the real icon then animates in after
-  // mount.
+  // next-themes can't know the theme during SSR, so gate on hydration to avoid
+  // a sun/moon mismatch on the first client paint.
   const isHydrated = useSyncExternalStore(
     () => () => {},
     () => true,
@@ -48,16 +36,16 @@ const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
       setMetaColor(newMetaColor);
     };
 
-    // Wrap the theme switch in a View Transition so the polygon-gradient
-    // reveal (see base.css) plays when the browser supports it. On mobile we
-    // skip it so the theme just changes smoothly with the icon animation.
-    if (!polygonEffect || !document.startViewTransition) {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (!document.startViewTransition || reduceMotion) {
       applyTheme();
       return;
     }
 
     document.startViewTransition(applyTheme);
-  }, [polygonEffect, isDark, setTheme, setMetaColor]);
+  }, [isDark, setTheme, setMetaColor]);
 
   return (
     <Button
@@ -66,15 +54,57 @@ const ThemeToggle = ({ polygonEffect = true }: ThemeToggleProps) => {
       onClick={switchTheme}
       className="relative text-foreground"
     >
-      <IconSwap>
-        <IconSwapItem key={isDark ? "moon" : "sun"} as={motion.span}>
-          {isDark ? (
-            <MoonIcon className="size-4" />
-          ) : (
-            <SunIcon className="size-4" />
-          )}
-        </IconSwapItem>
-      </IconSwap>
+      <motion.svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-4"
+        aria-hidden="true"
+        initial={false}
+        animate={{ rotate: isDark ? 40 : 90 }}
+        transition={MORPH_SPRING}
+      >
+        <mask id={maskId}>
+          <rect x="0" y="0" width="24" height="24" fill="white" />
+          <motion.circle
+            r="9"
+            fill="black"
+            initial={false}
+            animate={{ cx: isDark ? 12 : 30, cy: isDark ? 4 : 0 }}
+            transition={MORPH_SPRING}
+          />
+        </mask>
+        <motion.circle
+          cx="12"
+          cy="12"
+          fill="currentColor"
+          stroke="none"
+          mask={`url(#${maskId})`}
+          initial={false}
+          animate={{ r: isDark ? 9 : 5 }}
+          transition={MORPH_SPRING}
+        />
+        <motion.g
+          stroke="currentColor"
+          initial={false}
+          animate={{ opacity: isDark ? 0 : 1, scale: isDark ? 0.4 : 1 }}
+          transition={RAY_TRANSITION}
+          style={{ transformOrigin: "12px 12px" }}
+        >
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </motion.g>
+      </motion.svg>
       <span className="sr-only">Theme Toggle</span>
     </Button>
   );

@@ -20,8 +20,8 @@
   /* neutral-100 */
   --muted: oklch(0.97 0 0);
 
-  /* neutral-500 */
-  --muted-foreground: oklch(0.556 0 0);
+  /* Secondary text on white and muted surfaces. */
+  --muted-foreground: oklch(0.505 0 0);
 
   /* white */
   --card: oklch(1 0 0);
@@ -54,8 +54,7 @@
   /* neutral-200 */
   --input: oklch(0.922 0 0);
 
-  /* neutral-400 */
-  --ring: oklch(0.708 0 0);
+  --ring: var(--link);
 
   --info: oklch(0.67 0.17 244.98);
 
@@ -185,8 +184,8 @@
   /* neutral-800 */
   --muted: oklch(0.269 0 0);
 
-  /* neutral-400 */
-  --muted-foreground: oklch(0.708 0 0);
+  /* Secondary text on dark surfaces. */
+  --muted-foreground: oklch(0.745 0 0);
 
   /* neutral-900 */
   --card: oklch(0.205 0 0);
@@ -218,8 +217,7 @@
   /* matches @drakaniia/ui */
   --input: oklch(1 0 0 / 15%);
 
-  /* neutral-500 */
-  --ring: oklch(0.556 0 0);
+  --ring: var(--link);
 
   /* green-500 */
   --success: oklch(0.723 0.219 149.579);

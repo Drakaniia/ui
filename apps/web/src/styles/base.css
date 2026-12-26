@@ -16,6 +16,11 @@
     font-synthesis-weight: none;
   }
 
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
   /* Custom scrollbar styling. Thanks @shadcn-ui */
   ::-webkit-scrollbar {
     width: 5px;

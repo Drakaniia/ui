@@ -38,7 +38,7 @@ export function highlightMatches(
           highlightedToken = (
             <React.Fragment key={`${i}-${searchWord}`}>
               {prefix}
-              <mark className="rounded bg-blue-500 px-0.5 text-white">
+              <mark className="rounded-sm bg-brand-red/20 px-0.5 text-foreground">
                 {match}
               </mark>
               {suffix}
@@ -58,7 +58,7 @@ export function highlightMatches(
           highlightedToken = (
             <React.Fragment key={`${i}-${searchWord}-fuzzy`}>
               {prefix}
-              <mark className="rounded bg-blue-500 px-0.5 text-white">
+              <mark className="rounded-sm bg-brand-red/20 px-0.5 text-foreground">
                 {match}
               </mark>
               {suffix}
@@ -71,7 +71,10 @@ export function highlightMatches(
 
     return shouldHighlight ? (
       typeof highlightedToken === "string" ? (
-        <mark key={i} className="rounded bg-blue-500 px-0.5 text-white">
+        <mark
+          key={i}
+          className="rounded-sm bg-brand-red/20 px-0.5 text-foreground"
+        >
           {token}
         </mark>
       ) : (

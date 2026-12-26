@@ -52,7 +52,7 @@ export function Search({ enableHotkeys = true }: { enableHotkeys?: boolean }) {
         data-slot="command-menu-trigger"
         variant="ghost"
         size="sm"
-        className="gap-1.5 border-none px-1.5 text-muted-foreground will-change-[scale] select-none"
+        className="h-11 gap-2 px-2 text-muted-foreground select-none md:h-9 md:border md:border-edge md:bg-muted/40 md:px-3"
         aria-label="Search"
         onClick={() => {
           setOpen(true);
@@ -63,9 +63,7 @@ export function Search({ enableHotkeys = true }: { enableHotkeys?: boolean }) {
         }}
       >
         <SearchIcon />
-        <span className="font-sans text-sm/4 font-medium sm:hidden">
-          Search…
-        </span>
+        <span className="font-sans text-sm/4 font-normal">Search</span>
         <KbdGroup className="hidden gap-0.75 sm:in-[.os-macos_&]:flex">
           <Kbd className="w-5 min-w-auto">⌘</Kbd>
           <Kbd className="w-5 min-w-auto">K</Kbd>

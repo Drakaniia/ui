@@ -23,15 +23,15 @@ const CardItem: FC<Props> = ({
   return (
     <NavigationMenuLink asChild>
       <Link
-        className="group border-black/10 dark:border-white/10 bg-accent/50 hover:bg-accent relative flex flex-col justify-center overflow-hidden border transition-all duration-200 border-dashed"
+        className="group flex flex-col justify-center rounded-md transition-colors hover:bg-accent focus-visible:bg-accent"
         href={href}
         aria-label={`${title} - ${description}`}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
-        <div className="relative flex flex-col gap-1 px-4 py-2 z-10">
+        <div className="flex flex-col gap-1 px-2 py-1.5">
           <div className="inline-flex items-center gap-1">
             <Icon
-              className="text-foreground group-hover:text-accent-foreground size-4 transition-colors duration-200"
+              className="text-muted-foreground group-hover:text-link size-4 transition-colors duration-200"
               aria-hidden="true"
             />
             <span className="text-foreground group-hover:text-accent-foreground text-sm font-medium">

@@ -12,26 +12,25 @@ import { COMMAND_META_MAP, ENTER_ACTION_LABELS } from "./constants";
 export function CommandMenuFooter() {
   // Get the currently selected command item value
   const selectedCommandKind = useCommandState(
-    (state) => COMMAND_META_MAP.get(state.value)?.commandKind ?? "page",
+    (state) =>
+      COMMAND_META_MAP.get((state.value ?? "").toLowerCase())?.commandKind ??
+      "page",
   );
 
   return (
-    <>
-      <div className="flex h-10" />
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 border-t bg-zinc-100/30 px-4 text-xs font-medium dark:bg-zinc-800/30">
-        <div className="flex shrink-0 items-center gap-2">
-          <span>{ENTER_ACTION_LABELS[selectedCommandKind]}</span>
-          <Kbd>
-            <CornerDownLeftIcon />
-          </Kbd>
-          <Separator
-            orientation="vertical"
-            className="data-[orientation=vertical]:h-4"
-          />
-          <span className="text-muted-foreground">Exit</span>
-          <Kbd>Esc</Kbd>
-        </div>
+    <div className="hidden h-10 shrink-0 items-center border-t bg-muted/50 px-4 text-xs font-medium sm:flex">
+      <div className="flex shrink-0 items-center gap-2">
+        <span>{ENTER_ACTION_LABELS[selectedCommandKind]}</span>
+        <Kbd>
+          <CornerDownLeftIcon />
+        </Kbd>
+        <Separator
+          orientation="vertical"
+          className="data-[orientation=vertical]:h-4"
+        />
+        <span className="text-muted-foreground">Exit</span>
+        <Kbd>Esc</Kbd>
       </div>
-    </>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { FC, ReactNode } from "react";
 
 interface Props {
+  active: boolean;
   icon: ReactNode;
   href: string;
   label: string;
@@ -13,6 +14,7 @@ interface Props {
 }
 
 const MobileSubNav: FC<Props> = ({
+  active,
   href,
   label,
   description,
@@ -25,15 +27,16 @@ const MobileSubNav: FC<Props> = ({
     <Link
       className={cn(
         "group flex w-full items-center gap-3",
-        "hover:bg-accent hover:shadow-xs",
+        "hover:bg-accent aria-[current=page]:bg-accent",
         isLoading && "pointer-events-none opacity-50",
         className,
       )}
       href={href}
+      aria-current={active ? "page" : undefined}
       onClick={onClick}
       aria-disabled={isLoading}
     >
-      <div className="border-border bg-accent/50 flex size-10 items-center justify-center rounded-lg border p-2">
+      <div className="border-border bg-accent/50 flex size-10 shrink-0 items-center justify-center rounded-lg border p-2">
         {icon}
       </div>
       <div>

@@ -8,8 +8,8 @@ const AboutMenu = () => {
   const aboutLinks = aboutSection?.subNavigationLinks || [];
 
   return (
-    <div className="grid w-[540px] grid-cols-[60%_40%] divide-x divide-dashed">
-      <div className="flex flex-col gap-4 p-4">
+    <div className="grid max-h-[calc(100dvh-6rem)] w-[540px] grid-cols-[60%_40%] divide-x divide-dashed divide-edge overflow-y-auto overscroll-contain">
+      <div className="flex flex-col gap-1 p-1">
         {aboutLinks.map((item) => (
           <CardItem
             key={item.href}
@@ -23,7 +23,7 @@ const AboutMenu = () => {
           />
         ))}
       </div>
-      <div className="px-6 py-4">
+      <div className="px-3 py-1">
         <div className="grid grid-cols-1">
           {SOCIAL_LINKS.map((link) => (
             <SocialLink key={link.href} {...link} />

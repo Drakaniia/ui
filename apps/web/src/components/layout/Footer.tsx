@@ -40,7 +40,7 @@ const FOOTER_ICON_LINKS = SOCIAL_LINKS.filter((link) =>
 
 export default function Footer() {
   return (
-    <footer className="max-w-screen overflow-x-clip px-2">
+    <footer className="max-w-screen overflow-x-clip">
       <div className="mx-auto w-full max-w-5xl border-x border-edge">
         <div className="relative">
           <div className="screen-line-top screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
@@ -165,13 +165,13 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1">
             {FOOTER_ICON_LINKS.map((link, index) => {
               const Icon = link.icon;
               return (
                 <React.Fragment key={link.label}>
                   <a
-                    className="flex items-center transition-[color] hover:text-foreground"
+                    className="flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent hover:text-foreground"
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -193,7 +193,7 @@ export default function Footer() {
 }
 
 function Separator({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("flex h-11 w-px bg-edge", className)} {...props} />;
+  return <div className={cn("flex h-4 w-px bg-edge", className)} {...props} />;
 }
 
 function Field({
@@ -212,9 +212,7 @@ function Field({
         className,
       )}
     >
-      <dt className="text-[0.625rem]/4 font-medium tracking-wider text-muted-foreground uppercase">
-        {label}
-      </dt>
+      <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
       <dd className="text-sm">{children}</dd>
     </div>
   );

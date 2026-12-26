@@ -20,14 +20,11 @@ export default function Section({
     <div
       id={id}
       className={cn(
-        "relative mx-auto max-w-7xl px-6 py-8 md:py-10 lg:px-8",
+        "relative mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10",
         containerClassName,
       )}
     >
-      <BackgroundDots
-        gridId={gridId}
-        className={cn("text-gray-200/80", className)}
-      />
+      <BackgroundDots gridId={gridId} className={className} />
       {children}
     </div>
   );

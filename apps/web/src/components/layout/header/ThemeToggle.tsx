@@ -52,7 +52,7 @@ const ThemeToggle = () => {
       variant="ghost"
       size="icon-sm"
       onClick={switchTheme}
-      className="relative text-foreground"
+      className="relative size-11 text-foreground md:size-9"
     >
       <motion.svg
         xmlns="http://www.w3.org/2000/svg"
@@ -105,7 +105,9 @@ const ThemeToggle = () => {
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
         </motion.g>
       </motion.svg>
-      <span className="sr-only">Theme Toggle</span>
+      <span className="sr-only">
+        {isDark ? "Switch to light mode" : "Switch to dark mode"}
+      </span>
     </Button>
   );
 };

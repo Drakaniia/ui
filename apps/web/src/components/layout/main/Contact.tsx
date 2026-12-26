@@ -22,9 +22,9 @@ const DEFAULT_PORTRAIT = "/images/about/profile-banner.webp";
 
 const Contact = ({
   className = "",
-  heading = "Looking for a Software Engineer?",
+  heading = "Looking for a software engineer?",
   description = "I'm available for remote work.",
-  buttonText = "Contact Me",
+  buttonText = "Contact me",
   showSocialLinks = false,
   backgroundImage = "/images/background.webp",
   portraitImage = DEFAULT_PORTRAIT,
@@ -40,14 +40,14 @@ const Contact = ({
       // portrait can still bleed to the section's bottom edge like the /about
       // banner. Padding below the figure would expose the photo's own lower
       // crop as a floating hard edge.
-      className={`relative mx-auto flex max-w-2xl flex-col bg-cover bg-center px-6 lg:mx-0 lg:max-w-none lg:flex-row lg:items-stretch lg:px-10 ${className}`}
+      className={`relative mx-auto flex w-full flex-col overflow-hidden bg-cover bg-center px-4 sm:flex-row sm:items-stretch sm:px-8 lg:px-10 ${className}`}
       style={{ backgroundImage: `url("${backgroundImage}")` }}
       aria-labelledby="contact-heading"
     >
-      <div className="w-full flex-auto py-12 text-center sm:text-left lg:self-center lg:py-16">
+      <div className="min-w-0 flex-1 pt-10 text-center sm:self-center sm:py-12 sm:text-left lg:py-16">
         <h2
           id="contact-heading"
-          className="text-white z-10 text-center text-3xl font-semibold tracking-tight text-pretty sm:text-left sm:text-4xl lg:text-5xl"
+          className="text-white z-10 text-center text-3xl font-semibold tracking-tight text-balance sm:text-left sm:text-4xl lg:text-5xl"
         >
           {heading}
         </h2>
@@ -56,13 +56,13 @@ const Contact = ({
         </p>
 
         {showSocialLinks ? (
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-2 lg:grid-cols-3">
             {SOCIAL_LINKS.map((link) => (
               <Button
                 key={link.label}
                 asChild
                 variant="outline"
-                className="corner-squircle text-white rounded-xl bg-transparent border-white/20 hover:bg-background/10 dark:bg-background/5"
+                className="h-11 border-white/30 bg-black/15 px-2 text-white hover:bg-white/15 dark:hover:bg-white/15"
                 onClick={() => {
                   trackEvent({
                     name: "social_link_clicked",
@@ -90,7 +90,7 @@ const Contact = ({
             <Button
               asChild
               variant="outline"
-              className="corner-squircle text-white rounded-xl bg-transparent border-white/20 hover:bg-background/10 dark:bg-background/5"
+              className="h-11 border-none bg-white px-6 text-black hover:bg-white/90 dark:hover:bg-white/90"
               onClick={() => {
                 trackEvent({
                   name: "cta_contact_me_clicked",
@@ -105,13 +105,13 @@ const Contact = ({
           </div>
         )}
       </div>
-      <div className="flex-none lg:w-[26rem] lg:translate-x-8 xl:w-[28rem] xl:translate-x-10">
+      <div className="flex-none sm:w-[36%] lg:w-[42%]">
         {/* Mirrors the /about banner: the portrait is contained inside a
             fixed-height box pinned to the section's bottom edge, so the
             photo's own top margin becomes the space above the figure.
             `min-h` keeps the figure at a readable size on wide screens where
             the text column alone is shorter than the portrait. */}
-        <div className="relative mx-auto h-72 w-full max-w-64 sm:h-80 sm:max-w-72 lg:h-full lg:min-h-[26rem] lg:max-w-none">
+        <div className="relative mx-auto h-60 w-full max-w-64 sm:h-full sm:min-h-72 sm:max-w-none lg:min-h-96">
           <ImageWithLoader
             alt="Portrait of Alistair, a Software Engineer"
             src={portraitImage}

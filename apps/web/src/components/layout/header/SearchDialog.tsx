@@ -3,17 +3,12 @@
 import { searchPosts } from "@/actions/search";
 import type { SearchResult } from "@/types/search";
 import { useDebounce } from "@/hooks/useDebounce";
-import {
-  highlightMatches,
-  renderMarkdownContent,
-  trackEvent,
-} from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { highlightMatches, trackEvent } from "@/lib/utils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { MoonStarIcon, SearchIcon, SunMediumIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import ContrastIcon from "./ContrastIcon";
 import {
@@ -49,9 +44,6 @@ export default function SearchDialog({
   // Search state
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
-  const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [error, setError] = useState<string | null>(null);
-  const [retryCount, setRetryCount] = useState(0);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -90,24 +82,14 @@ export default function SearchDialog({
     [onOpenChange, router],
   );
 
-  // Search Query
-  const { data: searchResults, isLoading } = useQuery({
+  const { data, isFetching, isError, refetch } = useQuery({
     queryKey: ["search", debouncedSearchTerm],
-    queryFn: async () => {
-      if (!debouncedSearchTerm) return [];
-      try {
-        setError(null);
-        return await searchPosts(debouncedSearchTerm);
-      } catch (err) {
-        setError("Failed to search posts. Please try again.");
-        throw err;
-      }
-    },
-    enabled: !!debouncedSearchTerm && debouncedSearchTerm.length >= 2,
-    retry: retryCount,
+    queryFn: () => searchPosts(debouncedSearchTerm),
+    enabled: debouncedSearchTerm.length >= 2,
+    retry: false,
   });
-
-  const displayedResults = searchResults || [];
+  const pending = debouncedSearchTerm !== searchTerm;
+  const displayedResults = pending ? [] : (data ?? []);
 
   const handleResultClick = (slug: string) => {
     // Add to history
@@ -115,19 +97,6 @@ export default function SearchDialog({
       setSearchHistory((prev) => [searchTerm, ...prev].slice(0, 5));
     }
     handleOpenLink(`/blog/post/${slug}`);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (
-      e.key === "Enter" &&
-      selectedIndex >= 0 &&
-      displayedResults.length > 0
-    ) {
-      const result = displayedResults[selectedIndex];
-      if (result) {
-        handleResultClick(result.slug);
-      }
-    }
   };
 
   // Handle theme switching from the command menu
@@ -145,6 +114,9 @@ export default function SearchDialog({
 
   return (
     <CommandDialog
+      title="Search the portfolio"
+      description="Find pages and posts or switch themes."
+      className="rounded-xl border-solid shadow-xl sm:max-w-xl [&_[data-slot=dialog-close]]:top-1 [&_[data-slot=dialog-close]]:right-1 [&_[data-slot=dialog-close]]:grid [&_[data-slot=dialog-close]]:size-10 [&_[data-slot=dialog-close]]:place-items-center"
       open={open}
       onOpenChange={(open) => {
         onOpenChange(open);
@@ -153,9 +125,6 @@ export default function SearchDialog({
             queryKey: ["search", debouncedSearchTerm],
           });
           setSearchTerm("");
-          setSelectedIndex(-1);
-          setError(null);
-          setRetryCount(0);
         }
       }}
     >
@@ -163,13 +132,19 @@ export default function SearchDialog({
         ref={inputRef}
         value={searchTerm ?? ""}
         onValueChange={setSearchTerm}
-        onKeyDown={handleKeyDown}
-        placeholder="Type a command or search..."
-        aria-label="Search blog posts"
+        className="pr-9 text-base sm:text-sm"
+        placeholder="Search pages and posts…"
+        aria-label="Search pages and posts"
       />
 
-      <CommandList className="min-h-80 supports-timeline-scroll:scroll-fade-y">
-        {isLoading && (
+      <CommandList className="h-[min(24rem,55dvh)] max-h-[calc(100dvh-7rem)] overscroll-contain py-1">
+        <CommandLinkGroup
+          heading="Menu"
+          links={MENU_LINKS}
+          onLinkSelect={handleOpenLink}
+        />
+        <CommandSeparator />
+        {isFetching && !pending && (
           <div className="flex items-center justify-center p-4">
             <div className="border-border h-6 w-6 animate-spin rounded-full border-b-2" />
             <span className="text-muted-foreground ml-2 text-sm">
@@ -178,136 +153,104 @@ export default function SearchDialog({
           </div>
         )}
 
-        {error && (
+        {isError && !pending && (
           <div className="flex flex-col items-center justify-center p-4">
-            <div className="text-sm text-red-500">{error}</div>
-            {retryCount < 3 && (
-              <button
-                type="button"
-                className="mt-2 text-sm font-medium text-muted-foreground underline"
-                onClick={() => setRetryCount((prev) => prev + 1)}
-              >
-                Retry
-              </button>
-            )}
+            <div className="text-sm text-destructive">
+              Couldn’t search posts.
+            </div>
+            <button
+              type="button"
+              className="mt-2 text-sm font-medium text-muted-foreground underline"
+              onClick={() => void refetch()}
+            >
+              Retry
+            </button>
           </div>
         )}
 
-        {!isLoading && !error && (
-          <>
-            <CommandEmpty>No results found.</CommandEmpty>
-
-            {searchHistory.length > 0 && !searchTerm && (
-              <CommandGroup heading="Recent Searches">
-                {searchHistory.map((term, index) => (
-                  <CommandItem
-                    key={index}
-                    value={term}
-                    onSelect={() => setSearchTerm(term)}
-                    className="flex items-center gap-2"
-                  >
-                    <SearchIcon className="text-foreground size-4" />
-                    {term}
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            )}
-
-            {displayedResults?.length > 0 && (
-              <CommandGroup heading="Search Results">
-                {displayedResults.map((result: SearchResult, index: number) => (
-                  <CommandItem
-                    key={result.slug}
-                    value={result.title}
-                    onSelect={() => handleResultClick(result.slug)}
-                    className={cn(
-                      "mt-2 cursor-pointer rounded-sm px-4 py-5 transition-colors dark:hover:bg-background/50",
-                      index === selectedIndex && "bg-background/50",
-                    )}
-                  >
-                    <div className="space-y-2 w-full">
-                      <h3 className="text-foreground text-lg font-semibold">
-                        {highlightMatches(result.title || "", searchTerm)}
-                      </h3>
-                      <p className="text-foreground mt-1 text-sm">
-                        {highlightMatches(result.description || "", searchTerm)}
-                      </p>
-                      <div className="text-foreground mt-2 text-sm leading-relaxed line-clamp-2">
-                        {result.content &&
-                          renderMarkdownContent({
-                            content: result.content,
-                          }).map((element, index) =>
-                            typeof element === "string" ? (
-                              <React.Fragment key={index}>
-                                {highlightMatches(element, searchTerm)}
-                              </React.Fragment>
-                            ) : (
-                              <span key={index}>{element}</span>
-                            ),
-                          )}
-                      </div>
-                      {result.category && (
-                        <div className="mt-2 flex items-center gap-2">
-                          <span className="text-muted-foreground text-xs">
-                            Category:
-                          </span>
-                          <span className="text-foreground rounded-full px-2 py-1 text-xs">
-                            {result.category}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            )}
-
-            <CommandSeparator />
-
-            {/* Navigation Links */}
-            <CommandLinkGroup
-              heading="Menu"
-              links={MENU_LINKS}
-              onLinkSelect={handleOpenLink}
-            />
-
-            <CommandSeparator />
-
-            {/* Social Links */}
-            <CommandLinkGroup
-              heading="Social Links"
-              links={SOCIAL_COMMAND_LINKS}
-              onLinkSelect={handleOpenLink}
-            />
-
-            <CommandSeparator />
-
-            {/* Theme Options */}
-            <CommandGroup heading="Theme">
-              <CommandItem
-                keywords={["theme"]}
-                onSelect={createThemeHandler("light")}
-              >
-                <SunMediumIcon />
-                Light
-              </CommandItem>
-              <CommandItem
-                keywords={["theme"]}
-                onSelect={createThemeHandler("dark")}
-              >
-                <MoonStarIcon />
-                Dark
-              </CommandItem>
-              <CommandItem
-                keywords={["theme"]}
-                onSelect={createThemeHandler("system")}
-              >
-                <ContrastIcon className="size-4" />
-                Auto
-              </CommandItem>
-            </CommandGroup>
-          </>
+        {!isFetching && !isError && !pending && (
+          <CommandEmpty>No results found.</CommandEmpty>
         )}
+
+        {searchHistory.length > 0 && !searchTerm && (
+          <CommandGroup heading="Recent Searches">
+            {searchHistory.map((term, index) => (
+              <CommandItem
+                key={index}
+                value={term}
+                onSelect={() => setSearchTerm(term)}
+                className="flex items-center gap-2"
+              >
+                <SearchIcon className="text-foreground size-4" />
+                {term}
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+
+        {displayedResults?.length > 0 && (
+          <CommandGroup heading="Search Results">
+            {displayedResults.map((result: SearchResult) => (
+              <CommandItem
+                key={result.slug}
+                value={result.title}
+                keywords={[debouncedSearchTerm]}
+                onSelect={() => handleResultClick(result.slug)}
+                className="cursor-pointer rounded-md transition-colors"
+              >
+                <div className="w-full min-w-0 space-y-1 text-left wrap-anywhere">
+                  <h3 className="text-foreground text-base font-semibold">
+                    {highlightMatches(result.title || "", searchTerm)}
+                  </h3>
+                  <p className="text-muted-foreground line-clamp-2 text-sm">
+                    {highlightMatches(result.description || "", searchTerm)}
+                  </p>
+                  {result.category && (
+                    <span className="text-xs text-muted-foreground">
+                      {result.category}
+                    </span>
+                  )}
+                </div>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+        )}
+
+        <CommandSeparator />
+
+        {/* Social Links */}
+        <CommandLinkGroup
+          heading="Social Links"
+          links={SOCIAL_COMMAND_LINKS}
+          onLinkSelect={handleOpenLink}
+        />
+
+        <CommandSeparator />
+
+        {/* Theme Options */}
+        <CommandGroup heading="Theme">
+          <CommandItem
+            keywords={["theme"]}
+            onSelect={createThemeHandler("light")}
+          >
+            <SunMediumIcon />
+            Light
+          </CommandItem>
+          <CommandItem
+            keywords={["theme"]}
+            onSelect={createThemeHandler("dark")}
+          >
+            <MoonStarIcon />
+            Dark
+          </CommandItem>
+          <CommandItem
+            keywords={["theme"]}
+            onSelect={createThemeHandler("system")}
+          >
+            <ContrastIcon className="size-4" />
+            Auto
+          </CommandItem>
+        </CommandGroup>
       </CommandList>
 
       <CommandMenuFooter />

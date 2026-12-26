@@ -27,6 +27,7 @@ export function CommandLinkGroup({
         return (
           <CommandItem
             key={link.href}
+            value={link.title}
             keywords={link.keywords}
             onSelect={() => onLinkSelect(link.href, link.openInNewTab)}
           >

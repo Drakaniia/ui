@@ -8,7 +8,6 @@ import {
   AccordionTrigger,
 } from "@drakaniia/ui/accordion";
 import { Button } from "@drakaniia/ui/button";
-import { ScrollArea } from "@drakaniia/ui/scroll-area";
 import { Popover, PopoverTrigger } from "@drakaniia/ui/popover";
 import { IconSwap, IconSwapItem } from "@/components/icon-swap";
 import { NAVIGATION_LINKS } from "@/lib/config";
@@ -57,7 +56,7 @@ const MenuToggle: FC<Props> = memo(
             variant="ghost"
             size="icon-sm"
             className={cn(
-              "group relative touch-manipulation border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent",
+              "group -ml-2 size-11 touch-manipulation aria-expanded:bg-accent",
               className,
             )}
             aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -74,28 +73,41 @@ const MenuToggle: FC<Props> = memo(
               </IconSwapItem>
             </IconSwap>
           </Button>
-        </PopoverTrigger>{" "}
+        </PopoverTrigger>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
-            className="t-dropdown z-50 w-72 rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-hidden"
+            aria-label="Site navigation"
+            collisionPadding={12}
+            className="t-dropdown z-[110] max-h-(--radix-popover-content-available-height) w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-xl border border-edge bg-popover p-2 text-popover-foreground shadow-lg outline-hidden"
             side="bottom"
             align="start"
             sideOffset={8}
           >
-            <ScrollArea className="max-h-[70vh]">
+            <nav aria-label="Main navigation">
               <div className="flex flex-col">
                 {NAVIGATION_LINKS.map((menuItem) => {
                   const isActive = activePath === menuItem.href;
                   return menuItem.href === "/about" &&
                     menuItem.subNavigationLinks ? (
-                    <Accordion key={menuItem.href} type="single" collapsible>
+                    <Accordion
+                      key={menuItem.href}
+                      type="single"
+                      collapsible
+                      defaultValue={
+                        menuItem.subNavigationLinks.some(
+                          (item) => item.href === currentPath,
+                        )
+                          ? menuItem.href
+                          : undefined
+                      }
+                    >
                       <AccordionItem
                         value={menuItem.href}
                         className="border-none"
                       >
                         <AccordionTrigger
                           className={cn(
-                            "rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent",
+                            "flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-link",
                           )}
                         >
                           {menuItem.label}
@@ -107,6 +119,7 @@ const MenuToggle: FC<Props> = memo(
                                 <li key={subItem.href}>
                                   <MobileSubNav
                                     href={subItem.href}
+                                    active={currentPath === subItem.href}
                                     onClick={() => handleNavigation()}
                                     label={subItem.label ?? ""}
                                     description={subItem.description ?? ""}
@@ -130,7 +143,7 @@ const MenuToggle: FC<Props> = memo(
                       href={menuItem.href}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent",
+                        "flex min-h-11 items-center rounded-lg px-3 py-2 text-base font-medium hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:text-link",
                       )}
                       onClick={() => handleNavigation()}
                     >
@@ -139,7 +152,7 @@ const MenuToggle: FC<Props> = memo(
                   );
                 })}
               </div>
-            </ScrollArea>
+            </nav>
           </PopoverPrimitive.Content>
         </PopoverPrimitive.Portal>
       </Popover>

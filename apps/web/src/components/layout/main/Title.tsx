@@ -12,19 +12,21 @@ interface SectionTitleProps {
 export default function Title({
   title,
   as: As = "h2",
-  textStyleClassName = "text-2xl sm:text-3xl font-semibold",
+  textStyleClassName,
   gridId,
 }: SectionTitleProps) {
   return (
     <div
       className={cn(
-        "relative mx-auto flex w-full justify-center py-4 text-muted-foreground/20",
+        "relative mx-auto flex w-full justify-center px-4 text-muted-foreground/15",
+        As === "h1" ? "py-6 sm:py-8" : "py-4 sm:py-5",
       )}
     >
       <FadeGrid gridId={gridId} />
       <As
         className={cn(
-          "text-foreground relative mx-auto text-center tracking-tight",
+          "text-foreground relative mx-auto text-center font-semibold tracking-tight text-balance",
+          As === "h1" ? "text-3xl md:text-4xl" : "text-2xl sm:text-3xl",
           textStyleClassName,
         )}
       >

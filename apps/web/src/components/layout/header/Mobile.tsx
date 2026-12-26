@@ -23,7 +23,6 @@ const Mobile: FC<Props> = ({ currentPath, isOpen, onOpenChange }) => {
       </div>
 
       <div className="flex items-center gap-1.5">
-        {" "}
         <Search enableHotkeys={false} />
         <ThemeToggle />
       </div>

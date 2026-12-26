@@ -26,14 +26,14 @@ const Header: FC<Props> = () => {
       <header
         suppressHydrationWarning
         className={cn(
-          "sticky top-0 z-50 w-full max-w-screen overflow-x-clip bg-background px-2",
+          "sticky top-0 z-50 w-full max-w-screen overflow-x-clip bg-background/95 backdrop-blur-md",
           mobileMenuOpen && "z-100",
         )}
       >
         <div
           suppressHydrationWarning
           className={cn(
-            "screen-line-top screen-line-bottom mx-auto flex h-(--header-height) items-center gap-2 border-x border-edge",
+            "screen-line-top screen-line-bottom mx-auto flex h-(--header-height) max-w-5xl items-center gap-2 border-x border-edge px-3 sm:px-6 lg:px-8",
           )}
         >
           <Desktop activePath={path} />
@@ -45,7 +45,6 @@ const Header: FC<Props> = () => {
         </div>
         {showProgressBar && <ProgressBar />}
       </header>
-      <div className="h-(--header-height)" aria-hidden="true" />
     </>
   );
 };

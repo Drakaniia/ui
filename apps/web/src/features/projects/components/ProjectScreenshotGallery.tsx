@@ -98,13 +98,13 @@ export default function ProjectScreenshotGallery({
                     aria-label={`View ${projectTitle} screenshot ${index + 1} in full size`}
                   >
                     <BrowserWrapper>
-                      <div className="relative aspect-video w-full overflow-hidden">
+                      <div className="relative aspect-video w-full overflow-hidden bg-muted/40">
                         <ImageWithLoader
                           alt={`${projectTitle} screenshot ${index + 1}`}
                           src={src}
                           width={1000}
                           height={563}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1000px"
                         />
                       </div>

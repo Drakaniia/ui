@@ -1,8 +1,8 @@
-import { GET_WEB_APPS } from "../data/source";
+import { getProjects } from "@/features/projects/data/projectSource";
 import Projects from "./Projects";
 
 export default function Web() {
-  const webApps = GET_WEB_APPS();
+  const projects = getProjects();
 
-  return <Projects data={webApps} />;
+  return <Projects data={projects} />;
 }

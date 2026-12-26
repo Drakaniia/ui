@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { motion, useInView } from "motion/react";
+import Link from "next/link";
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { useInView } from "motion/react";
 
 import { Button } from "@drakaniia/ui/button";
 import {
@@ -22,10 +23,6 @@ import type { ProjectType } from "@/features/projects/types/ProjectType";
 import ProjectCardItem from "@/features/projects/components/ProjectCardItem";
 
 export default function Projects({ data }: { data: ProjectType[] }) {
-  const sortedData = React.useMemo(() => {
-    return [...data].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
-  }, [data]);
-
   const [api, setApi] = React.useState<CarouselApi>();
   const { selectedIndex, slidesCount } = useCarouselMetrics(api);
   const current = selectedIndex + 1;
@@ -41,66 +38,61 @@ export default function Projects({ data }: { data: ProjectType[] }) {
         }}
       >
         <CarouselContent>
-          {sortedData.map((item, index) => (
-            <LazySlide key={index} item={item} index={index} />
+          {data.map((item, index) => (
+            <LazySlide key={item.slug} item={item} index={index} />
           ))}
         </CarouselContent>
       </Carousel>
 
-      <Pagination>
-        <PaginationContent>
-          <PaginationItem>
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full"
-              onClick={(e) => {
-                e.preventDefault();
-                api?.scrollPrev();
-              }}
-              aria-label="Previous slide"
-            >
-              <ChevronLeftIcon className="size-4" />
-            </Button>
-          </PaginationItem>
-          <PaginationItem>
-            <div className="flex items-center gap-2 px-4">
-              {Array.from({ length: slidesCount }).map((_, index) => (
-                <motion.button
-                  key={index}
-                  onClick={() => api?.scrollTo(index)}
-                  className="h-2 rounded-full bg-primary"
-                  initial={false}
-                  animate={{
-                    width: current === index + 1 ? 24 : 8,
-                    opacity: current === index + 1 ? 1 : 0.3,
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 30,
-                  }}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          </PaginationItem>
-          <PaginationItem>
-            <Button
-              variant="outline"
-              size="icon"
-              className="rounded-full"
-              onClick={(e) => {
-                e.preventDefault();
-                api?.scrollNext();
-              }}
-              aria-label="Next slide"
-            >
-              <ChevronRightIcon className="size-4" />
-            </Button>
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Pagination className="mx-0 w-auto justify-start">
+          <PaginationContent>
+            <PaginationItem>
+              <Button
+                variant="outline"
+                size="icon"
+                className="rounded-full"
+                onClick={(e) => {
+                  e.preventDefault();
+                  api?.scrollPrev();
+                }}
+                aria-label="Previous slide"
+              >
+                <ChevronLeftIcon className="size-4" />
+              </Button>
+            </PaginationItem>
+            <PaginationItem>
+              <span
+                className="px-3 text-sm tabular-nums text-muted-foreground"
+                aria-live="polite"
+              >
+                {slidesCount > 0 ? `${current} / ${slidesCount}` : "0 / 0"}
+              </span>
+            </PaginationItem>
+            <PaginationItem>
+              <Button
+                variant="outline"
+                size="icon"
+                className="rounded-full"
+                onClick={(e) => {
+                  e.preventDefault();
+                  api?.scrollNext();
+                }}
+                aria-label="Next slide"
+              >
+                <ChevronRightIcon className="size-4" />
+              </Button>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+
+        <Button asChild variant="outline">
+          <Link href="/projects">
+            View all projects
+            <ArrowRightIcon className="size-4" />
+          </Link>
+        </Button>
+      </div>
     </div>
   );
 }

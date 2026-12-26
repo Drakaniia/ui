@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useTheme } from "next-themes";
 import type { Transition, Variants } from "motion/react";
 import { Button } from "@drakaniia/ui/button";
 import Section from "@/components/layout/main/Section";
@@ -77,6 +78,13 @@ function IntroItemContent({ className, ...props }: React.ComponentProps<"p">) {
 function HeroContent() {
   const [isPlaying, setIsPlaying] = useState(true);
   const [roleIndex, setRoleIndex] = useState(0);
+  const { resolvedTheme } = useTheme();
+  const isHydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const isDark = isHydrated && resolvedTheme === "dark";
 
   // Pause the role flip while the browser tab is hidden.
   useEffect(() => {
@@ -89,12 +97,17 @@ function HeroContent() {
   return (
     <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
       <FoldText
+        key={isDark ? "dark" : "light"}
         as={motion.h1}
         text={`Hello, I'm ${USER.firstName}`}
         className="text-foreground px-4 py-2 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left"
         duration={0.55}
         stagger={0.04}
         shimmer
+        shimmerColor={isDark ? "var(--muted-foreground)" : "var(--foreground)"}
+        shimmerHighlightColor={
+          isDark ? "var(--foreground)" : "var(--muted-foreground)"
+        }
       />
 
       {(USER.heroTagline.length > 0 ? USER.heroTagline : [USER.bio]).map(
@@ -238,7 +251,7 @@ export default function HeroSection() {
                 fill
                 priority
                 fetchPriority="high"
-                className="object-cover object-top lg:object-top-left bg-[#E5E7EB] dark:bg-[#101f22]"
+                className="object-cover object-top lg:object-top-left bg-[#E5E7EB] dark:bg-background"
                 sizes="(min-width: 1024px) 50vw, 100vw"
               />
             </div>

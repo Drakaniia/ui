@@ -34,10 +34,6 @@ const config = {
   },
   // @drakaniia/ui ships TypeScript source from the workspace.
   transpilePackages: ["@drakaniia/ui"],
-  async redirects() {
-    if (!isDev) return [];
-    return [{ source: "/", destination: "/ui", permanent: false }];
-  },
   async rewrites() {
     // Set UI_APP_URL in production to the deployed apps/ui origin (avoids a self-rewrite loop).
     const uiOrigin =

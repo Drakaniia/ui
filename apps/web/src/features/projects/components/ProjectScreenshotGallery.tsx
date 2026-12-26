@@ -12,12 +12,7 @@ import {
   type CarouselApi,
   useCarouselMetrics,
 } from "@drakaniia/ui/carousel";
-import {
-  Dialog,
-  DialogContent,
-  DialogOverlay,
-  DialogPortal,
-} from "@drakaniia/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@drakaniia/ui/dialog";
 import { Button } from "@drakaniia/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -35,17 +30,9 @@ export default function ProjectScreenshotGallery({
   projectTitle,
 }: ProjectScreenshotGalleryProps) {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const trigger = useRef<HTMLButtonElement>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-
-  const openLightbox = useCallback((index: number) => {
-    setLightboxIndex(index);
-    setLightboxOpen(true);
-  }, []);
-
-  const closeLightbox = useCallback(() => {
-    setLightboxOpen(false);
-  }, []);
 
   const goToPrev = useCallback(() => {
     setLightboxIndex((prev) => (prev > 0 ? prev - 1 : screenshots.length - 1));
@@ -77,7 +64,7 @@ export default function ProjectScreenshotGallery({
 
   return (
     <>
-      <div className="w-full px-4 md:px-6 xl:px-12">
+      <div className="w-full px-5 py-5 md:px-6 xl:px-12">
         <h3 className="mb-4 text-sm font-medium text-foreground">
           App Preview
         </h3>
@@ -93,7 +80,11 @@ export default function ProjectScreenshotGallery({
                 <CarouselItem key={src} className="basis-full">
                   <button
                     type="button"
-                    onClick={() => openLightbox(index)}
+                    onClick={(event) => {
+                      trigger.current = event.currentTarget;
+                      setLightboxIndex(index);
+                      setLightboxOpen(true);
+                    }}
                     className="group w-full cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl"
                     aria-label={`View ${projectTitle} screenshot ${index + 1} in full size`}
                   >
@@ -143,25 +134,32 @@ export default function ProjectScreenshotGallery({
 
       {/* Lightbox Modal */}
       <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
-        <DialogPortal>
-          <DialogOverlay className="bg-black/80 backdrop-blur-sm" />
-          <DialogContent
-            className="max-w-[90vw] border-none bg-transparent p-0 shadow-none md:max-w-[85vw] lg:max-w-[75vw]"
-            showCloseButton={false}
-            overlayClassName="bg-transparent"
-          >
+        <DialogContent
+          className="flex max-w-[96vw] flex-col gap-2 border-none bg-transparent p-0 shadow-none sm:max-w-[90vw] lg:max-w-[80vw]"
+          showCloseButton={false}
+          overlayClassName="bg-black/90 backdrop-blur-sm"
+          aria-describedby={undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            trigger.current?.focus();
+          }}
+        >
+          <DialogTitle className="sr-only">
+            {projectTitle} screenshots
+          </DialogTitle>
+          <div className="order-last flex items-center justify-center gap-3 text-white">
             {/* Close button */}
             <button
               type="button"
-              onClick={closeLightbox}
-              className="absolute top-4 right-4 z-50 flex size-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              onClick={() => setLightboxOpen(false)}
+              className="order-last flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
               aria-label="Close lightbox"
             >
               <X className="size-5" />
             </button>
 
             {/* Counter */}
-            <div className="absolute bottom-4 left-1/2 z-50 -translate-x-1/2">
+            <div aria-live="polite" className="order-2 tabular-nums">
               <span className="rounded-full bg-black/60 px-3 py-1 text-sm font-medium text-white backdrop-blur-sm">
                 {lightboxIndex + 1} / {screenshots.length}
               </span>
@@ -173,7 +171,7 @@ export default function ProjectScreenshotGallery({
                 <button
                   type="button"
                   onClick={goToPrev}
-                  className="absolute left-2 top-1/2 z-50 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                  className="order-1 flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                   aria-label="Previous screenshot"
                 >
                   <ArrowLeft className="size-5" />
@@ -181,34 +179,33 @@ export default function ProjectScreenshotGallery({
                 <button
                   type="button"
                   onClick={goToNext}
-                  className="absolute right-2 top-1/2 z-50 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                  className="order-3 flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
                   aria-label="Next screenshot"
                 >
                   <ArrowRight className="size-5" />
                 </button>
               </>
             )}
-
-            {/* Full-size image with swipe support */}
-            <SwipeContainer
-              onSwipeLeft={goToNext}
-              onSwipeRight={goToPrev}
-              className="relative flex items-center justify-center"
-            >
-              {screenshots[lightboxIndex] && (
-                <ImageWithLoader
-                  alt={`${projectTitle} screenshot ${lightboxIndex + 1}`}
-                  src={screenshots[lightboxIndex]}
-                  width={1920}
-                  height={1080}
-                  className="max-h-[85vh] w-full rounded-lg object-contain"
-                  sizes="90vw"
-                  unoptimized
-                />
-              )}
-            </SwipeContainer>
-          </DialogContent>
-        </DialogPortal>
+          </div>
+          {/* Full-size image with swipe support */}
+          <SwipeContainer
+            onSwipeLeft={goToNext}
+            onSwipeRight={goToPrev}
+            className="relative flex items-center justify-center"
+          >
+            {screenshots[lightboxIndex] && (
+              <ImageWithLoader
+                alt={`${projectTitle} screenshot ${lightboxIndex + 1}`}
+                src={screenshots[lightboxIndex]}
+                width={1920}
+                height={1080}
+                className="max-h-[calc(100dvh-6rem)] w-full rounded-lg object-contain"
+                sizes="90vw"
+                unoptimized
+              />
+            )}
+          </SwipeContainer>
+        </DialogContent>
       </Dialog>
     </>
   );

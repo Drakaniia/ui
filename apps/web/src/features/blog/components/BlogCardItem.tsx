@@ -19,7 +19,7 @@ import Link from "next/link";
 import { Button } from "@drakaniia/ui/button";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 
-const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";
+const DASHED_BORDER = "border-dashed border-edge";
 
 type BlogCardItemProps = {
   index: number;
@@ -37,9 +37,9 @@ export default function BlogCardItem({
   return (
     <BrowserWrapper>
       <Card
-        className="h-full gap-0 py-0 transition-all duration-300 rounded-xl corner-squircle border-none"
+        className="h-full gap-0 rounded-none border-none py-0 shadow-none"
         role="article"
-        aria-labelledby={`card-title-${index}`}
+        aria-labelledby={`post-title-${index}`}
       >
         <CoverImage
           imageUrl={item.thumbnail || `/images/blog/${item.slug}/thumbnail.jpg`}
@@ -55,18 +55,18 @@ export default function BlogCardItem({
           )}
         >
           <SideBorder position="left" />
-          <div className="flex flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <CardHeader className="gap-0">
               <div
                 className={cn(
-                  "flex w-full py-2 flex-row items-center border-b",
+                  "flex w-full items-center border-b py-3",
                   DASHED_BORDER,
                 )}
               >
                 <Link href={href} className="group/title">
                   <CardTitle
-                    id={`card-title-${index}`}
-                    className="line-clamp-2 min-h-[2lh] px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
+                    id={`post-title-${index}`}
+                    className="text-pretty px-2 text-left text-lg font-semibold leading-snug tracking-tight text-foreground group-hover/title:text-link"
                   >
                     {item.title}
                   </CardTitle>
@@ -106,7 +106,7 @@ export default function BlogCardItem({
               </div>
             </CardHeader>
             <CardContent className="flex-1 p-0">
-              <CardDescription className="my-2 line-clamp-3 px-2 text-left text-md leading-6 text-muted-foreground">
+              <CardDescription className="my-2 line-clamp-3 px-2 text-left text-sm leading-6 text-muted-foreground">
                 {item.description}
               </CardDescription>
             </CardContent>
@@ -154,7 +154,7 @@ export default function BlogCardItem({
                 <Button
                   variant="outline"
                   asChild
-                  className="w-full"
+                  className="h-10 w-full"
                   onClick={() => {
                     trackEvent({
                       name: "blog_post_read_more_clicked",
@@ -198,12 +198,14 @@ function MetaCell({
   return (
     <div
       className={cn(
-        "flex items-center px-2 py-2",
+        "flex min-w-0 items-center px-2 py-2 text-left [&_svg]:shrink-0",
         bordered && cn("border-r", DASHED_BORDER),
       )}
     >
       {icon}
-      <span className="text-sm text-muted-foreground">{children}</span>
+      <span className="text-sm text-muted-foreground wrap-anywhere">
+        {children}
+      </span>
     </div>
   );
 }
@@ -212,7 +214,7 @@ function SideBorder({ position }: { position: "left" | "right" }) {
   return (
     <div
       className={cn(
-        "flex w-4 flex-none flex-col",
+        "flex w-2 flex-none flex-col",
         DASHED_BORDER,
         position === "left" ? "border-r" : "border-l",
       )}

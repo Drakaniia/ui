@@ -53,7 +53,7 @@ export default function PositionMain({
       : employmentDuration || "";
 
   return (
-    <div className="flex flex-col px-6 md:px-8">
+    <div className="flex flex-col px-3 sm:px-6 lg:px-8">
       <PositionPosition icon={icon} title={title} />
       <PositionMeta
         employmentType={employmentType}

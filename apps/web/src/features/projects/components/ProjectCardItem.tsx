@@ -43,7 +43,7 @@ type ProjectCardItemProps = {
   lazy?: boolean;
 };
 
-const DASHED_BORDER = "border-dashed border-black/10 dark:border-white/10";
+const DASHED_BORDER = "border-dashed border-edge";
 
 /**
  * Displays a project portfolio item with thumbnail, details, and action buttons.
@@ -86,11 +86,9 @@ export default function ProjectCardItem({
   return (
     <BrowserWrapper>
       <Card
-        className={cn(
-          "h-full gap-0 py-0 transition-all duration-300 rounded-xl corner-squircle border-none",
-        )}
+        className={cn("h-full gap-0 rounded-none border-none py-0 shadow-none")}
         role="article"
-        aria-labelledby={`card-title-${index}`}
+        aria-labelledby={`project-title-${index}`}
       >
         <Link
           href={detailHref}
@@ -121,18 +119,18 @@ export default function ProjectCardItem({
           )}
         >
           <SideBorder position="left" />
-          <div className="flex flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <CardHeader className="gap-0">
               <div
                 className={cn(
-                  "flex w-full py-2 flex-row items-center border-b",
+                  "flex w-full items-center border-b py-3",
                   DASHED_BORDER,
                 )}
               >
                 <Link href={detailHref} className="group/title">
                   <CardTitle
-                    id={`card-title-${index}`}
-                    className="line-clamp-2 min-h-[2lh] px-2 text-left text-lg font-semibold leading-tight text-foreground group-hover/title:text-primary"
+                    id={`project-title-${index}`}
+                    className="line-clamp-2 px-2 text-left text-lg font-semibold leading-snug tracking-tight text-foreground group-hover/title:text-link"
                   >
                     {item.title}
                   </CardTitle>
@@ -162,6 +160,7 @@ export default function ProjectCardItem({
                 </div>
                 <div className="flex items-center px-2 py-2">
                   <StarIcon className="mr-2 size-4 text-muted-foreground" />
+                  <span className="sr-only">GitHub stars</span>
                   <span className="text-sm text-muted-foreground">{stars}</span>
                 </div>
               </div>
@@ -170,7 +169,7 @@ export default function ProjectCardItem({
               <CardDescription
                 className={cn("border-b px-2 py-2", DASHED_BORDER)}
               >
-                <span className="line-clamp-3 text-left text-md leading-6 text-muted-foreground">
+                <span className="line-clamp-3 text-left text-sm leading-6 text-muted-foreground">
                   {item.description}
                 </span>
               </CardDescription>
@@ -213,14 +212,13 @@ export default function ProjectCardItem({
               </div>
             </CardHeader>
 
-            <CardFooter className="flex w-full flex-col items-stretch p-0">
+            <CardFooter className="grid w-full grid-cols-2 gap-2 p-2">
               <ProjectButton
                 label="Live Demo"
                 url={item.websiteUrl}
                 comingSoon={item.comingSoon}
                 eventName="project_live_demo_clicked"
                 itemTitle={item.title}
-                borderBottom
               />
               <ProjectButton
                 label="GitHub"
@@ -248,7 +246,7 @@ type SideBorderProps = {
 const SideBorder = ({ position }: SideBorderProps) => (
   <div
     className={cn(
-      "flex w-4 flex-none flex-col",
+      "flex w-2 flex-none flex-col",
       DASHED_BORDER,
       position === "left" ? "border-r" : "border-l",
     )}
@@ -261,7 +259,6 @@ type ProjectButtonProps = {
   comingSoon?: boolean;
   eventName: string;
   itemTitle: string;
-  borderBottom?: boolean;
   srOnlySuffix?: string;
 };
 
@@ -274,50 +271,42 @@ const ProjectButton = ({
   comingSoon,
   eventName,
   itemTitle,
-  borderBottom,
   srOnlySuffix,
 }: ProjectButtonProps) => {
   const isDisabled = !url || url === "#";
 
   return (
-    <div
-      className={cn(
-        "flex w-full px-2 py-2",
-        borderBottom && `border-b ${DASHED_BORDER}`,
-      )}
+    <Button
+      asChild={!comingSoon && !isDisabled}
+      disabled={comingSoon || isDisabled}
+      className="h-10 w-full px-2"
+      variant={label === "Live Demo" ? "default" : "outline"}
+      title={isDisabled ? `No ${label.toLowerCase()} URL` : undefined}
+      onClick={() => {
+        if (comingSoon || isDisabled) return;
+        trackEvent({
+          name: eventName,
+          properties: {
+            project_title: itemTitle,
+            [eventName === "project_github_clicked"
+              ? "github_url"
+              : "project_url"]: url ?? "",
+          },
+        });
+      }}
     >
-      <Button
-        asChild={!comingSoon && !isDisabled}
-        disabled={comingSoon || isDisabled}
-        className="w-full"
-        variant="outline"
-        title={isDisabled ? `No ${label.toLowerCase()} URL` : undefined}
-        onClick={() => {
-          if (comingSoon || isDisabled) return;
-          trackEvent({
-            name: eventName,
-            properties: {
-              project_title: itemTitle,
-              [eventName === "project_github_clicked"
-                ? "github_url"
-                : "project_url"]: url ?? "",
-            },
-          });
-        }}
-      >
-        {comingSoon || isDisabled ? (
-          <span>{label}</span>
-        ) : (
-          <Link target="_blank" rel="noopener noreferrer" href={url}>
-            {label}
-            <span className="sr-only">
-              {srOnlySuffix ? `${srOnlySuffix} ` : "of "}
-              {itemTitle}
-            </span>
-          </Link>
-        )}
-      </Button>
-    </div>
+      {comingSoon || isDisabled ? (
+        <span>{label}</span>
+      ) : (
+        <Link target="_blank" rel="noopener noreferrer" href={url}>
+          {label}
+          <span className="sr-only">
+            {srOnlySuffix ? `${srOnlySuffix} ` : "of "}
+            {itemTitle}
+          </span>
+        </Link>
+      )}
+    </Button>
   );
 };
 

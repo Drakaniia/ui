@@ -18,7 +18,7 @@ export default function PaginatedProjectGrid({
 
   return (
     <>
-      <div className="xl mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {paginatedProjects.map((project, index) => (
           <ProjectCardItem
             key={project.id}

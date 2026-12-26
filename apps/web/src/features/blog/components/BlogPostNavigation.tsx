@@ -24,10 +24,10 @@ export default function BlogPostNavigation({
   next,
 }: BlogPostNavigationProps) {
   return (
-    <div className="flex items-center justify-between p-2 pl-4 relative">
+    <div className="flex items-center justify-between gap-1 p-2 sm:px-4">
       <BackButton />
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
         <LLMCopyButtonWithViewOptions markdownUrl={`/blog.mdx/${post.slug}`} />
 
         <ShareButton url={`/blog/post/${post.slug}`} />
@@ -38,7 +38,7 @@ export default function BlogPostNavigation({
               <Button
                 variant="secondary"
                 size="icon"
-                className="h-7 w-7 border border-black/10 dark:border-white/10 rounded-xl corner-squircle hover:bg-black/5 dark:hover:bg-white/5 border-dashed"
+                className="size-9 sm:size-10 rounded-lg border border-dashed border-edge"
                 asChild
               >
                 <Link href={`/blog/post/${previous.slug}`}>
@@ -67,7 +67,7 @@ export default function BlogPostNavigation({
               <Button
                 variant="secondary"
                 size="icon"
-                className="h-7 w-7 border border-black/10 dark:border-white/10 rounded-xl corner-squircle hover:bg-black/5 dark:hover:bg-white/5 border-dashed"
+                className="size-9 sm:size-10 rounded-lg border border-dashed border-edge"
                 asChild
               >
                 <Link href={`/blog/post/${next.slug}`}>

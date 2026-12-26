@@ -79,12 +79,12 @@ export default function BehanceEmbed({
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
+          className="h-10 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
           asChild
         >
           <a href={url} target="_blank" rel="noopener noreferrer">
             <PaletteIcon className="size-3.5" />
-            <span className="hidden sm:inline">View on Behance</span>
+            <span className="sr-only sm:not-sr-only">View on Behance</span>
             <ExternalLinkIcon className="size-3.5" />
           </a>
         </Button>
@@ -105,16 +105,16 @@ export default function BehanceEmbed({
               loading="lazy"
             />
             {/* Bottom CTA overlay */}
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-6 pt-12">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent px-2 pb-3 pt-12 sm:p-6">
               <Button
                 variant="secondary"
                 size="lg"
-                className="gap-2 shadow-lg backdrop-blur-sm"
+                className="h-auto min-h-11 max-w-full gap-2 whitespace-normal text-center shadow-lg backdrop-blur-sm"
                 asChild
               >
                 <a href={url} target="_blank" rel="noopener noreferrer">
                   <PaletteIcon className="size-4" />
-                  View Full Case Study on Behance
+                  View on Behance
                   <ExternalLinkIcon className="size-3.5" />
                 </a>
               </Button>
@@ -134,10 +134,15 @@ export default function BehanceEmbed({
                 Case study PDF not available for inline preview.
               </p>
             </div>
-            <Button variant="outline" size="sm" className="gap-2" asChild>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-auto min-h-11 max-w-full gap-2 whitespace-normal text-center"
+              asChild
+            >
               <a href={url} target="_blank" rel="noopener noreferrer">
                 <ExternalLinkIcon className="size-3.5" />
-                View Full Case Study on Behance
+                View on Behance
               </a>
             </Button>
           </div>

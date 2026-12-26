@@ -212,22 +212,24 @@ export function CommentForm({ slug, parentId, onSuccess }: CommentFormProps) {
             ) : (
               <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>
                 <DialogTrigger asChild>
-                  <Button variant="outline" type="button">
-                    Login to Comment
+                  <Button variant="outline" className="h-11" type="button">
+                    Sign in to comment
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="sm:max-w-md">
+                <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-xl border-solid sm:max-w-md">
                   <DialogHeader>
-                    <DialogTitle>Sign in to comment</DialogTitle>
+                    <DialogTitle className="pr-5 text-xl tracking-tight">
+                      Sign in to comment
+                    </DialogTitle>
                     <DialogDescription>
                       Connect with your account to join the conversation.
                     </DialogDescription>
                   </DialogHeader>
-                  <div className="flex flex-col gap-4 py-4">
+                  <div className="flex flex-col gap-3 pt-2">
                     <Button
                       variant="outline"
                       onClick={() => handleSocialLogin("google")}
-                      className="w-full flex items-center gap-2"
+                      className="flex h-11 w-full items-center gap-3"
                     >
                       <GoogleBrandIcon size={20} />
                       Continue with Google
@@ -235,7 +237,7 @@ export function CommentForm({ slug, parentId, onSuccess }: CommentFormProps) {
                     <Button
                       variant="outline"
                       onClick={() => handleSocialLogin("github")}
-                      className="w-full flex items-center gap-2"
+                      className="flex h-11 w-full items-center gap-3"
                     >
                       <GitHubBrandIcon size={20} />
                       Continue with GitHub

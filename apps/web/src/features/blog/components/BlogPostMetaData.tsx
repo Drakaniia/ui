@@ -27,7 +27,12 @@ const InfoBarItem: FC<InfoBarItemProps> = ({
   children,
 }) => {
   return (
-    <div className={cn("inline-flex items-center gap-2 px-6 py-2", className)}>
+    <div
+      className={cn(
+        "inline-flex items-center gap-2 px-3 py-2.5 text-left sm:px-4 lg:px-5 [&_svg]:shrink-0",
+        className,
+      )}
+    >
       {Icon && (
         <Icon
           className={cn("size-4 text-muted-foreground", iconClassName)}
@@ -71,7 +76,7 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
   return (
     <div className={cn("w-full relative", className)}>
       {/* Desktop View */}
-      <div className="hidden sm:flex w-full max-w-4xl flex-row items-center justify-center mx-auto">
+      <div className="hidden lg:flex w-full max-w-4xl flex-row items-center justify-center mx-auto">
         <InfoBarItem
           text={
             <span className="font-medium text-foreground">{authorName}</span>
@@ -118,7 +123,7 @@ const BlogPostMetaData: FC<BlogPostMetaDataProps> = ({
       </div>
 
       {/* Mobile View */}
-      <div className="sm:hidden grid grid-cols-2 items-center justify-start border-black/10 dark:border-white/10">
+      <div className="grid grid-cols-2 items-stretch lg:hidden">
         <InfoBarItem
           className="border-b border-r border-dashed border-black/10 dark:border-white/10"
           text={

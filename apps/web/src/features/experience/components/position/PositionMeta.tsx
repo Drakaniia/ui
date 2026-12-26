@@ -110,14 +110,12 @@ export default function PositionMeta({
   }
 
   return (
-    <div className="mx-auto flex w-full flex-col divide-y divide-black/10 dark:divide-white/10 divide-dashed border border-black/10 dark:border-white/10 border-dashed text-center md:mx-0 md:flex-row md:divide-x md:divide-y-0 md:text-left">
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border border-dashed border-edge bg-muted/30 px-4 py-3">
       {metaItems.map(({ icon, value, href }, index) => (
         <div
           // biome-ignore lint/suspicious/noArrayIndexKey: meta items are static
           key={index}
-          className={`flex items-center justify-center gap-2 px-4 py-2 text-center text-muted-foreground text-sm text-balance md:text-left ${
-            index === 0 ? "md:pl-5 tracking-tight" : ""
-          }`}
+          className="flex min-w-0 items-center gap-2 text-left text-sm text-muted-foreground [&_svg]:shrink-0"
         >
           {icon}
           {href ? (
@@ -125,7 +123,7 @@ export default function PositionMeta({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 hover:text-foreground hover:underline hover:underline-offset-4"
+              className="group inline-flex items-center gap-1 font-medium text-link underline underline-offset-4 hover:text-foreground"
             >
               {value}
               <ArrowUpRight className="size-3.5 text-muted-foreground group-hover:text-foreground" />

@@ -36,7 +36,8 @@ export function ShareButton({ url }: { url: string }) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
-          className="active:scale-none border border-black/10 dark:border-white/10 rounded-xl corner-squircle hover:bg-black/5 dark:hover:bg-white/5 border-dashed"
+          aria-label="Share post"
+          className="size-9 rounded-lg border border-dashed border-edge sm:size-10"
           variant="secondary"
           size="icon-sm"
         >
@@ -46,7 +47,7 @@ export function ShareButton({ url }: { url: string }) {
 
       <DropdownMenuContent
         collisionPadding={8}
-        onCloseAutoFocus={(e) => e.preventDefault()}
+        className="rounded-xl border-solid p-1.5 [&_[role=menuitem]]:min-h-10"
       >
         <DropdownMenuItem
           onClick={() => {

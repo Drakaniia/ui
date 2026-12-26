@@ -9,7 +9,7 @@ const BackButton = () => {
   return (
     <Button
       variant="secondary"
-      className="h-7 gap-1.5 py-4 border border-black/10 dark:border-white/10 corner-squircle rounded-xl border-dashed px-3 text-sm font-sans font-medium active:scale-none disabled:pointer-events-none disabled:opacity-50 hover:bg-black/5 dark:hover:bg-white/5"
+      className="h-9 gap-1.5 rounded-lg border border-dashed border-edge px-2 sm:h-10 sm:px-3"
       onClick={() => {
         if (window.history.length > 1) {
           router.back();
@@ -19,7 +19,7 @@ const BackButton = () => {
       }}
     >
       <ArrowLeftIcon className="size-4" />
-      Back
+      <span className="max-[360px]:sr-only">Back</span>
     </Button>
   );
 };

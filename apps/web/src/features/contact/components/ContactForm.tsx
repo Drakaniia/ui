@@ -122,52 +122,23 @@ export function ContactForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={handleSubmitAttempt} className="mx-auto">
-        <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
+      <form
+        onSubmit={handleSubmitAttempt}
+        className="mx-auto max-w-xl border-y border-dashed border-edge text-left"
+      >
+        <div className="border-b border-dashed border-edge">
           {/* Name input field */}
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
-              <FormItem className="max-w-xl w-full border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
+              <FormItem className="border-edge px-4 py-4 sm:border-x sm:border-dashed sm:px-6">
                 <FormLabel>Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Your name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-
-        <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
-          {/* Email input field */}
-          <FormField
-            control={form.control}
-            name="email"
-            render={({ field }) => (
-              <FormItem className="max-w-xl w-full border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input placeholder="your@email.com" type="email" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
-          {/* Message textarea field */}
-          <FormField
-            control={form.control}
-            name="message"
-            render={({ field }) => (
-              <FormItem className="max-w-xl w-full border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
-                <FormLabel>Message</FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Your message"
-                    className="min-h-[150px]"
+                  <Input
+                    autoComplete="name"
+                    className="h-11 text-base"
+                    placeholder="Your name"
                     {...field}
                   />
                 </FormControl>
@@ -176,15 +147,58 @@ export function ContactForm() {
             )}
           />
         </div>
-        <div className="border-b border-black/10 dark:border-white/10 border-dashed w-full mx-auto items-center justify-center flex">
-          <div className="max-w-xl w-full border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
+
+        <div className="border-b border-dashed border-edge">
+          {/* Email input field */}
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem className="border-edge px-4 py-4 sm:border-x sm:border-dashed sm:px-6">
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    autoComplete="email"
+                    className="h-11 text-base"
+                    placeholder="your@email.com"
+                    type="email"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        <div className="border-b border-dashed border-edge">
+          {/* Message textarea field */}
+          <FormField
+            control={form.control}
+            name="message"
+            render={({ field }) => (
+              <FormItem className="border-edge px-4 py-4 sm:border-x sm:border-dashed sm:px-6">
+                <FormLabel>Message</FormLabel>
+                <FormControl>
+                  <Textarea
+                    placeholder="Your message"
+                    className="min-h-36 text-base"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        <div className="border-b border-dashed border-edge">
+          <div className="border-edge px-4 py-4 sm:border-x sm:border-dashed sm:px-6">
             {TURNSTILE_SITE_KEY ? (
               <Turnstile
                 ref={turnstileRef}
                 siteKey={TURNSTILE_SITE_KEY}
                 options={{
                   theme: "auto",
-                  size: "normal",
+                  size: "flexible",
                   action: "contact",
                   retry: "auto",
                   retryInterval: 8000,
@@ -219,12 +233,12 @@ export function ContactForm() {
             ) : null}
           </div>
         </div>
-        <div className="max-w-xl mx-auto items-center justify-center flex border-x border-black/10 dark:border-white/10 border-dashed px-6 py-4">
+        <div className="border-edge px-4 py-4 sm:border-x sm:border-dashed sm:px-6">
           <Button
-            variant="outline"
+            variant="secondary"
             type="submit"
             disabled={isSubmitting}
-            className="max-w-xl w-full"
+            className="h-11 w-full bg-primary text-primary-foreground hover:bg-primary/90"
           >
             {isSubmitting ? "Sending..." : "Send Message"}
           </Button>

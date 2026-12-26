@@ -65,7 +65,7 @@ function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
 
   return (
     <button
-      className="flex h-7 px-3 text-sm font-sans font-medium active:scale-none disabled:pointer-events-none disabled:opacity-50 items-center gap-1.5 rounded-l-full pr-2 pl-2.5"
+      className="flex h-full px-3 text-sm font-sans font-medium active:scale-none disabled:pointer-events-none disabled:opacity-50 items-center gap-1.5 rounded-l-full pr-2 pl-2.5"
       onClick={handleCopy}
     >
       <AnimatePresence mode="popLayout" initial={false}>
@@ -149,7 +149,7 @@ function ViewOptions({ markdownUrl }: { markdownUrl: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <button className="flex size-7 items-center justify-center gap-2 rounded-r-full text-sm">
+        <button className="flex size-9 sm:size-10 items-center justify-center gap-2 rounded-r-full text-sm">
           <ChevronDownIcon className="mt-0.5 size-4" />
           <span className="sr-only">View Options</span>
         </button>
@@ -157,7 +157,7 @@ function ViewOptions({ markdownUrl }: { markdownUrl: string }) {
 
       <DropdownMenuContent
         align="end"
-        onCloseAutoFocus={(e) => e.preventDefault()}
+        className="rounded-xl border-solid p-1.5 [&_[role=menuitem]]:min-h-10"
       >
         {items.map(({ title, href, icon: Icon }) => (
           <DropdownMenuItem key={href} asChild>
@@ -184,7 +184,7 @@ export function LLMCopyButtonWithViewOptions({
           size: "sm",
           variant: "secondary",
           className:
-            "gap-0 divide-x px-0 font-sans active:scale-none dark:divide-white/10 divide-dashed border border-black/10 dark:border-white/10 rounded-xl corner-squircle hover:bg-black/5 dark:hover:bg-white/5 border-dashed",
+            "h-9 gap-0 divide-x divide-dashed divide-edge rounded-lg border border-dashed border-edge px-0 font-sans sm:h-10",
         }),
       )}
     >

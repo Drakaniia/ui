@@ -23,15 +23,15 @@ export default function CompanyMain({
   country,
 }: CompanyMainProps) {
   return (
-    <div className="relative flex flex-col items-center gap-3 border-b border-black/10 dark:border-white/10 border-dashed px-6 py-6 md:flex-row md:px-8 md:py-4">
+    <div className="relative flex flex-col items-center gap-3 border-b border-dashed border-edge px-4 py-5 sm:flex-row sm:px-6 lg:px-8">
       <CompanyLogo
         companyLogo={companyLogo}
         companyLogoAlt={companyLogoAlt}
         companyName={companyName}
       />
-      <div className="flex flex-col items-center gap-2 md:items-start md:gap-1">
+      <div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
         <CompanyName companyName={companyName} />
-        <div className="text-foreground/80 flex items-center gap-2 text-sm">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground sm:justify-start">
           <CompanyLocation
             companyLocation={companyLocation}
             country={country}
@@ -39,17 +39,13 @@ export default function CompanyMain({
           {companyLocation && companyWebsite && (
             <Separator
               orientation="vertical"
-              className="data-[orientation=vertical]:h-4"
+              className="hidden sm:block data-[orientation=vertical]:h-4"
             />
           )}
           <CompanyWebsite companyWebsite={companyWebsite} />
         </div>
       </div>
-      <DotsBackground
-        gridId="company-main"
-        className="text-gray-200/80"
-        fadeBottomMask
-      />
+      <DotsBackground gridId="company-main" fadeBottomMask />
     </div>
   );
 }

@@ -17,7 +17,7 @@ export default function BlogPostTitle({
   return (
     <div
       className={cn(
-        "relative flex w-full px-4 py-4 text-muted-foreground/10 md:px-6 xl:px-12",
+        "relative flex w-full px-4 py-5 text-muted-foreground/15 md:px-6 xl:px-12",
       )}
     >
       <FadeGrid
@@ -26,7 +26,7 @@ export default function BlogPostTitle({
       />
       <As
         className={cn(
-          "text-foreground relative text-center mx-auto tracking-tight",
+          "text-foreground relative mx-auto max-w-3xl text-center tracking-tight text-balance",
           textStyleClassName,
         )}
       >

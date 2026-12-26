@@ -29,11 +29,13 @@ export default function Error({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-4">
-      <div className="max-w-md text-center">
-        <h1 className="mb-4 text-2xl font-bold">Something went wrong!</h1>
+    <div className="flex min-h-[60svh] flex-col items-center justify-center px-5 py-16">
+      <div className="w-full max-w-md text-center text-pretty">
+        <h1 className="mb-3 text-2xl font-semibold tracking-tight">
+          This page couldn’t load
+        </h1>
         <p className="mb-6 text-muted-foreground">
-          We apologize for the inconvenience. An unexpected error occurred.
+          Try again or return to the homepage.
         </p>
         {process.env.NODE_ENV === "development" && (
           <details className="mb-6 rounded-lg border bg-muted p-4 text-left text-sm">
@@ -46,7 +48,7 @@ export default function Error({ error, reset }: ErrorProps) {
             </pre>
           </details>
         )}
-        <div className="flex gap-4 justify-center">
+        <div className="flex flex-wrap justify-center gap-3 [&_button]:h-11">
           <Button
             onClick={() => {
               trackEvent({

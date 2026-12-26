@@ -1,6 +1,6 @@
 import Title from "@/components/layout/main/Title";
 import Divider from "@/components/layout/Divider";
-import { HEAD } from "@/lib/config";
+import { HEAD, USER } from "@/lib/config";
 import { getBaseUrl } from "@/lib/utils";
 import type { HeadType } from "@/types";
 import type { Metadata } from "next";
@@ -46,14 +46,19 @@ export default async function ContactPage() {
     <>
       <Divider short={true} />
       <div className="mx-auto flex flex-col">
-        <Title
-          as="h1"
-          title={"Contact"}
-          textStyleClassName="text-3xl font-semibold md:text-4xl"
-          gridId="grid-contact"
-        />
+        <Title as="h1" title={"Contact"} gridId="grid-contact" />
         <Divider plain={true} />
         <div className="border-border relative min-h-52 max-w-full">
+          <p className="mx-auto max-w-xl px-4 py-5 text-pretty text-muted-foreground">
+            I’m available for remote work. Send a message or email me at{" "}
+            <a
+              className="link-underline text-link wrap-anywhere"
+              href={"mailto:" + USER.email}
+            >
+              {USER.email}
+            </a>
+            .
+          </p>
           <ContactForm />
         </div>
       </div>

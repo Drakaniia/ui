@@ -73,7 +73,6 @@ export default async function PrivacyPage() {
         <Title
           as="h1"
           title={title ?? "Privacy Policy"}
-          textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-privacy"
         />
         <Divider plain={true} />

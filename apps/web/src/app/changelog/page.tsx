@@ -71,12 +71,7 @@ export default async function ChangelogPage() {
     <>
       <Divider short={true} />
       <div className="mx-auto flex flex-col">
-        <Title
-          as="h1"
-          title={title ?? "Changelog"}
-          textStyleClassName="text-3xl font-semibold md:text-4xl"
-          gridId="grid-changelog"
-        />
+        <Title as="h1" title={title ?? "Changelog"} gridId="grid-changelog" />
         <Divider plain={true} />
         <div className="border-border relative min-h-52 max-w-full">
           <DocsLayout

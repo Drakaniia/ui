@@ -149,7 +149,7 @@ function ProjectNavigation({
             <Button
               variant="secondary"
               size="icon"
-              className="h-7 w-7 rounded-xl border border-dashed border-black/10 dark:border-white/10"
+              className="size-10 rounded-lg border border-dashed border-edge"
             >
               <span className="sr-only">Previous: {previous.title}</span>
               <svg
@@ -174,7 +174,7 @@ function ProjectNavigation({
             <Button
               variant="secondary"
               size="icon"
-              className="h-7 w-7 rounded-xl border border-dashed border-black/10 dark:border-white/10"
+              className="size-10 rounded-lg border border-dashed border-edge"
             >
               <span className="sr-only">Next: {next.title}</span>
               <svg
@@ -201,12 +201,12 @@ function ProjectNavigation({
 
 function ProjectTitle({ title }: { title: string }) {
   return (
-    <div className="relative flex w-full px-4 py-4 text-muted-foreground/10 md:px-6 xl:px-12">
+    <div className="relative flex w-full px-4 py-5 text-muted-foreground/15 md:px-6 xl:px-12">
       <FadeGrid
         gridId="grid-project-title"
         maskClassName="mask-[linear-gradient(to_right,black,transparent_40%,transparent_60%,black)]"
       />
-      <h1 className="text-foreground relative mx-auto text-center text-2xl font-semibold tracking-tight md:text-3xl">
+      <h1 className="text-foreground relative mx-auto text-center text-2xl font-semibold tracking-tight text-balance md:text-3xl">
         {title}
       </h1>
     </div>

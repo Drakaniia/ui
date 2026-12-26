@@ -109,7 +109,6 @@ export default async function AboutMePage() {
         <Title
           as="h1"
           title={title ?? "Hello, I'm Alistair"}
-          textStyleClassName="text-3xl font-semibold md:text-4xl"
           gridId="grid-about"
         />
         <Divider plain={true} />

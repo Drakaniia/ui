@@ -1,9 +1,7 @@
 import type { User } from "@/types";
 
 // --- Positioning copy ---
-// Single source of truth for the intro sentences. The hero (via USER.heroTagline),
-// the About page intro, and the Home meta description all read from these, so the
-// wording can never drift between them.
+// Shared About intro and metadata copy.
 export const INTRO = "Software Engineer based in Bislig City, Surigao del Sur.";
 export const TAGLINE =
   "Passionate about building innovative and unique web applications, combining seamless design with efficient backend solutions, and ensuring practical, user-friendly experiences.";
@@ -45,8 +43,9 @@ I specialize in building high-quality web and mobile apps using modern technolog
 
 Connect with me to learn more about my work and projects!
 `,
-  // Rendered in the hero; the About page reuses the same constants via its Intro component.
-  heroTagline: [INTRO, TAGLINE],
+  heroTagline: [
+    "I build web and desktop apps with Svelte, TypeScript, and Rust. I also manage systems and support live events for the BukSU College of Technologies Student Body Organization.",
+  ],
   avatar: "/images/about/about-me-desktop.jpg",
   ogImage: "/images/open-graph-image.jpg",
   namePronunciationUrl: "",

@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { useTheme } from "next-themes";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Transition, Variants } from "motion/react";
 import { Button } from "@drakaniia/ui/button";
 import Section from "@/components/layout/main/Section";
-import { cn } from "@/lib/utils";
 import ImageWithLoader from "@/components/common/ImageWithLoader";
 import BrowserWrapper from "@/components/common/BrowserWrapper";
 import { TextFlip } from "@/components/text-flip";
@@ -19,14 +17,10 @@ import {
   MapPinIcon,
   PhoneIcon,
   GlobeIcon,
+  BriefcaseBusinessIcon,
   UserIcon,
 } from "lucide-react";
 
-/* â”€â”€â”€ Text-flip transition tuning â”€â”€â”€ */
-
-// Polished flip for the hero role rotation: words enter with a strong
-// deceleration curve (easeOutQuint) and a soft blur, then leave with a gentle
-// ease-in. Tuned values â€” adjust freely.
 const flipVariants: Variants = {
   initial: { y: "-25%", opacity: 0 },
   animate: {
@@ -43,48 +37,16 @@ const flipVariants: Variants = {
 
 const flipTransition: Transition = { duration: 0.4 };
 
-/* â”€â”€â”€ Info item primitives â”€â”€â”€ */
-
-function IntroItem({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      className={cn("flex items-center gap-3 font-mono text-sm", className)}
-      {...props}
-    />
-  );
-}
-
-function IntroItemIcon({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center",
-        "rounded-md border border-muted-foreground/15 bg-muted",
-        "ring-1 ring-border/50 ring-offset-1 ring-offset-background dark:ring-line",
-        "[&_svg]:pointer-events-none [&_svg]:text-muted-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-function IntroItemContent({ className, ...props }: React.ComponentProps<"p">) {
-  return <p className={cn("text-balance", className)} {...props} />;
-}
-
-/* â”€â”€â”€ Hero content â”€â”€â”€ */
-
 function HeroContent() {
+  const prefersReducedMotion = useReducedMotion();
   const [isPlaying, setIsPlaying] = useState(true);
   const [roleIndex, setRoleIndex] = useState(0);
-  const { resolvedTheme } = useTheme();
   const isHydrated = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false,
   );
-  const isDark = isHydrated && resolvedTheme === "dark";
+  const reduceMotion = isHydrated && prefersReducedMotion;
 
   // Pause the role flip while the browser tab is hidden.
   useEffect(() => {
@@ -95,50 +57,36 @@ function HeroContent() {
   }, []);
 
   return (
-    <div className="mx-auto grid w-full max-w-2xl grid-cols-1 divide-y divide-dashed divide-black/10 dark:divide-white/10">
-      <FoldText
-        key={isDark ? "dark" : "light"}
-        as={motion.h1}
-        text={`Hello, I'm ${USER.firstName}`}
-        className="text-foreground px-4 py-2 text-[32px] font-semibold tracking-tight sm:text-[40px] sm:text-left"
-        duration={0.55}
-        stagger={0.04}
-        shimmer
-        shimmerColor={isDark ? "var(--muted-foreground)" : "var(--foreground)"}
-        shimmerHighlightColor={
-          isDark ? "var(--foreground)" : "var(--muted-foreground)"
-        }
-      />
-
-      {(USER.heroTagline.length > 0 ? USER.heroTagline : [USER.bio]).map(
-        (paragraph, index) => (
-          <motion.p
-            key={paragraph}
-            className="text-foreground/80 px-4 text-[14px] text-left py-3 leading-relaxed text-pretty"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.35,
-              delay: 0.1 + index * 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            {paragraph}
-          </motion.p>
-        ),
-      )}
-
-      {/* Overview info grid */}
-      <div className="px-4 py-4 grid gap-y-3">
-        <IntroItem
+    <div className="flex min-w-0 flex-col justify-center gap-5 px-5 py-6 text-left sm:px-8 sm:py-8">
+      <div>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2.5 text-sm font-medium text-link hover:underline underline-offset-4"
+        >
+          <span
+            aria-hidden="true"
+            className="size-2 rounded-full bg-brand-red ring-4 ring-brand-red/15"
+          />
+          Available for remote work
+        </Link>
+        <FoldText
+          as={motion.h1}
+          text={`Hello, I'm ${USER.firstName}`}
+          className="mt-3 text-[clamp(1.75rem,5vw,2.875rem)] leading-tight font-semibold tracking-[-0.04em] text-foreground"
+          duration={0.55}
+          stagger={0.04}
+          shimmer={!reduceMotion}
+          shimmerColor="var(--foreground)"
+          shimmerHighlightColor="var(--muted-foreground)"
+        />
+        <div
+          className="mt-2 flex items-center gap-2 text-lg font-medium tracking-tight sm:text-xl"
           onMouseEnter={() => setIsPlaying(false)}
           onMouseLeave={() => setIsPlaying(true)}
         >
-          <IntroItemIcon>
-            <CodeXmlIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>
-            {USER.heroRoles.length > 0 ? (
+          <CodeXmlIcon className="size-5 text-link" />
+          <span>
+            {USER.heroRoles.length > 0 && !reduceMotion ? (
               <>
                 <TextFlip
                   as={motion.span}
@@ -163,8 +111,6 @@ function HeroContent() {
                     variants={flipVariants}
                     transition={{
                       ...flipTransition,
-                      // Glide to its new position when the prefix width changes
-                      // (AI â†’ Design â†’ Software â†’ Full Stack) instead of snapping.
                       layout: { type: "spring", stiffness: 350, damping: 35 },
                     }}
                   >
@@ -175,63 +121,76 @@ function HeroContent() {
             ) : (
               USER.jobTitle
             )}
-          </IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <LightbulbIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>
+          </span>
+        </div>
+      </div>
+      {USER.heroTagline.map((paragraph) => (
+        <p
+          key={paragraph}
+          className="max-w-prose text-pretty text-[15px] leading-relaxed text-foreground/80"
+        >
+          {paragraph}
+        </p>
+      ))}
+      <div className="flex flex-wrap gap-2 sm:gap-3">
+        <Button
+          asChild
+          variant="secondary"
+          size="lg"
+          className="h-11 grow bg-primary px-3 text-primary-foreground hover:bg-primary/90 sm:grow-0 sm:px-4"
+        >
+          <Link href="/contact">Contact me</Link>
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="h-11 grow has-[>svg]:px-2 sm:grow-0 sm:has-[>svg]:px-4"
+        >
+          <Link href="/experience">
+            <BriefcaseBusinessIcon />
+            Experience
+          </Link>
+        </Button>
+      </div>
+      <div className="grid gap-3 border-t border-dashed border-edge pt-4 text-sm [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+        <div className="flex items-center gap-2 sm:col-span-2 md:col-span-1 lg:col-span-2">
+          <MapPinIcon />
+          {USER.address}
+        </div>
+        <div className="flex items-center gap-2">
+          <LightbulbIcon />
+          <span>
             Founder{" "}
-            <Link
+            <a
               href="https://holy-grail-eta.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              className="link-underline"
             >
               @Holy Grail
-            </Link>
-          </IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <MapPinIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>{USER.address}</IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <PhoneIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>+63 962 394 1624</IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <GlobeIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>
-            {USER.website.replace(/^https?:\/\//, "")}
-          </IntroItemContent>
-        </IntroItem>
-
-        <IntroItem>
-          <IntroItemIcon>
-            <UserIcon className="size-4" />
-          </IntroItemIcon>
-          <IntroItemContent>{USER.pronouns}</IntroItemContent>
-        </IntroItem>
-      </div>
-
-      <div className="px-4 py-4 text-left">
-        <Button asChild variant="default" size="lg" className="w-full sm:w-fit">
-          <Link href="/about" className="text-[15px] font-semibold">
-            See more about Alistair
-          </Link>
-        </Button>
+            </a>
+          </span>
+        </div>
+        <a
+          href="tel:+639623941624"
+          className="flex items-center gap-2 hover:text-link"
+        >
+          <PhoneIcon />
+          +63 962 394 1624
+        </a>
+        <a
+          href={USER.website}
+          className="flex items-center gap-2 hover:text-link"
+        >
+          <GlobeIcon />
+          {USER.website.replace(/^https?:\/\//, "")}
+        </a>
+        <Link href="/about" className="flex items-center gap-2 hover:text-link">
+          <UserIcon />
+          <span className="link-underline">About {USER.firstName}</span>
+          <span className="text-muted-foreground">({USER.pronouns})</span>
+        </Link>
       </div>
     </div>
   );
@@ -241,25 +200,19 @@ export default function HeroSection() {
   return (
     <Section gridId="hero" id="hero">
       <BrowserWrapper>
-        <div className="flex flex-col lg:grid lg:grid-cols-2 lg:gap-x-6 bg-background">
-          {/* Image Section */}
-          <div className="w-full lg:col-span-1">
-            <div className="relative aspect-4/3 w-full lg:aspect-auto lg:h-full">
-              <ImageWithLoader
-                src="/images/profile.webp"
-                alt="Professional headshot of Alistair, an AI Engineer & Design Engineer based in Bislig City, Surigao del Sur"
-                fill
-                priority
-                fetchPriority="high"
-                className="object-cover object-top lg:object-top-left bg-[#E5E7EB] dark:bg-background"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-            </div>
+        <div className="grid bg-background md:grid-cols-[42%_1fr] lg:grid-cols-[44%_1fr]">
+          <div className="relative aspect-[16/10] max-h-80 w-full md:aspect-auto md:h-full md:max-h-none">
+            <ImageWithLoader
+              src="/images/profile.webp"
+              alt="Portrait of Alistair Ybañez"
+              fill
+              priority
+              fetchPriority="high"
+              className="object-cover object-top bg-muted"
+              sizes="(min-width: 1024px) 420px, (min-width: 768px) 42vw, 100vw"
+            />
           </div>
-          {/* Content Section */}
-          <div className="relative lg:col-span-1 lg:flex lg:items-center lg:border-l lg:border-dashed lg:border-black/10 dark:border-white/10">
-            <HeroContent />
-          </div>
+          <HeroContent />
         </div>
       </BrowserWrapper>
     </Section>

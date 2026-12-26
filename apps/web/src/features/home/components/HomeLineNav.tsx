@@ -80,7 +80,7 @@ export function HomeLineNav() {
   };
 
   return (
-    <div className="fixed top-1/2 left-3 z-40 hidden -translate-y-1/2 lg:block 2xl:left-[max(0.75rem,calc((100vw-64rem)/2-13rem))]">
+    <div className="fixed top-1/2 left-3 z-40 hidden -translate-y-1/2 min-[1320px]:block 2xl:left-[max(0.75rem,calc((100vw-64rem)/2-13rem))]">
       <LineNav
         aria-label="Homepage sections"
         className="max-w-28 2xl:max-w-none"

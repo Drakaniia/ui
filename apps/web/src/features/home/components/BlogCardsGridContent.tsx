@@ -10,13 +10,13 @@ export default function BlogCardsGridContent({
   posts: Omit<BlogPostType, "body">[];
 }) {
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-x-8 gap-y-8 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post, index) => (
         <BlogCardItem
           key={slugify(post.title ?? "")}
           item={post}
           index={index}
-          sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 33vw, 400px"
+          sizes="(min-width: 1024px) 304px, (min-width: 640px) 50vw, 100vw"
         />
       ))}
     </div>

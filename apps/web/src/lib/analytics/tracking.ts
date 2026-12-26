@@ -1,4 +1,3 @@
-import { getConsentStatus } from "@/features/privacy/lib/consent";
 import { z } from "zod";
 
 const eventSchema = z.object({
@@ -17,9 +16,6 @@ export type Event = z.infer<typeof eventSchema>;
  * Tracks a custom event in Google Analytics (gtag)
  */
 export function trackEvent(input: Event) {
-  // Never send analytics without explicit consent (GDPR/ePrivacy).
-  if (getConsentStatus() !== "granted") return;
-
   try {
     const event = eventSchema.parse(input);
     if (typeof window !== "undefined" && window.gtag) {
@@ -43,9 +39,6 @@ export function captureException(
   error: Error,
   properties?: Record<string, unknown>,
 ) {
-  // Never send analytics without explicit consent (GDPR/ePrivacy).
-  if (getConsentStatus() !== "granted") return;
-
   try {
     if (typeof window !== "undefined" && window.gtag) {
       window.gtag("event", "exception", {

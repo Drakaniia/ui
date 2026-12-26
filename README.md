@@ -38,7 +38,7 @@ A minimal, high-performance portfolio and blog built with **Next.js 16 (App Rout
 ### Responsive Design
 
 <div align="center">
-  <img src="apps/web/package/docs/images/github-experience-section.png" alt="Responsive Experience Section" width="100%" />
+  <img src="apps/web/package/docs/images/github-experience-section.jpg" alt="Responsive Experience Section" width="100%" />
 </div>
 
 ---
@@ -159,7 +159,6 @@ The portfolio deploys to [Vercel](https://vercel.com) from your GitHub repo — 
 > ```
 > https://drakaniia.com/api/auth/callback/github
 > https://www.drakaniia.com/api/auth/callback/github
-> https://alistair-web.vercel.app/api/auth/callback/github
 > http://localhost:3000/api/auth/callback/github
 > ```
 >

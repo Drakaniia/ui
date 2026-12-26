@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
 import type { Person, WebSite, WithContext } from "schema-dts";
 
-import ConsentManager from "@/features/privacy/components/ConsentManager";
+import Script from "next/script";
 import { Providers } from "@/components/layout/Providers";
 import Header from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/main/SkipLink";
@@ -193,6 +193,8 @@ const darkModeScript = `
   } catch (_) {}
 `;
 
+const GA_MEASUREMENT_ID = "G-9FGZ2QWHX7";
+
 // Root layout component
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
@@ -203,8 +205,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
     >
       <head>
         {/* Early connection hints for third-party origins the site actually
-            loads from: YouTube embeds & thumbnails (blog posts) and GA (after
-            consent). Saving the DNS+TLS round-trip keeps embeds snappy. */}
+            loads from: YouTube embeds & thumbnails (blog posts) and GA.
+            Saving the DNS+TLS round-trip keeps embeds snappy. */}
         <link rel="preconnect" href="https://i.ytimg.com" />
         <link rel="preconnect" href="https://www.youtube-nocookie.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -239,27 +241,35 @@ export default function RootLayout({ children }: RootLayoutProps) {
             __html: JSON.stringify(getPersonJsonLd()).replace(/</g, "\\u003c"),
           }}
         />
-        {/* Google Analytics is loaded by ConsentManager only after opt-in */}
       </head>
       <body suppressHydrationWarning>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_MEASUREMENT_ID}');
+          `}
+        </Script>
         <SkipLink />
         <Providers>
-          {" "}
-          <ConsentManager>
-            <TrackPageView />
-            <SessionTracker />
-            <div className="mx-auto min-h-screen w-full overflow-x-clip">
-              <Header />
-              <main
-                id="main-content"
-                className="mx-auto max-w-5xl w-full text-center border-x border-edge"
-              >
-                {children}
-              </main>
-              <Footer />
-              <ScrollToTop />
-            </div>
-          </ConsentManager>
+          <TrackPageView />
+          <SessionTracker />
+          <div className="mx-auto min-h-screen w-full overflow-x-clip">
+            <Header />
+            <main
+              id="main-content"
+              className="mx-auto max-w-5xl w-full text-center border-x border-edge"
+            >
+              {children}
+            </main>
+            <Footer />
+            <ScrollToTop />
+          </div>
         </Providers>
       </body>
     </html>

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 // Kept as a literal (like chanhdai.com's footer) so the title block always
 // shows the production domain even when `NEXT_PUBLIC_APP_URL` points at
 // localhost during development.
-const SITE_TITLE = "alistair.runs-on.dev";
+const SITE_TITLE = "drakaniia.com";
 
 const STACK = [
   "TypeScript",
@@ -22,7 +22,6 @@ const STACK = [
   "Tailwind CSS",
   "Supabase",
   "Motion",
-  "Corepass Remy",
 ];
 
 const INSPIRED_BY = [
@@ -161,7 +160,7 @@ export default function Footer() {
             <Link className="link-underline" href="/rss.xml">
               RSS
             </Link>
-            <a className="link-underline" href="https://ui.drakaniia.com">
+            <a className="link-underline" href="/ui">
               UI library
             </a>
           </div>

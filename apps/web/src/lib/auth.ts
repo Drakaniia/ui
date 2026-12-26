@@ -25,10 +25,8 @@ export const auth = betterAuth({
     },
   },
   trustedOrigins: [
-    "https://alistair.runs-on.dev",
     "https://drakaniia.com",
     "https://www.drakaniia.com",
-    "https://alistair-web.vercel.app",
     "http://localhost:3000",
   ],
   advanced: {

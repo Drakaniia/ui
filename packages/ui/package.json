@@ -1,13 +1,13 @@
 {
   "name": "@drakaniia/ui",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "license": "MIT",
   "description": "Dashed, technical React primitives on Radix and Tailwind v4.",
-  "homepage": "https://ui.drakaniia.com",
+  "homepage": "https://alistair.runs-on.dev/ui",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Drakaniia/Portfolio_V2.git",
+    "url": "git+https://github.com/Drakaniia/ui.git",
     "directory": "packages/ui"
   },
   "keywords": ["react", "radix", "tailwindcss", "components", "ui"],

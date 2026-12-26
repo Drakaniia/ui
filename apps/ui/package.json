@@ -1,7 +1,7 @@
 {
   "name": "docs",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "scripts": {
     "registry": "bun ../../packages/registry/build.ts public/r",
     "dev": "bun run registry && next dev --turbopack --port 3001",

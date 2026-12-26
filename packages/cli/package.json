@@ -1,13 +1,13 @@
 {
   "name": "@drakaniia/cli",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
   "license": "MIT",
   "description": "Copy @drakaniia/ui components into your project.",
-  "homepage": "https://ui.drakaniia.com/docs/cli",
+  "homepage": "https://alistair.runs-on.dev/ui/docs/cli",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Drakaniia/Portfolio_V2.git",
+    "url": "git+https://github.com/Drakaniia/ui.git",
     "directory": "packages/cli"
   },
   "keywords": ["cli", "components", "registry", "react", "tailwindcss"],

@@ -1,0 +1,20 @@
+{
+  "$format": "drakaniia-registry@1",
+  "name": "textarea",
+  "version": "1.0.0",
+  "title": "Textarea",
+  "description": "Multi-line text field.",
+  "category": "form",
+  "client": false,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/textarea.tsx",
+      "target": "ui",
+      "content": "import type * as React from \"react\";\n\nimport { cn } from \"@drakaniia/ui/lib/cn\";\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"border-edge placeholder:text-muted-foreground focus-visible:border-solid focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:bg-input/30 flex field-sizing-content min-h-16 w-full rounded-md border border-dashed bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:text-sm\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Textarea };\n",
+      "sha256": "959ec89f8add6ac60f96190cadf9e782e846bab917c272fdd677e6cb311f6f65"
+    }
+  ],
+  "docs": "https://alistair.runs-on.dev/ui/docs/components/textarea"
+}

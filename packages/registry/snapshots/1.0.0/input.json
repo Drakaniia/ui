@@ -1,0 +1,20 @@
+{
+  "$format": "drakaniia-registry@1",
+  "name": "input",
+  "version": "1.0.0",
+  "title": "Input",
+  "description": "Single-line text field.",
+  "category": "form",
+  "client": false,
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "target": "ui",
+      "content": "import type * as React from \"react\";\n\nimport { cn } from \"@drakaniia/ui/lib/cn\";\n\nfunction Input({ className, type, ...props }: React.ComponentProps<\"input\">) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(\n        \"file:text-foreground placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-edge h-9 w-full min-w-0 rounded-md border border-dashed bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm\",\n        \"focus-visible:border-solid focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px]\",\n        \"aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input };\n",
+      "sha256": "16bd2b200a2824876c75986b0c036484d51275735fb8b13f1f03e1e9c8d273cf"
+    }
+  ],
+  "docs": "https://alistair.runs-on.dev/ui/docs/components/input"
+}

@@ -1,0 +1,23 @@
+{
+  "$format": "drakaniia-registry@1",
+  "name": "sonner",
+  "version": "1.0.0",
+  "title": "Sonner",
+  "description": "Toast notifications built on Sonner.",
+  "category": "feedback",
+  "client": true,
+  "dependencies": [
+    "lucide-react@^0.562.0",
+    "sonner@^2.0.7"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/sonner.tsx",
+      "target": "ui",
+      "content": "\"use client\";\n\nimport {\n  CircleCheckIcon,\n  InfoIcon,\n  Loader2Icon,\n  OctagonXIcon,\n  TriangleAlertIcon,\n} from \"lucide-react\";\nimport { Toaster as Sonner, type ToasterProps } from \"sonner\";\n\n// Framework-agnostic: pass `theme` from whatever theme source the app uses.\nconst Toaster = ({ theme = \"system\", ...props }: ToasterProps) => {\n  return (\n    <Sonner\n      theme={theme}\n      className=\"toaster group\"\n      // Sonner's own CSS sets a solid border; `!` is needed to win specificity.\n      toastOptions={{ classNames: { toast: \"border-dashed!\" } }}\n      icons={{\n        success: <CircleCheckIcon className=\"size-4\" />,\n        info: <InfoIcon className=\"size-4\" />,\n        warning: <TriangleAlertIcon className=\"size-4\" />,\n        error: <OctagonXIcon className=\"size-4\" />,\n        loading: <Loader2Icon className=\"size-4 animate-spin\" />,\n      }}\n      style={\n        {\n          \"--normal-bg\": \"var(--popover)\",\n          \"--normal-text\": \"var(--popover-foreground)\",\n          \"--normal-border\": \"var(--edge)\",\n          \"--border-radius\": \"var(--radius)\",\n        } as React.CSSProperties\n      }\n      {...props}\n    />\n  );\n};\n\nexport { Toaster };\n",
+      "sha256": "df84fa67ab31275a258a913ab7e4185d88d3d364211a609296de7ef6bb3be9ca"
+    }
+  ],
+  "docs": "https://alistair.runs-on.dev/ui/docs/components/sonner"
+}

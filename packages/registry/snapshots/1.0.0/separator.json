@@ -1,0 +1,22 @@
+{
+  "$format": "drakaniia-registry@1",
+  "name": "separator",
+  "version": "1.0.0",
+  "title": "Separator",
+  "description": "Visual divider between content.",
+  "category": "layout",
+  "client": true,
+  "dependencies": [
+    "radix-ui@^1.6.7"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "components/ui/separator.tsx",
+      "target": "ui",
+      "content": "\"use client\";\n\nimport { Separator as SeparatorPrimitive } from \"radix-ui\";\nimport type * as React from \"react\";\n\nimport { cn } from \"@drakaniia/ui/lib/cn\";\n\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  decorative = true,\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn(\n        \"bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Separator };\n",
+      "sha256": "813d8e02278e433edde5807a2072cb6f2d4ab40bca08bdfc6dfef5623360628e"
+    }
+  ],
+  "docs": "https://alistair.runs-on.dev/ui/docs/components/separator"
+}

@@ -1,0 +1,141 @@
+{
+  "$format": "drakaniia-registry@1",
+  "version": "1.0.0",
+  "base": {
+    "files": [
+      {
+        "path": "lib/utils.ts",
+        "target": "utils",
+        "content": "import { clsx } from \"clsx\";\nimport type { ClassValue } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/**\n * Merges Tailwind classes with clsx and tailwind-merge\n */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n",
+        "sha256": "be8dccef6fbf055c724c0c5c448703d1201cdb2a2dc973b5679fe003f7b96ce0"
+      }
+    ],
+    "css": "/* @drakaniia/ui theme: shadcn token names + the dashed technical extras.\n   Requires Tailwind v4 and tw-animate-css (enter/exit + accordion keyframes). */\n\n@custom-variant dark (&:where(.dark, .dark *));\n\n:root {\n  --radius: 0.625rem;\n  --background: oklch(1 0 0);\n  --foreground: oklch(0.145 0 0);\n  --card: oklch(1 0 0);\n  --card-foreground: oklch(0.145 0 0);\n  --popover: oklch(1 0 0);\n  --popover-foreground: oklch(0.145 0 0);\n  --primary: oklch(0.205 0 0);\n  --primary-foreground: oklch(0.985 0 0);\n  --secondary: oklch(0.97 0 0);\n  --secondary-foreground: oklch(0.205 0 0);\n  --muted: oklch(0.97 0 0);\n  --muted-foreground: oklch(0.556 0 0);\n  --accent: oklch(0.97 0 0);\n  --accent-foreground: oklch(0.205 0 0);\n  --destructive: oklch(0.577 0.245 27.325);\n  --border: oklch(0.922 0 0);\n  --input: oklch(0.922 0 0);\n  --ring: oklch(0.708 0 0);\n  --chart-1: oklch(0.646 0.222 41.116);\n  --chart-2: oklch(0.6 0.118 184.704);\n  --chart-3: oklch(0.398 0.07 227.392);\n  --chart-4: oklch(0.828 0.189 84.429);\n  --chart-5: oklch(0.769 0.188 70.08);\n  /* Dashed technical extras (optional; each falls back in @theme below). */\n  --edge: color-mix(in oklab, var(--foreground) 12%, var(--background));\n  --popover-border: color-mix(in oklab, var(--foreground) 15%, transparent);\n  --shadow-popover: 0 6px 24px rgb(0 0 0 / 0.25);\n  --success: oklch(0.723 0.219 149.579);\n  --info: oklch(0.67 0.17 244.98);\n}\n\n.dark {\n  --background: oklch(0.145 0 0);\n  --foreground: oklch(0.985 0 0);\n  --card: oklch(0.205 0 0);\n  --card-foreground: oklch(0.985 0 0);\n  --popover: oklch(0.205 0 0);\n  --popover-foreground: oklch(0.985 0 0);\n  --primary: oklch(0.922 0 0);\n  --primary-foreground: oklch(0.205 0 0);\n  --secondary: oklch(0.269 0 0);\n  --secondary-foreground: oklch(0.985 0 0);\n  --muted: oklch(0.269 0 0);\n  --muted-foreground: oklch(0.708 0 0);\n  --accent: oklch(0.269 0 0);\n  --accent-foreground: oklch(0.985 0 0);\n  --destructive: oklch(0.704 0.191 22.216);\n  --border: oklch(1 0 0 / 10%);\n  --input: oklch(1 0 0 / 15%);\n  --ring: oklch(0.556 0 0);\n  --chart-1: oklch(0.488 0.243 264.376);\n  --chart-2: oklch(0.696 0.17 162.48);\n  --chart-3: oklch(0.769 0.188 70.08);\n  --chart-4: oklch(0.627 0.265 303.9);\n  --chart-5: oklch(0.645 0.246 16.439);\n  --edge: color-mix(in oklab, var(--foreground) 10%, var(--background));\n  --shadow-popover: 0 0 24px rgb(0 0 0 / 0.5);\n}\n\n@theme inline {\n  --radius-sm: calc(var(--radius) - 4px);\n  --radius-md: calc(var(--radius) - 2px);\n  --radius-lg: var(--radius);\n  --radius-xl: calc(var(--radius) + 4px);\n  --color-background: var(--background);\n  --color-foreground: var(--foreground);\n  --color-card: var(--card);\n  --color-card-foreground: var(--card-foreground);\n  --color-popover: var(--popover);\n  --color-popover-foreground: var(--popover-foreground);\n  --color-primary: var(--primary);\n  --color-primary-foreground: var(--primary-foreground);\n  --color-secondary: var(--secondary);\n  --color-secondary-foreground: var(--secondary-foreground);\n  --color-muted: var(--muted);\n  --color-muted-foreground: var(--muted-foreground);\n  --color-accent: var(--accent);\n  --color-accent-foreground: var(--accent-foreground);\n  --color-destructive: var(--destructive);\n  --color-border: var(--border);\n  --color-input: var(--input);\n  --color-ring: var(--ring);\n  --color-chart-1: var(--chart-1);\n  --color-chart-2: var(--chart-2);\n  --color-chart-3: var(--chart-3);\n  --color-chart-4: var(--chart-4);\n  --color-chart-5: var(--chart-5);\n  --color-edge: var(--edge, var(--border));\n  --color-popover-border: var(--popover-border, var(--border));\n  --color-success: var(--success, oklch(0.723 0.219 149.579));\n  --color-info: var(--info, oklch(0.67 0.17 244.98));\n  --shadow-popover: var(--shadow-popover, 0 6px 24px rgb(0 0 0 / 0.25));\n}\n",
+    "dependencies": [
+      "clsx@^2.1.1",
+      "tailwind-merge@^3.4.0"
+    ]
+  },
+  "items": [
+    {
+      "name": "accordion",
+      "title": "Accordion",
+      "category": "layout",
+      "description": "Vertically stacked, collapsible sections."
+    },
+    {
+      "name": "avatar",
+      "title": "Avatar",
+      "category": "display",
+      "description": "Image with a fallback for user avatars."
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "category": "form",
+      "description": "Button with dashed technical variants."
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "category": "layout",
+      "description": "Container with header, content and footer slots."
+    },
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "category": "display",
+      "description": "Carousel built on Embla, with controls."
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "category": "overlay",
+      "description": "Command menu built on cmdk."
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "category": "overlay",
+      "description": "Modal dialog built on Radix."
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "category": "overlay",
+      "description": "Menu of actions opened from a trigger."
+    },
+    {
+      "name": "form",
+      "title": "Form",
+      "category": "form",
+      "description": "Form fields wired to react-hook-form."
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "category": "form",
+      "description": "Single-line text field."
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "category": "display",
+      "description": "Keyboard key hint."
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "category": "form",
+      "description": "Accessible label for form controls."
+    },
+    {
+      "name": "navigation-menu",
+      "title": "Navigation Menu",
+      "category": "navigation",
+      "description": "Site navigation with dropdown panels."
+    },
+    {
+      "name": "pagination",
+      "title": "Pagination",
+      "category": "navigation",
+      "description": "Page navigation links."
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "category": "overlay",
+      "description": "Floating panel anchored to a trigger."
+    },
+    {
+      "name": "scroll-area",
+      "title": "Scroll Area",
+      "category": "layout",
+      "description": "Scroll container with styled scrollbars."
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "category": "layout",
+      "description": "Visual divider between content."
+    },
+    {
+      "name": "sonner",
+      "title": "Sonner",
+      "category": "feedback",
+      "description": "Toast notifications built on Sonner."
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "category": "form",
+      "description": "Multi-line text field."
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "category": "overlay",
+      "description": "Hint shown on hover or focus."
+    }
+  ]
+}

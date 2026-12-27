@@ -1,0 +1,60 @@
+name: Sync CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/src/features/projects/content/**"
+      - "apps/web/src/features/experience/content/**"
+      - "apps/web/src/features/education/content/**"
+      - "apps/web/src/lib/config/user.ts"
+      - "apps/web/src/lib/config/tech-stack.ts"
+      - "apps/web/src/features/cv/**"
+      - "apps/web/package/scripts/sync-cv.ts"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-cv-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-cv:
+    name: Regenerate RenderCV YAML & PDF
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install workspace dependencies
+        working-directory: apps/web
+        run: bun install --frozen-lockfile
+
+      - name: Sync RenderCV YAML and render PDF
+        working-directory: apps/web
+        run: bun run cv:sync
+
+      # Pushes made with GITHUB_TOKEN do not trigger recursive GitHub Actions,
+      # while still letting Vercel deploy the refreshed PDF cleanly.
+      - name: Commit updated CV files
+        run: |
+          if git diff --quiet apps/web/cv apps/web/public/cv && [ -z "$(git ls-files --others --exclude-standard apps/web/cv apps/web/public/cv)" ]; then
+            echo "CV is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/cv/Qwenzy_CV.yaml apps/web/public/cv/Alistair_M_Ybanez_CV.pdf
+          git commit -m "chore(cv): sync RenderCV YAML and PDF from portfolio"
+          git push

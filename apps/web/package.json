@@ -16,6 +16,7 @@
     "check-types": "tsc --noEmit --pretty",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
+    "cv:sync": "bun package/scripts/sync-cv.ts",
     "analyze": "ANALYZE=true bun run build",
     "validate-seo": "tsx package/scripts/validate-seo.ts",
     "audit": "bun audit --audit-level=high",

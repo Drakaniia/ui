@@ -8,6 +8,7 @@ type ProjectFrontmatter = {
   imageAlt?: string;
   featured?: boolean;
   showOnPortfolio?: boolean;
+  showOnCv?: boolean;
   websiteUrl?: string;
   githubUrl?: string;
   videoEmbedUrl?: string;

@@ -11,6 +11,7 @@ export const baseProjectSchema = z.object({
   imageAlt: z.string().optional(),
   featured: z.boolean().default(false),
   showOnPortfolio: z.boolean().default(true),
+  showOnCv: z.boolean().optional(),
   websiteUrl: z.string().optional(),
   githubUrl: z.string().optional(),
   videoEmbedUrl: z.string().optional(),

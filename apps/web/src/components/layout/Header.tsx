@@ -3,6 +3,7 @@
 import Desktop from "@/components/layout/header/Desktop";
 import Mobile from "@/components/layout/header/Mobile";
 import ProgressBar from "@/components/layout/header/ProgressBar";
+import RouteProgressBar from "@/components/layout/header/RouteProgressBar";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import { useState, type FC } from "react";
@@ -23,6 +24,7 @@ const Header: FC<Props> = () => {
 
   return (
     <>
+      <RouteProgressBar />
       <header
         suppressHydrationWarning
         className={cn(

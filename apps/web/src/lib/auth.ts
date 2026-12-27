@@ -24,11 +24,7 @@ export const auth = betterAuth({
       clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
     },
   },
-  trustedOrigins: [
-    "https://drakaniia.com",
-    "https://www.drakaniia.com",
-    "http://localhost:3000",
-  ],
+  trustedOrigins: ["https://alistair.runs-on.dev", "http://localhost:3000"],
   advanced: {
     cookiePrefix: "drakaniia-auth",
     defaultCookieAttributes: {

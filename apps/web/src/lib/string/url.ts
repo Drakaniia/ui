@@ -6,7 +6,7 @@ export function getBaseUrl(slug?: string): string {
     process.env.NEXT_PUBLIC_BASE_URL ||
     (process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
-      : "https://drakaniia.com");
+      : "https://alistair.runs-on.dev");
 
   if (!slug) return baseUrl;
 

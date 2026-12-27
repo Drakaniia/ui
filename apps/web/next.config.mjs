@@ -73,11 +73,11 @@ const config = {
       },
       {
         protocol: "https",
-        hostname: "drakaniia.com",
+        hostname: "alistair.runs-on.dev",
       },
       {
         protocol: "https",
-        hostname: "www.drakaniia.com",
+        hostname: "alistair.runs-on.dev",
       },
     ],
   },
@@ -119,7 +119,7 @@ const config = {
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: https: blob:",
               "font-src 'self' data:",
-              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://www.googletagmanager.com https://i.ytimg.com https://www.youtube-nocookie.com https://cdn.syndication.twimg.com https://api.github.com https://drakaniia.com https://www.drakaniia.com https://challenges.cloudflare.com",
+              "connect-src 'self' https://vercel.live https://*.google-analytics.com https://www.googletagmanager.com https://i.ytimg.com https://www.youtube-nocookie.com https://cdn.syndication.twimg.com https://api.github.com https://alistair.runs-on.dev https://challenges.cloudflare.com",
               "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://platform.twitter.com https://www.figma.com https://www.behance.net https://drive.google.com https://challenges.cloudflare.com",
               "frame-ancestors 'none'",
               "base-uri 'self'",
@@ -132,7 +132,7 @@ const config = {
         source: "/api/:path*",
         headers: [
           { key: "Access-Control-Allow-Credentials", value: "true" },
-          { key: "Access-Control-Allow-Origin", value: "https://drakaniia.com" },
+          { key: "Access-Control-Allow-Origin", value: "https://alistair.runs-on.dev" },
           { key: "Access-Control-Allow-Methods", value: "GET,DELETE,PATCH,POST,PUT" },
           { key: "Access-Control-Allow-Headers", value: "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version" },
         ]

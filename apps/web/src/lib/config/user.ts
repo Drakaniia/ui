@@ -27,13 +27,13 @@ export const USER: User = {
   address: "Bislig City, Surigao del Sur",
   phoneNumber: "", // E.164 format, base64 encoded
   email: "alistairybaez574@gmail.com",
-  website: "https://drakaniia.com",
+  website: "https://alistair.runs-on.dev",
   jobTitle: "AI Engineer & Design Engineer",
   jobs: [
     {
       title: "Frontend Developer",
       company: "Personal Projects",
-      website: "https://drakaniia.com",
+      website: "https://alistair.runs-on.dev",
     },
   ],
   about: `

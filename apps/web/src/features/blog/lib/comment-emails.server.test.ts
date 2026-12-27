@@ -38,7 +38,7 @@ const baseInput = {
   commenter: { email: "alice@example.com", id: "user_1", name: "Alice" },
   postSlug: "my-post",
   postTitle: "My Post",
-  postUrl: "https://drakaniia.com/blog/post/my-post",
+  postUrl: "https://alistair.runs-on.dev/blog/post/my-post",
 };
 
 describe("sendCommentNotificationEmails", () => {
@@ -57,7 +57,9 @@ describe("sendCommentNotificationEmails", () => {
     expect(email.from).toContain("alistairybaez574@gmail.com");
     expect(email.subject).toBe('New comment on "My Post"');
     expect(email.html).toContain("Great article!");
-    expect(email.html).toContain("https://drakaniia.com/blog/post/my-post");
+    expect(email.html).toContain(
+      "https://alistair.runs-on.dev/blog/post/my-post",
+    );
     expect(email.replyTo).toBe("alice@example.com");
   });
 
@@ -120,7 +122,7 @@ describe("sendCommentNotificationEmails", () => {
     expect(replyNotification!.html).toContain("Alice");
     expect(replyNotification!.html).toContain("Great article!");
     expect(replyNotification!.html).toContain(
-      "https://drakaniia.com/blog/post/my-post",
+      "https://alistair.runs-on.dev/blog/post/my-post",
     );
     expect(replyNotification!.replyTo).toBeUndefined();
   });

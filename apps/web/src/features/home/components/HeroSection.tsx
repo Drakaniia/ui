@@ -17,7 +17,7 @@ import {
   MapPinIcon,
   PhoneIcon,
   GlobeIcon,
-  BriefcaseBusinessIcon,
+  FileTextIcon,
   UserIcon,
 } from "lucide-react";
 
@@ -147,9 +147,9 @@ function HeroContent() {
           size="lg"
           className="h-11 grow has-[>svg]:px-2 sm:grow-0 sm:has-[>svg]:px-4"
         >
-          <Link href="/experience">
-            <BriefcaseBusinessIcon />
-            Experience
+          <Link href="/cv">
+            <FileTextIcon />
+            View CV
           </Link>
         </Button>
       </div>

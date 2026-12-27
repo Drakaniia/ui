@@ -66,6 +66,11 @@ export const NAVIGATION_LINKS: NavigationLinkType[] = [
     label: "Blog",
   },
   {
+    icon: FileTextIcon,
+    href: "/cv",
+    label: "CV",
+  },
+  {
     icon: ContactIcon,
     href: "/contact",
     label: "Contact",

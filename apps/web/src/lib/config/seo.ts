@@ -108,6 +108,14 @@ export const HEAD: HeadType[] = [
     slug: "/projects",
   },
   {
+    page: "CV",
+    title: truncate("CV | Alistair M. Ybañez — AI & Design Engineer"),
+    description: truncate(
+      "Curriculum Vitae of Alistair M. Ybañez — education, experience, selected projects, certifications, and technical skills.",
+    ),
+    slug: "/cv",
+  },
+  {
     page: "Contact",
     title: truncate("Contact Alistair | AI Engineer & Design Engineer"),
     description: truncate(
@@ -119,7 +127,7 @@ export const HEAD: HeadType[] = [
     page: "Privacy",
     title: truncate("Privacy Policy"),
     description: truncate(
-      "Privacy policy for drakaniia.com. Learn how your data is collected, used, and protected when visiting this site.",
+      "Privacy policy for alistair.runs-on.dev. Learn how your data is collected, used, and protected when visiting this site.",
     ),
     slug: "/privacy",
   },

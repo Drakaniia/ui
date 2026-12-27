@@ -78,4 +78,22 @@
       animation-duration: 0ms;
     }
   }
+
+  @media print {
+    header,
+    footer,
+    [data-cv-print-hide] {
+      display: none !important;
+    }
+
+    main {
+      max-width: none !important;
+      border: 0 !important;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+  }
 }

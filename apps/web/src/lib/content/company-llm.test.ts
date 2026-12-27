@@ -120,6 +120,38 @@ ${degreeMdx}`;
     expect(positions).toHaveLength(1);
     expect(positions[0]!.companyName).toBe("Bukidnon State University");
   });
+
+  test("parses multiple PositionMain entries under one CompanyMain block", () => {
+    const multiRoleMdx = `<CompanyMain
+  companyName="BukSU SBO"
+  companyLocation="Malaybalay City, Bukidnon"
+/>
+<PositionMain
+  title="System Administrator"
+  fromDate="2025-07-01"
+  toDate="present"
+  employmentType="Officer"
+  skills={["System Administration"]}
+  description={\`- Manages systems.\`}
+/>
+<PositionMain
+  title="Technical Officer"
+  fromDate="2025-07-01"
+  toDate="present"
+  employmentType="Officer"
+  skills={["OBS"]}
+  description={\`- Runs live events.\`}
+/>
+`;
+
+    const positions = parseCompanyPositions(multiRoleMdx);
+
+    expect(positions).toHaveLength(2);
+    expect(positions[0]!.title).toBe("System Administrator");
+    expect(positions[1]!.title).toBe("Technical Officer");
+    expect(positions[0]!.companyLocation).toBe("Malaybalay City, Bukidnon");
+    expect(positions[1]!.companyName).toBe("BukSU SBO");
+  });
 });
 
 describe("formatCompanyPositions", () => {

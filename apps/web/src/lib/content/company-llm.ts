@@ -6,6 +6,9 @@ import { formatDate } from "@/lib/utils";
 export type CompanyPosition = {
   title: string;
   companyName: string;
+  companyLocation?: string;
+  fromDate?: string;
+  toDate?: string;
   period: string;
   employmentType: string;
   skills: string[];
@@ -14,6 +17,7 @@ export type CompanyPosition = {
   issuedDate?: string;
   instructor?: string;
   totalHours?: string;
+  certificateUrl?: string;
   /** Company website — used as the verify link for certifications. */
   companyWebsite?: string;
 };
@@ -46,51 +50,64 @@ export function parseCompanyPositions(mdx: string): CompanyPosition[] {
 
   for (const block of blocks) {
     const companyName = getProp(block, "companyName") || "Unknown";
+    const companyLocation = getProp(block, "companyLocation") || undefined;
     const companyWebsite = getProp(block, "companyWebsite") || undefined;
-    const positionProps = /<PositionMain\b([\s\S]*?)\/>/.exec(block)?.[1];
-    if (!positionProps) continue;
 
-    const title = getProp(positionProps, "title");
-    const fromDate = getProp(positionProps, "fromDate");
-    const toDate = getProp(positionProps, "toDate");
-    const employmentType = getProp(positionProps, "employmentType");
-    const employmentPeriod = getProp(positionProps, "employmentPeriod");
-    const issuedDate = getProp(positionProps, "issuedDate") || undefined;
-    const instructor = getProp(positionProps, "instructor") || undefined;
-    const totalHours = getPropOrExpr(positionProps, "totalHours") || undefined;
+    for (const match of block.matchAll(/<PositionMain\b([\s\S]*?)\/>/g)) {
+      const positionProps = match[1];
+      if (!positionProps) continue;
 
-    const skillsRaw =
-      /skills=\{\[([\s\S]*?)\]\}/.exec(positionProps)?.[1] ?? "";
-    const skills = [...skillsRaw.matchAll(/"([^"]*)"/g)].map((m) => m[1] ?? "");
+      const title = getProp(positionProps, "title");
+      const fromDate = getProp(positionProps, "fromDate") || undefined;
+      const toDate = getProp(positionProps, "toDate") || undefined;
+      const employmentType = getProp(positionProps, "employmentType");
+      const employmentPeriod = getProp(positionProps, "employmentPeriod");
+      const issuedDate = getProp(positionProps, "issuedDate") || undefined;
+      const instructor = getProp(positionProps, "instructor") || undefined;
+      const totalHours =
+        getPropOrExpr(positionProps, "totalHours") || undefined;
+      const certificateUrl =
+        getProp(positionProps, "certificateUrl") || undefined;
 
-    // Greedy match so inline code (backticks) inside the description doesn't
-    // truncate it — description is the last prop before `/>`.
-    const description =
-      /description=\{\`([\s\S]*)\`\}/.exec(positionProps)?.[1]?.trim() ??
-      getProp(positionProps, "description");
+      const skillsRaw =
+        /skills=\{\[([\s\S]*?)\]\}/.exec(positionProps)?.[1] ?? "";
+      const skills = [...skillsRaw.matchAll(/"([^"]*)"/g)].map(
+        (m) => m[1] ?? "",
+      );
 
-    // formatDate parses date-only strings as local time, avoiding UTC shifts
-    const period = issuedDate
-      ? ""
-      : fromDate && toDate
-        ? `${formatDate(fromDate, "MMM, yyyy")} - ${formatDate(
-            toDate,
-            "MMM, yyyy",
-          )}`
-        : employmentPeriod || "";
+      // Greedy match so inline code (backticks) inside the description doesn't
+      // truncate it — description is the last prop before `/>`.
+      const description =
+        /description=\{\`([\s\S]*)\`\}/.exec(positionProps)?.[1]?.trim() ??
+        getProp(positionProps, "description");
 
-    positions.push({
-      title,
-      companyName,
-      period,
-      employmentType,
-      skills,
-      description,
-      issuedDate,
-      instructor,
-      totalHours,
-      companyWebsite,
-    });
+      // formatDate parses date-only strings as local time, avoiding UTC shifts
+      const period = issuedDate
+        ? ""
+        : fromDate && toDate
+          ? `${formatDate(fromDate, "MMM, yyyy")} - ${formatDate(
+              toDate,
+              "MMM, yyyy",
+            )}`
+          : employmentPeriod || "";
+
+      positions.push({
+        title,
+        companyName,
+        companyLocation,
+        fromDate,
+        toDate,
+        period,
+        employmentType,
+        skills,
+        description,
+        issuedDate,
+        instructor,
+        totalHours,
+        certificateUrl,
+        companyWebsite,
+      });
+    }
   }
 
   return positions;

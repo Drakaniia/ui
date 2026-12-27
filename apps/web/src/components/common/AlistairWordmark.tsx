@@ -82,7 +82,7 @@ export function InteractiveAlistairWordmark({
         >
           <div className="flex w-full translate-y-[37.5%] items-center justify-center">
             <svg
-              className="mx-auto size-full max-w-5xl"
+              className="container size-full"
               viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -179,7 +179,7 @@ function LogotypeWidthDimension() {
   return (
     <div
       ref={measureRef}
-      className="pointer-events-none relative mx-auto h-8 w-full max-w-5xl text-edge select-none"
+      className="pointer-events-none relative container mx-auto h-8 text-edge select-none"
       aria-hidden
     >
       <div className="absolute top-1 bottom-0 left-0 w-px bg-current" />

@@ -40,7 +40,7 @@ const FOOTER_ICON_LINKS = SOCIAL_LINKS.filter((link) =>
 
 export default function Footer() {
   return (
-    <footer className="max-w-screen overflow-x-clip">
+    <footer className="max-w-screen overflow-x-clip pb-8 sm:pb-12">
       <div className="mx-auto w-full max-w-5xl border-x border-edge">
         <div className="relative">
           <div className="screen-line-top screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">

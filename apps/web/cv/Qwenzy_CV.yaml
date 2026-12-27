@@ -104,18 +104,18 @@ cv:
         summary: Cross-platform anime streaming & offline player built with Tauri v2, Svelte 5, TypeScript, and hls.js.
         highlights:
           - "Technologies: Tauri, Svelte, TypeScript, Rust, Android"
-      - name: "[DepEd School Form 2 Automation & Attendance system](https://github.com/Drakaniia/EES-AMS/releases)"
-        start_date: 2025-03
-        end_date: present
-        summary: A cross-platform desktop application that automates attendance tracking and School Form 2 (SF2) reports for the Department of Education, with ID card reader support.
-        highlights:
-          - "Technologies: Tauri, SvelteKit, Rust, SQLite"
       - name: "[Holy Grail](https://holy-grail-eta.vercel.app)"
         start_date: 2026-03
         end_date: present
         summary: A handpicked, curated directory of developer tools, AI platforms, browser extensions, and learning resources — built for developers who value signal over noise. Features a built-in CLI skill manager (grail-cli) for discovering and installing AI coding skills across Windows, macOS, and Linux.
         highlights:
           - "Technologies: Vue, Supabase, Bun, Pinia"
+      - name: "[DepEd School Form 2 Automation & Attendance system](https://github.com/Drakaniia/EES-AMS/releases)"
+        start_date: 2025-03
+        end_date: present
+        summary: A cross-platform desktop application that automates attendance tracking and School Form 2 (SF2) reports for the Department of Education, with ID card reader support.
+        highlights:
+          - "Technologies: Tauri, SvelteKit, Rust, SQLite"
       - name: "[SEATS: SBO Event Attendance Tracking System](https://github.com/Drakaniia/sbo-attendance-system/releases)"
         date: "2026-08"
         summary: A focused desktop app for student organizations to manage events, record attendance, and turn check-in data into clear, actionable reports.
@@ -139,18 +139,18 @@ cv:
         summary: "IPT1 capstone project: a full-stack boarding house platform with role-based dashboards for boarders, landlords, and admins."
         highlights:
           - "Technologies: TypeScript, Hono, Cloudflare Workers, D1, Cloudflare Pages, Bun"
-      - name: "[MediTract](https://github.com/Drakaniia/MediTrack)"
-        start_date: 2026-11
-        end_date: present
-        summary: A web app for tracking medical supply expiry. Batches are classified as safe, near expiry, urgent or expired, dispensed first-expiry-first-out, and moved through a request queue with alerts, analytics and reports.
-        highlights:
-          - "Technologies: React, TypeScript, Tailwind CSS, Cloudflare, SQLite"
       - name: "[The Cartographers: NISAR Surface Change Monitor](https://drakaniia.github.io/Dancing_with_the_SARs/app/)"
         start_date: 2026-11
         end_date: present
         summary: A map dashboard for radar backscatter and vegetation change layers after the June 2026 Mindanao earthquake, with a timeline, legends, stats panels and a data provenance dialog. Also ships as a Tauri desktop shell.
         highlights:
           - "Technologies: React, TypeScript, MapLibre GL, Zustand, Tailwind CSS, Vite, Tauri"
+      - name: "[MediTract](https://github.com/Drakaniia/MediTrack)"
+        start_date: 2026-11
+        end_date: present
+        summary: A web app for tracking medical supply expiry. Batches are classified as safe, near expiry, urgent or expired, dispensed first-expiry-first-out, and moved through a request queue with alerts, analytics and reports.
+        highlights:
+          - "Technologies: React, TypeScript, Tailwind CSS, Cloudflare, SQLite"
       - name: "[OVPCASS Post-Activity Reports](https://par.ovpcasss.workers.dev/)"
         start_date: 2026-10
         end_date: 2026-11
